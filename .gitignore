@@ -1,0 +1,54 @@
+# ---- Temporary files ----
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+.ipynb_checkpoints/
+*.log
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# ---- Scratch folder for quick trials ----
+scratch/
+
+# ---- Operating-system clutter ----
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- Passwords, keys and secrets ----
+.env
+.env.*
+.Renviron
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*
+secrets*
+*password*
+*token*
+
+# ---- Large files (over 50 MB) ----
+# Git cannot ignore files by size, so the known large files are listed here.
+# Raw data is also excluded because the publisher asks that it not be republished;
+# a download script fetches it instead.
+data/raw/*
+!data/raw/.gitkeep
+*.csv.gz
+*.zip
+*.mp4
+*.mov
+*.m4a
