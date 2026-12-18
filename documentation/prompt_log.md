@@ -12,3 +12,4 @@
 | 8 | 2026-12-18 | done (after authorizing Git Credential Manager) | Confirmed the push finished, that nothing was uncommitted, and that GitHub and this computer were on the same commit (0ae873e). | none |
 | 9 | 2026-12-18 | ok can you reexplain what just happened in simple terms | Re-explained Git, commits, GitHub and pushing in plain language. | documentation/prompt_log.md |
 | 10 | 2026-12-18 | what is a snapshot | Explained that a snapshot (commit) is a labelled saved copy of the whole folder at one moment. | documentation/prompt_log.md |
+| 11 | 2026-12-18 | im confused it seems that there are 2? is this on purpose,,, i dont think so. also i couldn't find the commits | Explained the two GitHub repositories (older BUAN314-Final-Project from 30 Nov and the new project repo) and where to find the commit list; deleted nothing. | documentation/prompt_log.md |
