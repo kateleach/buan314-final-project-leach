@@ -11,3 +11,4 @@
 | 7 | 2026-12-18 | can you resume? / done / done | After Kate signed in, created the public repository kateleach/buan314-370-project-leach (no README, .gitignore or license added by GitHub), connected this folder to it and pushed. | documentation/prompt_log.md |
 | 8 | 2026-12-18 | done (after authorizing Git Credential Manager) | Confirmed the push finished, that nothing was uncommitted, and that GitHub and this computer were on the same commit (0ae873e). | none |
 | 9 | 2026-12-18 | ok can you reexplain what just happened in simple terms | Re-explained Git, commits, GitHub and pushing in plain language. | documentation/prompt_log.md |
+| 10 | 2026-12-18 | what is a snapshot | Explained that a snapshot (commit) is a labelled saved copy of the whole folder at one moment. | documentation/prompt_log.md |
