@@ -109,7 +109,7 @@ source_text   <- paste(sprintf("%s: %s", names(source_counts),
 n_no_price <- sum(is.na(listings$price) | listings$price == "")
 # Data dictionary: newest sheet for the detailed listings file
 dict_sheets  <- excel_sheets(dictionary_file)
-detail_sheet <- dict_sheets[grepl("^listings.csv detail", dict_sheets)][1]
+detail_sheet <- "listings.csv detail v4.3"   # chosen by Kate on 18 Dec 2026; the publisher does not say which version applies
 dict_raw     <- read_excel(dictionary_file, sheet = detail_sheet, col_names = FALSE,
                            .name_repair = "minimal", col_types = "text")
 dict_version <- dict_raw[[2]][which(dict_raw[[1]] == "Version")[1]]
@@ -151,7 +151,7 @@ provenance <- c(
   sprintf("| Address and date | **Landing page:** %s. **File:** %s. **Data dictionary:** %s. **Downloaded:** %s (data file); %s (dictionary). | The file address is the link under \"Paris, Île-de-France, France\" on the landing page (https://insideairbnb.com/get-the-data/). The dictionary is the \"View the Data Dictionary\" link on the same page. Download times are recorded by this script. |",
           landing_page, data_url, dictionary_url, data_info$downloaded, dict_info$downloaded),
   # Version
-  sprintf("| Version | **Release date shown by the publisher:** 16 September, 2026. **Scrape dates in the file:** %s to %s (`last_scraped`). **Data dictionary:** sheet \"%s\", version %s, introduced %s. | Landing page shows \"Paris, Île-de-France, France / 16 September, 2026\" (https://insideairbnb.com/get-the-data/). The file address contains `2026-09-16`. Dictionary: `last_scraped` = \"UTC. The date and time this listing was \\\"scraped\\\".\" Which dictionary version applies to this release: **UNVERIFIED** (the dictionary does not say). |",
+  sprintf("| Version | **Release date shown by the publisher:** 16 September, 2026. **Scrape dates in the file:** %s to %s (`last_scraped`). **Data dictionary:** sheet \"%s\", version %s, introduced %s. | Landing page shows \"Paris, Île-de-France, France / 16 September, 2026\" (https://insideairbnb.com/get-the-data/). The file address contains `2026-09-16`. Dictionary: `last_scraped` = \"UTC. The date and time this listing was \\\"scraped\\\".\" Which dictionary version applies to this release is not stated by the publisher; Kate chose v4.3 on 18 Dec 2026. |",
           scraped_first, scraped_last, detail_sheet, dict_version, dict_intro),
   # License and citation
   "| License and citation | **License:** CC BY 4.0. **Terms:** \"Do not republish the data. We think this site provides the best context for the data.\" **Suggested citation (publisher's form, adapted to Paris as the publisher asks):** Inside Airbnb. (2026). *Paris Airbnb listings data, September 2026* [Data set]. Housing Justice Data Lab. https://insideairbnb.com/get-the-data/ **Short credit for charts:** Source: Inside Airbnb, Paris, September 2026. | \"Inside Airbnb's publicly downloadable datasets are currently made available under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\" Template: \"Inside Airbnb. (2026). New York City Airbnb listings data, September 2026 [Data set]. Housing Justice Data Lab. https://insideairbnb.com/get-the-data/\" and \"Please adapt this citation to identify the location, collection date(s) and specific dataset(s) used\". Chart example: \"Source: Inside Airbnb, New York City, September 2026.\" (all https://insideairbnb.com/data-policies/) |",
@@ -179,14 +179,14 @@ provenance <- c(
   "| Stated on the publisher's landing page (https://insideairbnb.com/get-the-data/) | not stated |",
   "| Stated on the publisher's Paris \"Explore\" page (https://insideairbnb.com/paris/, linked from the landing page), read 18 Dec 2026 | 77,149 (\"out of 77,149 listings\") |",
   "",
-  "## Fields marked UNVERIFIED",
+  "## Fields marked UNVERIFIED and how they were settled",
   "",
-  "| Item | Where to look to settle it |",
-  "|---|---|",
-  "| Which data dictionary version applies to this 16 September 2026 release | Compare column names with each dictionary sheet; or ask Inside Airbnb (info@insideairbnb.com, listed at https://insideairbnb.com/about/). |",
-  "| Whether the file holds every Paris listing on Airbnb (completeness) | Ask Inside Airbnb; check reports in the Inside Airbnb Library (https://insideairbnb.com/). |",
-  "| Why some listings have no price | The dictionary's `price` row and https://insideairbnb.com/data-assumptions/ say nothing on this; ask Inside Airbnb. |",
-  "| What a blank `source` means (the dictionary lists only \"neighbourhood search\" and \"previous scrape\") | The `source` row of the data dictionary; ask Inside Airbnb. |",
+  "| Item | Where to look to settle it | Status (18 Dec 2026) |",
+  "|---|---|---|",
+  "| Which data dictionary version applies to this 16 September 2026 release | Compare column names with each dictionary sheet; or ask Inside Airbnb (info@insideairbnb.com, listed at https://insideairbnb.com/about/). | Settled by decision: Kate chose dictionary sheet \"listings.csv detail v4.3\". Not confirmed by the publisher. |",
+  "| Whether the file holds every Paris listing on Airbnb (completeness) | Ask Inside Airbnb; check reports in the Inside Airbnb Library (https://insideairbnb.com/). | Left open by decision: Kate judged that full coverage is not needed for this analysis. Not confirmed by the publisher. |",
+  "| Why some listings have no price | The dictionary's `price` row and https://insideairbnb.com/data-assumptions/ say nothing on this; ask Inside Airbnb. | Still UNVERIFIED: Kate also searched the publisher's pages and found no explanation. |",
+  "| What a blank `source` means (the dictionary lists only \"neighbourhood search\" and \"previous scrape\") | The `source` row of the data dictionary; ask Inside Airbnb. | Still UNVERIFIED. |",
   "",
   "## Manual steps",
   "",
