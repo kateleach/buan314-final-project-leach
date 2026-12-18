@@ -12,6 +12,15 @@
 
 > Note: the prescriptive statement still says "2025". The descriptive and predictive statements were updated to "September 2026" to match the data. Kate to decide whether to update the prescriptive one too.
 
+## Data source shortlist (searched 30 Nov 2026)
+
+| Rank | Name | Original publisher | Page opened | Format | One row = | License | Data dictionary | What it lacks |
+|---|---|---|---|---|---|---|---|---|
+| 1 (chosen) | Inside Airbnb, Paris detailed listings | Inside Airbnb (Housing Justice Data Lab) | https://insideairbnb.com/get-the-data/ | CSV, compressed (`listings.csv.gz`) | One listing | CC BY 4.0 | Yes (Google Sheet linked from the page) | Square footage; only the last 12 months are free |
+| 2 | Airbnb prices in European cities (Paris weekdays/weekends) | Kristóf Gyódi and Łukasz Nawaro, University of Warsaw, on Zenodo | https://zenodo.org/record/4446043 | CSV | One Airbnb offer (not stated outright) | CC BY 4.0 | Yes (descriptions on the page) | Bathrooms, amenities and neighbourhood names; price is the total for 2 people for 2 nights, not nightly |
+
+Left out: Hugging Face "kraina/airbnb" (a re-upload of the Zenodo files), the Apur February 2021 page (a PDF map only), and the Maven Analytics Paris project (a write-up with no download).
+
 ## Viability scorecard
 
 | # | Criterion | Score (pass / concern / fail) | Evidence | What would resolve it |
