@@ -18,3 +18,4 @@
 | 14 | 2026-12-18 | now i did can you see it | Confirmed the repository is now named buan314-final-project-leach and pointed this folder's upload address at the new name. | documentation/prompt_log.md (and the folder's Git settings) |
 | 15 | 2026-12-18 | yes (rename the laptop folder to match) | Tried to rename the laptop folder; Windows refused because the Claude app has the folder open. Nothing changed; gave Kate steps to rename it herself with Claude closed. | documentation/prompt_log.md |
 | 16 | 2026-12-18 | let me rename ill be back | Saved and uploaded everything so the folder is safe to rename; waiting for Kate. | documentation/prompt_log.md |
+| 17 | 2026-12-18 | ok i did it can you see | Confirmed the laptop folder is now buan314-final-project-leach, still linked to GitHub and in sync; updated the folder name in the README's folder diagram. | README.md, documentation/prompt_log.md |

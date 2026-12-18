@@ -28,7 +28,7 @@ _[Instructions to come once the scripts are written.]_
 ## Folder layout
 
 ```
-buan314-370-project-leach/
+buan314-final-project-leach/
 ├── README.md              this page
 ├── CLAUDE.md              standing rules for Claude Code
 ├── data/
