@@ -47,10 +47,9 @@ secrets*
 # a download script fetches it instead.
 data/raw/*
 !data/raw/.gitkeep
-# Processed data is built from the raw data by scripts/03_clean_data.R,
-# so it is kept off GitHub for the same reason.
-data/processed/*
-!data/processed/.gitkeep
+# The publisher's data dictionary is shared (no personal information).
+!data/raw/InsideAirbnbDataDictionary.xlsx
+# Processed data is shared on GitHub (Kate's decision, 18 Dec 2026).
 *.csv.gz
 *.zip
 *.mp4

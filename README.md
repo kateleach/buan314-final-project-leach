@@ -46,4 +46,10 @@ buan314-final-project-leach/
 
 ## Data and license
 
-Data: Inside Airbnb, Paris, Île-de-France, France (https://insideairbnb.com/get-the-data/), licensed CC BY 4.0. The publisher asks that the data not be republished, so the raw files are not stored in this repository; a download script will fetch them.
+Data: Inside Airbnb, Paris, Île-de-France, France (https://insideairbnb.com/get-the-data/), licensed CC BY 4.0.
+
+Citation: Inside Airbnb. (2026). *Paris Airbnb listings data, September 2026* [Data set]. Housing Justice Data Lab. https://insideairbnb.com/get-the-data/
+
+- `data/processed/listings_clean.csv` and `.rds` are shared here so the cleaned data can be inspected directly. They are **modified** from the original: see [documentation/wrangling_log.md](documentation/wrangling_log.md) for every change. License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- `data/raw/InsideAirbnbDataDictionary.xlsx` is the publisher's data dictionary, unmodified.
+- The raw listings file is not stored here; `scripts/01_download_data.R` downloads it, and its checksum in [documentation/data_provenance.md](documentation/data_provenance.md) confirms it is the same file.
