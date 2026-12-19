@@ -1,0 +1,14 @@
+View,Number,In data file,In output/tables,Table,Match
+Q1 histogram,Listings (sum of bin counts),43502,43502,q01_price_summary.csv,TRUE
+Q4 guests by room type,"Median price, Entire home/apt, 2 guests",161,161,q04_figure_data.csv,TRUE
+Q6 rating groups,"Mean price, rating 0 to below 4",267.75,267.75,q06_figure_data.csv,TRUE
+Q6 scatter,Regression slope (euros per rating point),38.733,38.733,q06_regression_rating.csv,TRUE
+Q9 slopes,Bedrooms slope in full model,39.95,39.95,q09_slopes_alone_vs_full.csv,TRUE
+Q11 neighbourhoods,Élysée gap with all features,166.34,166.34,q11_neighbourhood_alone_vs_full.csv,TRUE
+Correlation heat map,Correlation of price and guests,0.386,0.386,correlation_matrix.csv,TRUE
+Price model figures,R squared,0.2604,0.2604,model_price_fit.csv,TRUE
+Price model figures,RMSE (euros),391.45,391.45,model_price_fit.csv,TRUE
+Yes/no model figure,Listings used (sum of bin counts),35920,35920,model_yes_fit.csv,TRUE
+Yes/no model figure,Actual yes (sum of yes bins),17295,17295,model_yes_confusion.csv,TRUE
+Explorer,"Mean price, Élysée, all room types",519.89,519.89,q07_price_by_neighbourhood.csv,TRUE
+Explorer,"Median price, all neighbourhoods, all room types",218,218,q01_price_summary.csv,TRUE

@@ -1,5 +1,8 @@
 # Paris AirBnB Analysis
 
+| `15_html_report_data.R` | Builds exactly the data each view of the interactive report needs (summaries, or a 5,000-listing sample where a view shows listings), with codebook labels and no listing IDs or coordinates, and checks one number per view against `output/tables/` | processed data, codebook, `output/tables/`, figure colours | `docs/report_data.json`, `output/tables/html_data_checks.csv`, steps H1 to H11 in `documentation/wrangling_log.md` |
+# Paris AirBnB Analysis
+
 **Author:** Kate Leach
 **Course:** BUAN 314-370
 
@@ -70,7 +73,7 @@ buan314-final-project-leach/
 ├── data/
 │   ├── raw/               files exactly as downloaded; never edited (listings file not on GitHub)
 │   └── processed/         cleaned data written by scripts/03_clean_data.R
-├── scripts/               numbered scripts 00 to 14 (see table below)
+├── scripts/               numbered scripts 00 to 15 (see table below)
 ├── documentation/         proposal, provenance, audit, cleaning plan, codebook, logs,
 │                          exploration plan, interpretations, model expectations, postmortem
 ├── output/
@@ -81,7 +84,7 @@ buan314-final-project-leach/
 ├── report/static/         LaTeX report: main.tex, sections/, appendices/, references.bib,
 │                          generated/ (numbers and tables written by script 13), figure colours
 ├── presentation/          slides
-└── docs/                  the interactive HTML report
+└── docs/                  the interactive HTML report and its data file (report_data.json)
 ```
 
 ## Scripts

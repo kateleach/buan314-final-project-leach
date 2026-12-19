@@ -8,7 +8,7 @@
 # What it does:
 #   1. Checks that every R package the scripts use is installed. If any is
 #      missing it stops and prints the one line to install them.
-#   2. Runs every numbered script in scripts/ (00_ to 11_) in order. Each
+#   2. Runs every numbered script in scripts/ (00_ to 15_) in order. Each
 #      script runs in its own fresh R session, so nothing left over from one
 #      script can affect the next.
 #   3. Reports each step as it finishes, with its run time, and stops at the
