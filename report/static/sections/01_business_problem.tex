@@ -1,0 +1,22 @@
+\section{Business problem}\label{sec:problem}
+
+\subsection{Setting and decision-maker}
+Paris is one of the largest Airbnb markets in the world, and a visitor planning a stay faces tens of thousands of listings that differ in size, location, quality and price. The decision-maker in this report is an \textbf{international traveller} who is about to book an Airbnb in Paris. Before booking, the traveller wants to know which listing features really come with higher nightly prices, what a fair price for a given kind of listing looks like, and how to avoid paying more than similar listings cost.
+
+\subsection{Problem statements}
+The project framed one business question in three ways:
+
+\begin{description}[style=nextline]
+  \item[Descriptive] For an international traveler wanting to find an Airbnb to stay in Paris, how does nightly price (in euros) differ across number of amenities, bedrooms, bathrooms, guest capacity, neighborhood and rating for Paris Airbnb listings from September 2026 (where each row is one listing), so that travelers know which features really come with higher prices and what is worth paying more for?
+  \item[Predictive] For an international traveler looking at listing before booking an Airbnb for their stay in Paris, what is the predicted price per night (in euros) based on the number of amenities, bedrooms, bathrooms, guest capacity, neighborhood, and rating, using Paris Airbnb's listings from September 2026 (where each row is one listing). And does the listing cost more than the median for listings with the same guest count, neighborhood and room type, so that the traveler can avoid paying more than similar listings?
+  \item[Prescriptive] For an international traveler looking to stay in Paris, which listing should they book to get the highest rating and most amenities per euro, staying within a set nightly budget (for example, 150 euros), their guest count, and their must-have amenities, using Paris Airbnb listings from September 2026 (where each row is one listing), so they get the most comfort for their money without overpaying?
+\end{description}
+
+This report takes up the \textbf{descriptive} and \textbf{predictive} statements. The descriptive statement is answered in Section~\ref{sec:eda} and the predictive statement in Section~\ref{sec:models}. The prescriptive statement needs an optimisation method beyond this course; Section~\ref{sec:next} restates it as a decision, an objective and constraints.
+
+\subsection{Related work}
+The usual way to study what a product's features are worth is the hedonic price approach, which treats the price of a differentiated product as made up of the implicit prices of its characteristics \parencite{rosen1974}. Airbnb listings suit this approach well: each listing is a bundle of size, location, quality and host characteristics, and each has a posted nightly price. Airbnb itself has been described as a disruptive innovation that created a large, informal tourism accommodation sector alongside hotels \parencite{guttentag2015}.
+
+Several studies have applied hedonic pricing to Airbnb listings \parencite{gibbs2018,chen2017}. \textcite{wang2017} studied 180,533 listings in 33 cities with ordinary least squares and quantile regression, grouping 25 explanatory variables into host attributes, site and property attributes, amenities and services, rental rules, and online review ratings. \textcite{chen2017}, using 5,779 listings in Austin, Texas, found that a listing's functional characteristics were significantly associated with its price, while the effect of its reputation was weak. Trust and reputation on Airbnb have also been studied through hosts' personal photos \parencite{ert2016}. This report applies the same kind of reasoning to a single, recent snapshot of Paris, with the features a traveller sees before booking: guest capacity, bedrooms, beds, bathrooms, amenities, rating, neighbourhood and room type.
+
+For the yes/no question, this report uses a linear probability model: an ordinary linear regression of a 0/1 outcome, whose prediction is read as a probability. Its known limits are that predictions can fall below 0 or above 1 and that the ordinary least squares estimates can be biased in some conditions \parencite{horrace2006}; Section~\ref{sec:yesmodel} reports how often the first problem occurs.

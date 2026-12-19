@@ -1,0 +1,11 @@
+\section{Limitations}\label{sec:limits}
+
+\paragraph{Coverage.} The data are a single snapshot of listings scraped in September 2026. Prices are posted nightly prices at that moment, not prices paid, and they can change with the season, the day of the week and the length of stay. Results may not hold for other months or other cities.
+
+\paragraph{Who is missing.} \NNoPrice{} of the \NRaw{} listings in the raw file had no price and are excluded, so the analysis describes listings that were showing a price. The \NOverTenK{} listings above \eur{10,000} per night were removed. The \NUnrated{} listings with no rating, all with no reviews, are excluded from every analysis that uses rating, including the yes/no model; their mean price (\eur{\UnratedMean}) is higher than that of rated listings, so the rating results describe a different group from the whole market.
+
+\paragraph{Measurement.} The amenity count counts every item in the host's list equally, so a kettle counts the same as air conditioning. Bathrooms and the shared-bathroom flag are read from free text. Days available in the next 30 days is a calendar snapshot that does not separate nights that are booked from nights the host has blocked. Inside Airbnb shifts listing locations by up to 150 metres, which does not affect the neighbourhood labels used here.
+
+\paragraph{What description cannot establish.} Every result is an association between listings. The data cannot show that adding a bathroom or an amenity would raise a listing's price, nor why prices differ: listings differ in many ways the data do not record, such as size in square metres, view, decoration and the host's pricing strategy.
+
+\paragraph{How the models were judged.} Both models were fitted on all rows with the values they need and judged on those same rows. Their $R^2$, root mean squared error and share classified correctly therefore describe how well they fit these listings; they will usually look better than the models would perform on listings they have not seen. The linear probability model also gives \YmOutsideN{} predictions outside 0 to 1, which cannot be read as probabilities.

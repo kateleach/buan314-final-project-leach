@@ -1,0 +1,10 @@
+\section{Findings and recommendations}\label{sec:findings}
+
+\subsection{Answer to the descriptive statement}
+Across the \NProcessed{} Paris listings, the features that come with higher nightly prices are, above all, size and location. Guest capacity, bathrooms and bedrooms each account for about 14\% of the variation in price on their own, and holding the other features fixed each additional bathroom is associated with \eur{\FullBathrooms} more per night and each additional guest with \eur{\FullGuests}. Location matters even for comparable listings: an Élysée listing costs about \eur{\ElyseeGapFull} more than a Buttes-Montmartre listing with the same features. Amenities and rating, by contrast, have only weak associations with price (\eur{\FullAmen} per amenity and \eur{\FullRating} per rating point, holding the other features fixed), and a shared bathroom is associated with a lower price. All of these are associations among listings at one point in time, not causes.
+
+\subsection{What the models add}
+The price model turns these associations into a predicted price for a given listing, but with $R^2 = \PmRsq$ and a root mean squared error of \eur{\PmRMSE} it is a rough guide rather than an exact price: it explains about a quarter of the variation in price, and many listings are priced well above what their features predict. The yes/no model adds a different kind of information: it flags whether a listing is likely to cost more than similar listings, and it is right \YmCorrect\% of the time against \YmBaseline\% by always guessing ``no''. Listings with more open days, higher ratings and private bathrooms are more likely to be priced above similar listings.
+
+\subsection{Recommendations}
+\kate{Your recommendations for the traveller: what they should do or look at next when choosing a listing, based on the findings above (for example, which features are worth paying more for, and how to use the comparison with similar listings). Two to four sentences or bullet points.}

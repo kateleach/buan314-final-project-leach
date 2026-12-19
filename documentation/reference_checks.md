@@ -1,0 +1,27 @@
+# Reference checks for the LaTeX report
+
+Checked 19 Dec 2026. Every reference in `report/static/references.bib` is listed here, with how it was confirmed. A reference goes into the bibliography only after it is confirmed. **What the report says about each source is limited to what was actually read**: where only the title and publication details could be confirmed (the publisher's page refused automated access), the report cites the source only for what its title states.
+
+| Reference | DOI or URL | How it was confirmed | What was confirmed | What the report uses it for |
+|---|---|---|---|---|
+| Rosen (1974) | https://doi.org/10.1086/260169 | Crossref record | Rosen, S. (1974). Hedonic prices and implicit markets: Product differentiation in pure competition. *Journal of Political Economy, 82*(1), 34–55. | The idea of hedonic prices: a product's price viewed as the sum of the values of its characteristics (the title's subject). |
+| Wang & Nicolau (2017) | https://doi.org/10.1016/j.ijhm.2016.12.007 | Crossref record; abstract read (Semantic Scholar) | *International Journal of Hospitality Management, 62*, 120–131. Abstract: 180,533 Airbnb offers in 33 cities; ordinary least squares and quantile regression; 25 explanatory variables in five groups (host attributes, site and property attributes, amenities and services, rental rules, online review ratings). | An earlier study of Airbnb price determinants across many cities with OLS. |
+| Chen & Xie (2017) | https://doi.org/10.1108/IJCHM-10-2016-0606 | Crossref record; abstract read (Emerald landing page) | *International Journal of Contemporary Hospitality Management, 29*(9), 2405–2424. Abstract: hedonic price model; 5,779 listings (4,602 hosts) in Austin, Texas; functional characteristics significantly associated with price; listing reputation's effect weak. | Hedonic pricing of Airbnb listings; weak link between reputation and price. |
+| Gibbs et al. (2018) | https://doi.org/10.1080/10548408.2017.1308292 | Crossref record only (publisher page refused automated access; abstract not available) | Gibbs, C., Guttentag, D., Gretzel, U., Morton, J., & Goodwill, A. (2018). Pricing in the sharing economy: A hedonic pricing model applied to Airbnb listings. *Journal of Travel & Tourism Marketing, 35*(1), 46–56. | Cited only as an application of a hedonic pricing model to Airbnb listings (its title). |
+| Ert, Fleischer & Magen (2016) | https://doi.org/10.1016/j.tourman.2016.01.013 | Crossref record only (abstract not available) | *Tourism Management, 55*, 62–73. Title: Trust and reputation in the sharing economy: The role of personal photos in Airbnb. | Cited only for studying trust and reputation in Airbnb (its title). |
+| Guttentag (2015) | https://doi.org/10.1080/13683500.2013.827159 | Crossref record only (abstract not available) | *Current Issues in Tourism, 18*(12), 1192–1217. Title: Airbnb: Disruptive innovation and the rise of an informal tourism accommodation sector. | Cited only for describing Airbnb as an informal accommodation sector (its title). |
+| Horrace & Oaxaca (2006) | https://doi.org/10.1016/j.econlet.2005.08.024 | Crossref record; abstract read (Semantic Scholar) | *Economics Letters, 90*(3), 321–327. Abstract: bias and inconsistency results for OLS on the linear probability model, with sufficient conditions for unbiasedness and consistency. | The linear probability model's known limits (predictions outside 0 to 1). |
+| Machado, Oliveira & Fernandes (2009) | https://doi.org/10.1109/TVCG.2009.113 | Crossref record | *IEEE Transactions on Visualization and Computer Graphics, 15*(6), 1291–1298. A physiologically-based model for simulation of color vision deficiency. | The colour-vision simulation used to check the figure palette (scripts/07). |
+| Okabe & Ito (2008) | https://jfly.uni-koeln.de/color/ | Page opened (HTTP 200); page title "Color Universal Design (CUD) / Colorblind Barrier Free" | Public web page. | Source of the colour palette for room type and yes/no categories. |
+| Wickham (2016), *ggplot2* | https://doi.org/10.1007/978-3-319-24277-4 | Crossref record | Springer, Use R! series. | Software used for every figure. |
+| R Core Team (2026) | https://doi.org/10.32614/R.manuals ; https://www.R-project.org/ | `citation()` in R 4.6.1; DOI resolves (HTTP 200); site opened | R: A language and environment for statistical computing. | Software. |
+| Wickham et al. (2026), *dplyr* 1.2.1 | https://doi.org/10.32614/CRAN.package.dplyr | `citation("dplyr")`; DOI resolves; CRAN page shows version 1.2.1 | Wickham, François, Henry, Müller & Vaughan. | Software. |
+| Ushey & Wickham (2026), *renv* 1.3.1 | https://doi.org/10.32614/CRAN.package.renv | `citation("renv")`; DOI resolves; CRAN page shows version 1.3.1 | | Software (replication package). |
+| Inside Airbnb (2026), Paris listings | https://insideairbnb.com/get-the-data/ | Page opened (HTTP 200); file and checksum in `documentation/data_provenance.md` | Paris, Île-de-France, France, detailed listings, 16 September 2026; CC BY 4.0. | The data. |
+| Creative Commons (CC BY 4.0) | https://creativecommons.org/licenses/by/4.0/ | Page opened (HTTP 200) | Attribution 4.0 International. | The data licence. |
+
+## Dropped
+
+| Reference | Why it was dropped |
+|---|---|
+| Teubner, Hawlitschek & Dann (2017), "Price determinants on AirBnB" | The DOI I had (10.22381/JSME5420174) belongs to a different article in Crossref, and the correct one could not be confirmed. |

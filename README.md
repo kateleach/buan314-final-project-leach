@@ -70,14 +70,16 @@ buan314-final-project-leach/
 ├── data/
 │   ├── raw/               files exactly as downloaded; never edited (listings file not on GitHub)
 │   └── processed/         cleaned data written by scripts/03_clean_data.R
-├── scripts/               numbered scripts 00 to 11 (see table below)
+├── scripts/               numbered scripts 00 to 14 (see table below)
 ├── documentation/         proposal, provenance, audit, cleaning plan, codebook, logs,
 │                          exploration plan, interpretations, model expectations, postmortem
 ├── output/
 │   ├── tables/            summary tables and model results (CSV and TXT)
 │   ├── figures/           figures as PDF (LaTeX report) and PNG (slides)
-│   └── run_report.md      written by run_all.R: run time and files written
-├── report/static/         LaTeX report source, and the shared figure colours (CSS, JSON)
+│   ├── run_report.md      written by run_all.R: run time and files written
+│   └── overleaf_report.zip  the LaTeX report as one ZIP to upload to Overleaf (not on GitHub)
+├── report/static/         LaTeX report: main.tex, sections/, appendices/, references.bib,
+│                          generated/ (numbers and tables written by script 13), figure colours
 ├── presentation/          slides
 └── docs/                  the interactive HTML report
 ```
@@ -100,6 +102,9 @@ Built from each script's header and the files it reads and writes. `run_all.R` r
 | `09_model_price.R` | Part 8 price model: ordinary linear regression of price on six predictors, using all rows | processed data | `output/tables/model_price_*`, `output/figures/model_price_*` |
 | `10_model_above_median.R` | Part 8 yes/no model: linear probability model of "costs more than similar listings" on six predictors, using all rows | processed data | `output/tables/model_yes_*`, `output/figures/model_yes_*` |
 | `11_model_cases.R` | Predictions from both models for three scenario listings, flagging any value outside the data | processed data | `output/tables/model_case_predictions.csv` |
+| `12_report_figures.R` | The four remaining report figures: price histogram (Q1), price by guests and room type (Q4), slopes alone vs full model (Q9), neighbourhood gaps alone vs full model (Q11) | processed data, `output/tables/` | `output/figures/q01_*`, `q04_price_by_guests_room_type*`, `q09_*`, `q11_*`, `output/tables/q04_figure_data.csv` |
+| `13_report_tables.R` | Writes every number the report quotes as a LaTeX command, and the report's tables | `output/tables/`, `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/generated/numbers.tex`, `report/static/generated/tables/*.tex` |
+| `14_build_overleaf_zip.R` | Assembles the self-contained Overleaf project (LaTeX, figures, replication package), checks every figure, input, citation and number exists, and zips it | `report/static/`, `output/figures/`, scripts, processed data | `output/overleaf_report.zip` |
 
 ## AI-use statement
 

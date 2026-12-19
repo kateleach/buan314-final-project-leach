@@ -1,0 +1,21 @@
+\section{Preparing the data}\label{sec:prep}
+
+All cleaning happens in one script (\var{scripts/03\_clean\_data.R}), which applies only the steps I approved, checks the row count after each one and stops if a count differs from the plan. The raw file is never changed. Table~\ref{tab:cleaning} lists the decisions that matter; the full wrangling log is in Appendix~\ref{app:wrangling}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Cleaning decisions that change rows or create variables, with their effect on the row count. Step numbers follow the cleaning plan.}
+  \label{tab:cleaning}
+  \input{generated/tables/tab_cleaning}
+\end{table}
+
+Three decisions remove listings:
+\begin{itemize}
+  \item \textbf{No price (step 4).} \NNoPrice{} listings had no nightly price. Price is the outcome in every problem statement, so these rows cannot be used; this is the largest change, leaving \NAfterPrice{} listings.
+  \item \textbf{Price above \eur{10,000} (step 5).} \NOverTenK{} listings posted prices above \eur{10,000} per night, up to \eur{100,666}. They are far outside what the traveller in this report would pay, and although they were only 0.07\% of listings they changed the all-features regression a great deal.
+  \item \textbf{Placeholder maximum stays (step 21).} \NMaxNightsDrop{} listings had a maximum stay above 1,125 nights (three at 2,147,483,647), which look like placeholder values.
+\end{itemize}
+
+Other decisions create the variables the analysis needs without removing rows. The bathroom count and a shared-bathroom flag are read from the bathroom text, because the raw numeric bathroom column is empty. The number of amenities is counted from each listing's amenity list. The \NUnrated{} listings with no rating (all with no reviews) are kept, with rating left missing, so that analyses not using rating still include them. Then, the yes/no target \var{above\_similar\_median} is coded 1 when a listing's price is above the median price of listings with the same guest count, neighbourhood and room type (\NSimilarGroups{} such groups), and 0 otherwise: \NYes{} listings are coded 1 and \NNo{} are coded 0.
+
+\paragraph{Software and reproducibility.} All data work, models and figures are done in R \parencite{rcore2026}, mainly with \textit{dplyr} \parencite{dplyr2026} and \textit{ggplot2} \parencite{wickham2016}. The package versions are recorded with \textit{renv} \parencite{renv2026}, and one master script re-runs every step from the raw download to the numbers and tables in this report; every number quoted in the text is written by a script, not typed by hand. Figures share one style: categories keep the same colour in every figure, using colours from the Okabe--Ito palette \parencite{okabe2008}, and the palette was checked under simulated colour-vision deficiency \parencite{machado2009}.

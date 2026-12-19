@@ -176,6 +176,7 @@ m("CorrPriceBath", num(cr("Nightly price", "Number of bathrooms"), 3))
 m("CorrPriceBedrooms", num(cr("Nightly price", "Number of bedrooms"), 3))
 m("CorrPriceAvail", num(cr("Nightly price", "Days available"), 3))
 m("CorrGuestsBeds", num(cr("Maximum number of guests", "Number of beds"), 3))
+cru <- rd("correlation_matrix_rows_used.csv"); m("CorrMinRows", int(min(as.matrix(cru[, -1]), na.rm = TRUE)))
 m("CorrTargetAvail", num(cr("Days available in the next 30 days", "Costs more"), 3))
 
 # ---- Price model (Part 8) ------------------------------------------------------------
@@ -347,7 +348,7 @@ write_tab("tab_cases",
 write_tab("tab_codebook",
           tb(paste0("\\texttt{", esc(codebook$variable), "}"), esc(codebook$label), esc(codebook$type),
                  esc(codebook$units), esc(str_remove(codebook$missing, " \\(.*$")), esc(str_trunc(codebook$definition, 150))),
-          "@{}p{2.9cm}p{2.6cm}p{1.3cm}p{1.6cm}p{1.0cm}p{5.3cm}@{}",
+          "@{}p{2.9cm}p{2.6cm}p{1.3cm}p{1.6cm}p{1.0cm}p{4.8cm}@{}",
           c("Variable", "Label", "Type", "Units", "Missing", "Definition (publisher's words)"),
           caption = "Codebook: every variable in the processed data. Definitions are quoted from the Inside Airbnb data dictionary; the full codebook, with observed values and transformations, is in documentation/codebook.md.",
           label = "tab:codebook", long = TRUE, size = "\\footnotesize")
@@ -356,7 +357,7 @@ write_tab("tab_codebook",
 write_tab("tab_wrangling",
           tb(esc(wl_tab$step), esc(wl_tab$what), esc(wl_tab$why), esc(wl_tab$before), esc(wl_tab$after),
                  esc(str_remove(wl_tab$script, "^scripts/"))),
-          "@{}p{0.9cm}p{5.6cm}p{4.6cm}p{1.2cm}p{1.2cm}p{1.6cm}@{}",
+          "@{}p{0.9cm}p{5.0cm}p{3.8cm}p{1.2cm}p{1.2cm}p{1.6cm}@{}",
           c("Step", "What changed", "Why", "Rows before", "Rows after", "Script"),
           caption = "Wrangling log: every step that changed rows or columns, from documentation/wrangling\\_log.md.",
           label = "tab:wrangling", long = TRUE, size = "\\footnotesize")

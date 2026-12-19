@@ -1,0 +1,13 @@
+% Executive summary: at most 250 words. Findings come from Kate's interpretations
+% (documentation/interpretations.md); the recommendation is Kate's to write.
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+
+An international traveller choosing an Airbnb in Paris needs to know which listing features come with higher nightly prices and whether a listing costs more than similar ones. This report uses the \NProcessed{} Paris listings with a nightly price in Inside Airbnb's September 2026 data.
+
+Three main findings stand out. First, a typical listing costs \eur{\PriceMedian} per night (median), while a small number of expensive listings raise the mean to \eur{\PriceMean}. Second, size goes with price: guest capacity, bathrooms and bedrooms are each associated with higher prices, and together with the other features they account for about \FullRsqPct\% of the variation in price. Third, location matters even for comparable listings: an Élysée listing costs about \eur{\ElyseeGapFull} more per night than a Buttes-Montmartre listing with the same features.
+
+A linear regression predicts price with $R^2 = \PmRsq$ and a typical error of \eur{\PmRMSE}, so it cannot price an individual listing accurately. A linear probability model identifies listings that cost more than similar listings correctly \YmCorrect\% of the time, against \YmBaseline\% by always guessing ``no''. Both were judged on the listings used to fit them.
+
+\kate{Your recommendation for the traveller in one or two sentences (what they should do or look at next). Keep the whole summary at 250 words or fewer.}
+\clearpage

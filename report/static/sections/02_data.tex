@@ -1,0 +1,14 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Source and provenance.} The data are Inside Airbnb's detailed listings file for Paris, Île-de-France, released on 16 September 2026 \parencite{insideairbnb2026}. Inside Airbnb compiles publicly available information from the Airbnb website and publishes it under a Creative Commons Attribution 4.0 licence, while asking users not to republish the data. The file was downloaded by a script (\var{scripts/01\_download\_data.R}) that records its address, download time, size and SHA-256 checksum, so anyone can confirm they are using the same file. As downloaded it has \NRaw{} rows and \NColsRaw{} columns. Variable definitions are quoted from the publisher's data dictionary.
+
+\paragraph{What one row is.} One row is one Airbnb listing in Paris, identified by Airbnb's listing ID. Each listing appears once.
+
+\paragraph{Size and coverage.} After cleaning (Section~\ref{sec:prep}), the processed data hold \NProcessed{} listings and \NColsProcessed{} variables. They cover all \NNeighbourhoods{} Paris arrondissements, which Inside Airbnb labels by name (for example Élysée for the 8th and Buttes-Montmartre for the 18th). Entire homes and apartments make up \ShareEntireHome\% of listings (\NEntireHome). The data are one snapshot: prices are the nightly prices posted when the listings were scraped in September 2026, not prices paid. Table~\ref{tab:keyvars} lists the key variables; Appendix~\ref{app:codebook} gives the full codebook.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Key variables in the processed data (\NProcessed{} listings). ``Missing'' is the share of listings with no value.}
+  \label{tab:keyvars}
+  \input{generated/tables/tab_key_variables}
+\end{table}

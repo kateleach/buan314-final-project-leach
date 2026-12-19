@@ -1,0 +1,13 @@
+\section{Next steps}\label{sec:next}
+
+\subsection{Testing and improving the predictions (BUAN 381)}
+The first step is to measure how well the models predict listings they have not seen. Holding back part of the data as a test set, or using cross-validation, would give an honest estimate of the prediction error to compare with the in-sample figures in this report. With that in place, the models could be improved and compared: for example by modelling the logarithm of price, which suits its long right tail and cannot give negative predictions; by using a classification method whose predictions stay between 0 and 1; by testing other predictors and interactions, such as guest capacity by room type; and by choosing among competing models on test-set performance rather than on fit to the same rows.
+
+\subsection{The prescriptive statement}
+\begin{description}[style=nextline]
+  \item[Statement] For an international traveler looking to stay in Paris, which listing should they book to get the highest rating and most amenities per euro, staying within a set nightly budget (for example, 150 euros), their guest count, and their must-have amenities, using Paris Airbnb listings from September 2026 (where each row is one listing), so they get the most comfort for their money without overpaying?
+  \item[Decision] Which listing to book.
+  \item[Objective] The highest rating and the most amenities per euro of nightly price.
+  \item[Constraints] The nightly price is within the traveller's budget (for example, \eur{150}); the listing accommodates the traveller's group; and it has every must-have amenity.
+  \item[Further data needed] Availability and prices for the traveller's actual dates (Inside Airbnb's calendar file, joined to listings by ID); the total cost of a stay including cleaning and service fees; a way to weigh rating against amenities, set by the traveller; and, for a fair comparison, the predicted price or the yes/no flag from this report, so that the traveller can avoid listings priced above similar ones.
+\end{description}

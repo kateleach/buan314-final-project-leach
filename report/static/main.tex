@@ -1,0 +1,99 @@
+% =============================================================================
+% Paris AirBnB Analysis: research report (BUAN 314-370)
+% Compile with pdfLaTeX and Biber (Overleaf does this automatically).
+% Numbers and tables come from generated/ (written by scripts/13_report_tables.R);
+% figures come from figures/ (copied from output/figures by scripts/14).
+% =============================================================================
+\documentclass[11pt]{article}
+
+% ---- Page, fonts, language ----------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{eurosym}
+\DeclareUnicodeCharacter{20AC}{\euro}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---- Maths, tables, figures ------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ---- References (APA 7, author-year) -----------------------------------------------
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage[hidelinks]{hyperref}
+
+% ---- Project commands ---------------------------------------------------------
+\input{generated/numbers}
+\newcommand{\eur}[1]{\euro{}#1}
+\newcommand{\var}[1]{\texttt{#1}}
+% Text Kate still has to supply is shown in a coloured box, so nothing is missed.
+\newcommand{\kate}[1]{\par\noindent\fcolorbox{orange}{orange!10}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{For Kate to write:} #1}}\par}
+
+\newcommand{\repourl}{https://github.com/kateleach/buan314-final-project-leach}
+
+\begin{document}
+
+% =============================================================================
+% Title page
+% =============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\LARGE\bfseries Paris AirBnB Analysis\par}
+  \vspace{0.6cm}
+  {\large What Paris Airbnb listings cost per night, which features go with higher prices,\\ and how well simple models predict price\par}
+  \vspace{2cm}
+  {\large Kate Leach\par}
+  \vspace{0.3cm}
+  {BUAN 314-370\par}
+  \vspace{0.3cm}
+  {\today\par}
+  \vfill
+  \begin{tabular}{@{}ll@{}}
+    Repository: & \url{\repourl} \\
+    Interactive report: & \textit{[address to be added once the interactive report is published]} \\
+  \end{tabular}
+  \vspace{1cm}
+\end{titlepage}
+
+\input{sections/00_executive_summary}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing_data}
+\input{sections/04_exploratory_analysis}
+\input{sections/05_predictive_models}
+\input{sections/06_findings}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+
+\clearpage
+\printbibliography[heading=bibnumbered, title={References}]
+
+\clearpage
+\appendix
+\input{appendices/A_codebook}
+\input{appendices/B_wrangling_log}
+\input{appendices/C_ai_use}
+
+\end{document}

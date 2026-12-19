@@ -1,0 +1,92 @@
+\section{Exploratory analysis}\label{sec:eda}
+
+This section answers the descriptive problem statement one sub-question at a time. Every result describes an association between listings in the September 2026 data; none shows that a feature causes a higher or lower price. Averages and regressions use every listing that has the values involved, and the count behind each number is given. ``On its own'' means a regression of price on that one feature; ``holding the other features fixed'' means the regression with all features together (Q8).
+
+\subsection{Q1. What does a Paris listing cost per night?}
+The typical listing costs \eur{\PriceMedian} per night (the median), and the middle half of listings cost between \eur{\PriceQone} and \eur{\PriceQthree}. The mean is higher, at \eur{\PriceMean}, because a smaller number of very expensive listings pull it up: the mean is \eur{\PriceMeanMinusMedian} above the median. Prices run from \eur{\PriceMin} to \eur{\PriceMax} (\NProcessed{} listings). Figure~\ref{fig:q1} shows this long right tail; the price axis is on a log scale so that the bulk of listings can be seen.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{q01_price_histogram.pdf}
+  \caption{Distribution of nightly price, all \NProcessed{} listings. The solid line marks the median and the dashed line the mean.}
+  \label{fig:q1}
+\end{figure}
+
+\subsection{Q2. Do listings with more beds cost more?}
+Most listings are small: \BedsShareOneTwo\% have one or two beds (\BedsShareOne\% with one bed and \BedsShareTwo\% with two). The mean price rises from \eur{\BedsMeanOne} for one bed to \eur{\BedsMeanTwo} for two, \eur{\BedsMeanThree} for three, \eur{\BedsMeanFour} for four and \eur{\BedsMeanFive} for five beds. Above five beds the pattern is uneven, and groups above eight beds hold fewer than 30 listings each. On its own, each additional bed is associated with about \eur{\BedsSlope} more per night (\BedsN{} listings; $R^2 = \BedsRsq$).
+
+\subsection{Q3. Do bathrooms matter?}
+\BathPrivateShare\% of listings (\BathPrivateN) have a private bathroom. Listings with a shared bathroom (\BathSharedN) have a mean price of \eur{\BathSharedMean}, against \eur{\BathPrivateMean} for listings with a private one. The mean price rises from \eur{\BathMeanOne} for one bathroom to \eur{\BathMeanTwo} for two and \eur{\BathMeanThree} for three. On its own, each additional bathroom is associated with about \eur{\BathSlope} more per night (\BathN{} listings; $R^2 = \BathRsq$).
+
+\subsection{Q4. Does price rise with guest capacity, and does room type change that?}
+The mean price climbs from \eur{\GuestMeanOne} for one guest to \eur{\GuestMeanFour} for four, \eur{\GuestMeanSix} for six and \eur{\GuestMeanEleven} for eleven; beyond eleven guests the averages become irregular and some groups hold fewer than 30 listings. On its own, each additional guest is associated with about \eur{\GuestSlope} more per night (\NProcessed{} listings), and guest capacity accounts for more of the variation in price than any other single feature ($R^2 = \GuestRsq$).
+
+Figure~\ref{fig:q4} splits this by room type, using medians because prices are skewed. Up to four guests, private rooms and entire homes have almost the same median price (for two guests \eur{\MedPrivateTwo} against \eur{\MedEntireTwo}; for four, \eur{\MedPrivateFour} against \eur{\MedEntireFour}). For larger groups, entire homes cost more (six guests: \eur{\MedEntireSix} against \eur{\MedPrivateSix}). Hotel rooms are the most expensive for the guest counts where there are enough of them to compare.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{q04_price_by_guests_room_type.pdf}
+  \caption{Median nightly price by maximum number of guests, one line per room type. Only room type and guest-count groups with 30 or more listings are shown (\FigTwoShown{} of \NProcessed{} listings).}
+  \label{fig:q4}
+\end{figure}
+
+\subsection{Q5. Do more amenities come with higher prices?}
+Listings list between 1 and \AmenMax{} amenities (median \AmenMedian). The relationship with price is weak: on its own, each additional amenity is associated with about \eur{\AmenSlope} more per night (\AmenN{} listings), and amenities account for less than 1\% of the variation in price ($R^2 = \AmenRsq$). Holding the other features fixed, the amount falls to \eur{\FullAmen} per amenity.
+
+\subsection{Q6. Does price rise with the rating?}
+Higher-rated listings tend to cost a little more, mainly at the top of the scale. The mean price stays between \eur{\RatingLowMin} and \eur{\RatingLowMax} for ratings below 4.8, then rises to \eur{\RatingMeanD} for ratings from 4.8 to below 4.9 and \eur{\RatingMeanE} for ratings of 4.9 to 5 (Figure~\ref{fig:q6line}). Figure~\ref{fig:q6scatter} shows every rated listing: on its own, each additional rating point is associated with about \eur{\RatingSlope} more per night (\NRated{} rated listings), but rating accounts for almost none of the variation in price ($R^2 = \RatingRsq$). The \NUnrated{} listings with no rating are not included; their mean price is \eur{\UnratedMean}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{q06_price_by_rating_line.pdf}
+  \caption{Mean nightly price by rating group (\NRated{} rated listings). Each dot sits at its group's mean rating; the light bar shows the range of ratings the group covers.}
+  \label{fig:q6line}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{q06_price_by_rating_scatter.png}
+  \caption{Nightly price (log scale) against rating for every rated listing, with the ordinary linear regression line (\NRated{} listings).}
+  \label{fig:q6scatter}
+\end{figure}
+
+\subsection{Q7. Which neighbourhoods cost the most?}
+Élysée is the most expensive neighbourhood by both mean (\eur{\ElyseeMean}) and median (\eur{\ElyseeMedian}; \ElyseeN{} listings). By median price, Louvre is second (\eur{\LouvreMedian}); by mean, Passy is second (\eur{\PassyMean}) because it has some very expensive listings. Ménilmontant is the most affordable by both measures, with a mean of \eur{\MenilMean} and a median of \eur{\MenilMedian}; it holds \MenilShare\% of listings (\MenilN). Neighbourhood on its own accounts for \PctNbhd\% of the variation in price ($R^2 = \NbhdRsq$).
+
+\subsection{Q8. What happens when all features are considered together?}
+A regression of price on bedrooms, beds, bathrooms, shared bathroom, guests, amenities, rating and neighbourhood uses the \FullN{} listings with all of these values (\FullLeftOut{} left out, mostly for having no rating). Holding the other features fixed, each additional bathroom is associated with \eur{\FullBathrooms} more per night, each additional guest with \eur{\FullGuests}, each bedroom with \eur{\FullBedrooms}, each rating point with \eur{\FullRating} and each amenity with \eur{\FullAmen}; a shared bathroom is associated with \eur{\FullShared} less.
+
+The amount for beds is \eur{\FullBeds} per bed. This does not contradict Q2: listings with more beds also tend to have more bedrooms, bathrooms and guest capacity, so on its own a bed carries part of their association with price. Once those are held fixed, an extra bed adds almost nothing. The intercept (\eur{\FullIntercept}) is the predicted price for a listing with zero of every numeric feature, which no real listing has; it only anchors the equation.
+
+\subsection{Q9. How does each feature's amount change in the full model?}
+Figure~\ref{fig:q9} compares each feature's amount on its own with its amount holding the other features fixed. Every amount moves toward zero: bathrooms fall from \eur{\BathSlope} to \eur{\FullBathrooms} per bathroom, bedrooms from \eur{\BedroomsSlope} to \eur{\FullBedrooms}, guests from \eur{\GuestSlope} to \eur{\FullGuests}, rating from \eur{\RatingSlope} to \eur{\FullRating}, and the gap for a shared bathroom narrows from \eur{\SharedGapAlone} to \eur{\FullShared} less. Beds changes sign. This happens because size features go together (guests and beds are correlated at $r = \CorrGuestsBeds$), so each feature's amount on its own also carries part of the others.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{q09_slopes_alone_vs_full.pdf}
+  \caption{Each feature's association with price on its own (grey) and holding the other features fixed (green). On its own: \NRated{} to \NProcessed{} listings, depending on missing values; full model: \FullN{} listings.}
+  \label{fig:q9}
+\end{figure}
+
+\subsection{Q10. How much of the variation in price do the features account for?}
+Together, the features in Q8 account for about \FullRsqPct\% of the variation in nightly price ($R^2 = \FullRsq$, \FullN{} listings). On their own, guest capacity accounts for \PctGuests\%, bathrooms \PctBath\%, bedrooms \PctBedrooms\% and beds \PctBeds\%; neighbourhood \PctNbhd\%, amenities \PctAmen\%, a shared bathroom \PctShared\% and rating \PctRating\%. This measures how well the regression fits these listings, not how well it would predict listings it has not seen.
+
+\subsection{Q11. Do neighbourhood differences remain once listings are matched on features?}
+Figure~\ref{fig:q11} compares each neighbourhood's price gap from Buttes-Montmartre on its own with the gap holding the other features fixed. Comparing listings with the same features, an Élysée listing costs about \eur{\ElyseeGapFull} more per night than a Buttes-Montmartre listing, down from \eur{\ElyseeGapAlone} when neighbourhood is used alone. Passy falls further, from \eur{\PassyGapAlone} to \eur{\PassyGapFull}. Part of what makes these areas look expensive is the kind of listings there, which tend to be larger. Even with features matched, central neighbourhoods remain the most expensive (Louvre \eur{\LouvreGapFull} more than Buttes-Montmartre), and Ménilmontant moves from \eur{\MenilGapAlone} to \eur{\MenilGapFull} below.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{q11_neighbourhood_alone_vs_full.pdf}
+  \caption{Difference in nightly price from Buttes-Montmartre for each neighbourhood: neighbourhood alone (grey, \NProcessed{} listings) and holding the other features fixed (green, \FullN{} listings).}
+  \label{fig:q11}
+\end{figure}
+
+\subsection{Correlation matrix}
+Figure~\ref{fig:corr} shows the correlations between every pair of numeric variables, each pair using every listing that has both values. Nightly price is most strongly correlated with guest capacity ($r = \CorrPriceGuests$), bathrooms ($r = \CorrPriceBath$) and bedrooms ($r = \CorrPriceBedrooms$), and with days available in the next 30 days ($r = \CorrPriceAvail$). The yes/no target is most strongly correlated with days available ($r = \CorrTargetAvail$). The size features are strongly correlated with one another, the highest pair being guests and beds ($r = \CorrGuestsBeds$), which explains the shrinking amounts in Q9.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{correlation_heatmap.png}
+  \caption{Correlation matrix of the numeric variables in the processed data. Each pair uses every listing with both values (between \CorrMinRows{} and \NProcessed{} listings).}
+  \label{fig:corr}
+\end{figure}

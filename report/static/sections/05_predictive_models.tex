@@ -1,0 +1,97 @@
+\section{Predictive models}\label{sec:models}
+
+The predictive statement has two parts: a \textbf{regression problem} (predict the nightly price in euros) and a \textbf{classification problem} (predict whether a listing costs more than the median of similar listings). Both are fitted with ordinary linear regression on all rows of the processed data that have the values needed, and both are judged on those same rows. There is no held-out test set, so the fit measures below describe how well each model fits these listings, not how well it would predict new ones.
+
+\subsection{Regression problem: nightly price}\label{sec:pricemodel}
+
+\paragraph{Target and predictors.} The target is \var{price}, the nightly price in euros. The six predictors are guest capacity, bathrooms, bedrooms, neighbourhood, room type and days available in the next 30 days. The first three are the numeric features most correlated with price ($r = \CorrPriceGuests$, \CorrPriceBath{} and \CorrPriceBedrooms); neighbourhood and room type show large differences in average price (Q7, Q4); and days available is correlated with price at $r = \CorrPriceAvail$. Beds was left out because it is correlated with guests at $r = \CorrGuestsBeds$, which would make the two features' separate amounts hard to read. Amenities and rating, though named in the problem statement, were left out because their associations with price are weak ($R^2$ of \AmenRsq{} and \RatingRsq{} on their own) and rating is missing for \NUnrated{} listings.
+
+\paragraph{Fitted equation.} With Entire home/apt and Buttes-Montmartre as the comparison categories, the model is
+\begin{equation}
+  \widehat{\text{price}} = \beta_0 + \beta_1\,\text{guests} + \beta_2\,\text{bathrooms} + \beta_3\,\text{bedrooms} + \beta_4\,\text{days available} + \sum_{k}\gamma_k\,\text{neighbourhood}_k + \sum_{j}\delta_j\,\text{room type}_j,
+\end{equation}
+and the fitted equation, in euros per night, is
+\begin{align}
+  \widehat{\text{price}} = {} & \text{\PmIntercept} + \text{\PmGuests}\times\text{guests} + \text{\PmBath}\times\text{bathrooms} + \text{\PmBed}\times\text{bedrooms} \nonumber\\
+  & + \text{\PmAvail}\times\text{days available} + \text{neighbourhood amount} + \text{room type amount}.
+\end{align}
+Table~\ref{tab:pricemodel} gives every estimate. The room type amounts are \eur{\PmHotel} for a hotel room, \eur{\PmPrivate} for a private room and \eur{\PmShared} for a shared room; the neighbourhood amounts run from \eur{\PmButtesChaumont} (Buttes-Chaumont) to \eur{\PmElysee} (Élysée).
+
+\paragraph{What each slope means.} Each estimate is the difference in predicted price associated with a one-unit difference in that predictor, holding the other predictors fixed. Each additional guest is associated with \eur{\PmGuests} more per night, each bathroom with \eur{\PmBath}, each bedroom with \eur{\PmBed} and each additional open day in the next 30 days with \eur{\PmAvail}. A hotel room is associated with \eur{\PmHotel} more than a comparable entire home, a private room with \eur{\PmPrivate} more and a shared room with \eur{\PmShared}. An Élysée listing is predicted at \eur{\PmElysee} more than a comparable Buttes-Montmartre listing. The intercept anchors the equation and has no practical meaning on its own. Two signs differ from what I expected before seeing the results: listings with more open days and private rooms come out more expensive, not less. A likely reading of the first is that higher-priced listings are booked less often and so have more open days; a private room that matches an entire home on guests, bedrooms and bathrooms is unusual, such as a guesthouse or boutique room, and may be priced more like a hotel stay.
+
+{\input{generated/tables/tab_price_model}}
+
+\paragraph{How well it fits.} The model uses \PmN{} listings (\PmLeftOut{} were left out: \PmLeftBath{} with no bathroom count and \PmLeftBed{} with no bedroom count). It accounts for about \PmRsqPct\% of the variation in nightly price ($R^2 = \PmRsq$), and its root mean squared error is \eur{\PmRMSE}, larger than the median price of \eur{\PriceMedian}. Figure~\ref{fig:pred} shows that the model's predictions stay well below the prices of the most expensive listings, and Figure~\ref{fig:resid} shows that its errors grow with the predicted price. The model also predicts a price below \eur{0} for \PmNegN{} listings (lowest \eur{\PmMinPred}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{model_price_predicted_vs_actual.png}
+  \caption{Predicted against actual nightly price, \PmN{} listings. The red line marks predicted = actual.}
+  \label{fig:pred}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{model_price_errors_vs_predicted.png}
+  \caption{Prediction error (actual minus predicted) against predicted price, \PmN{} listings.}
+  \label{fig:resid}
+\end{figure}
+
+\subsection{Classification problem: does a listing cost more than similar listings?}\label{sec:yesmodel}
+
+\paragraph{Target and predictors.} The target is \var{above\_similar\_median}: 1 if the listing's price is above the median price of listings with the same guest count, neighbourhood and room type, 0 otherwise. Because the target already compares listings within groups defined by guest count, neighbourhood and room type, those three variables add almost nothing as predictors, and price cannot be used because the target is built from it. The six predictors are days available in the next 30 days (the variable most correlated with the target, $r = \CorrTargetAvail$), minimum nights, shared bathroom, rating, amenities and bathrooms.
+
+\paragraph{Fitted equation.} The model is a linear probability model: an ordinary linear regression of the 0/1 target, whose prediction is read as the probability of a yes. The fitted equation is
+\begin{align}
+  \widehat{P}(\text{yes}) = {} & \text{\YmIntercept} + \text{\YmAvail}\times\text{days available} + (\text{\YmMinNights})\times\text{minimum nights} + (\text{\YmShared})\times\text{shared bathroom} \nonumber\\
+  & + \text{\YmRating}\times\text{rating} + \text{\YmAmen}\times\text{amenities} + \text{\YmBath}\times\text{bathrooms},
+\end{align}
+where shared bathroom is 1 if the bathroom is shared and 0 if not. Table~\ref{tab:yesmodel} gives every estimate.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Linear probability model of costing more than similar listings (\YmN{} listings). Estimates are changes in probability; the second column shows them in percentage points.}
+  \label{tab:yesmodel}
+  \input{generated/tables/tab_yes_model}
+\end{table}
+
+\paragraph{What each slope means.} Holding the other predictors fixed, each additional open day in the next 30 days is associated with a probability of costing more than similar listings that is \YmAvailPP{} percentage points higher, each rating point with \YmRatingPP{} points higher, each bathroom with \YmBathPP{} points higher and each amenity with \YmAmenPP{} points higher. A shared bathroom is associated with a probability \YmSharedPP{} points lower, and each additional minimum night with \YmMinNightsPP{} points lower. These are differences in percentage points of probability, not percent changes.
+
+\paragraph{How well it fits.} The model uses \YmN{} listings (\YmLeftOut{} left out, mostly for having no rating) and has $R^2 = \YmRsq$. The share of yes rows, \YmShareYes\%, equals the average predicted probability, \YmMeanPred\%, as it must in a linear regression. Calling a prediction of 0.5 or more a ``yes'', the model classifies \YmCorrect\% of listings correctly, against \YmBaseline\% by always guessing ``no'', the more common outcome (Table~\ref{tab:confusion}). As is usual for a linear probability model \parencite{horrace2006}, some predictions fall outside 0 to 1: \YmBelowN{} below 0 (\YmBelowPct\%) and \YmAboveN{} above 1 (\YmAbovePct\%), ranging from \YmMinP{} to \YmMaxP. Figure~\ref{fig:prob} shows how the predicted probabilities of the yes and no listings overlap around the cutoff.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Classification table at a cutoff of 0.5 (\YmN{} listings).}
+  \label{tab:confusion}
+  \input{generated/tables/tab_confusion}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{model_yes_predicted_probability.pdf}
+  \caption{Predicted probability of costing more than similar listings, for listings that actually do (yes) and do not (no), \YmN{} listings. The dashed line marks the 0.5 cutoff.}
+  \label{fig:prob}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Fit of the two models, both measured on the listings used to fit them.}
+  \label{tab:fit}
+  \input{generated/tables/tab_model_fit}
+\end{table}
+
+\subsection{Predictions for the cases the traveller cares about}
+Table~\ref{tab:cases} gives both models' predictions for six cases. The base case is a typical listing: an entire home in Buttes-Montmartre for three guests, with one bathroom, one bedroom, four open days in the next 30, a two-night minimum, a private bathroom, a rating of \CaseBaseRating{} and \CaseBaseAmen{} amenities. Its predicted price is \eur{\CaseBasePrice} and its predicted probability of costing more than similar listings is \CaseBaseProb. No predictor value in any case lies outside the range seen in the data.
+
+\begin{itemize}
+  \item \textbf{Amenities.} The price model does not use amenities, so its prediction stays at \eur{\CaseBasePrice}. The probability of costing more than similar listings is \CaseAmenOneProb{} with one amenity and \CaseAmenTenProb{} with ten.
+  \item \textbf{A listing priced far above its prediction.} A real Panthéon listing for four guests is predicted at \eur{\CaseRealPred} but posted at \eur{\CaseRealActual}, \CaseRealRmse{} root mean squared errors above its prediction; its predicted probability of costing more than similar listings is \CaseRealProb.
+  \item \textbf{Rating.} The price model does not use rating. The probability of costing more than similar listings is \CaseLowRatingProb{} with a rating of 3.0 and \CaseTopRatingProb{} with a rating of 5.0.
+\end{itemize}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Predictions from both models for six cases (avail.\ = days available in the next 30; amen.\ = amenities). All other predictors as in the base case.}
+  \label{tab:cases}
+  \input{generated/tables/tab_cases}
+\end{table}
