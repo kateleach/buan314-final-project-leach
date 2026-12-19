@@ -1,6 +1,6 @@
 # Paris AirBnB Analysis
 
-| `15_html_report_data.R` | Builds exactly the data each view of the interactive report needs (summaries, or a 5,000-listing sample where a view shows listings), with codebook labels and no listing IDs or coordinates, and checks one number per view against `output/tables/` | processed data, codebook, `output/tables/`, figure colours | `docs/report_data.json`, `output/tables/html_data_checks.csv`, steps H1 to H11 in `documentation/wrangling_log.md` |
+| `15_html_report_data.R` | Builds exactly the data each view of the interactive report needs (summaries, or a 5,000-listing sample where a view shows listings), with codebook labels and no listing IDs or coordinates, and checks one number per view against `output/tables/` | processed data, codebook, `output/tables/`, figure colours, `report/static/generated/numbers.tex` | `docs/report_data.json`, the data block inside `docs/index.html`, `output/tables/html_data_checks.csv`, steps H1 to H11 in `documentation/wrangling_log.md` |
 # Paris AirBnB Analysis
 
 **Author:** Kate Leach

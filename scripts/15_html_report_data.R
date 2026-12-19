@@ -5,13 +5,18 @@
 # report needs (documentation/interactive_plan.md, plus the three model figures
 # that are also in the LaTeX report), and saves them as one file:
 #   docs/report_data.json
+# and writes the same data into the marked block of docs/index.html (between
+# "BEGIN REPORT DATA" and "END REPORT DATA"), so the page is rebuilt whenever the
+# data change. The block also holds every number the text quotes, read from
+# report/static/generated/numbers.tex (written by 13_report_tables.R), so the
+# page and the PDF report quote the same numbers.
 # Every view is summarised or sampled so that it draws at most 5,000 points.
 # Labels come from documentation/codebook.md. No listing IDs, host details or
 # map coordinates are written. Each summary, sample and rounding rule is
 # recorded in documentation/wrangling_log.md (steps H1 to H11).
 # Also writes output/tables/html_data_checks.csv: one number per view from the
 # data file next to the same number in output/tables.
-# Changes no data. Must run after 06, 09, 10 and 12 (it checks against their tables).
+# Changes no data. Must run after 06, 09, 10, 12 and 13 (it checks against their tables).
 
 suppressPackageStartupMessages({ library(dplyr); library(readr); library(stringr); library(jsonlite) })
 
@@ -160,15 +165,39 @@ views$explorer <- list(bin_edges = r2(br11), combinations = v11, start = list(ne
 add_log("H10", "HTML data, explorer: for each of the 105 combinations of neighbourhood (all or one of 20) and room type (all or one of 4), counted listings into 25 log-scale price bins and computed count, median, mean, quartiles and share costing more than similar listings; prices rounded to 2 decimals, shares to 1 decimal",
         "Two controls change the chart and summary without sending individual listings to the page")
 
+# ---- Numbers quoted in the text (same as the PDF report) ------------------------------------------
+nt <- readLines("report/static/generated/numbers.tex", encoding = "UTF-8", warn = FALSE)
+nt <- str_match(nt, "^\\\\newcommand\\{\\\\([A-Za-z]+)\\}\\{(.*)\\}$")
+nt <- nt[!is.na(nt[, 1]), , drop = FALSE]
+numbers <- setNames(as.list(str_replace_all(nt[, 3], c("\\\\textminus\\{\\}" = "\u2212", "\\\\%" = "%", "\\{,\\}" = ","))),
+                    nt[, 2])
+if (any(str_detect(unlist(numbers), "\\\\"))) stop("A number in numbers.tex still contains LaTeX.")
+
 # ---- Write the file --------------------------------------------------------------------------
 out <- list(
   title = "Paris AirBnB Analysis: data for the interactive report",
   source = "Inside Airbnb, Paris, scraped 16 September 2026 (processed data), CC BY 4.0",
   built_by = "scripts/15_html_report_data.R", processed_listings = N,
-  labels = labels, colours = fromJSON("report/static/figure_colors.json"), views = views)
+  labels = labels, colours = fromJSON("report/static/figure_colors.json"), numbers = numbers, views = views)
 write_json(out, "docs/report_data.json", auto_unbox = TRUE, na = "null", digits = NA)
-add_log("H11", "Saved docs/report_data.json (one file with every view of the HTML report); no listing IDs, host details or coordinates",
-        "The interactive report reads its data from this one file")
+
+# ---- Write the same data into the marked block of docs/index.html ------------------------------------
+page <- "docs/index.html"
+if (file.exists(page)) {
+  html <- paste(readLines(page, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  begin <- "<!-- BEGIN REPORT DATA"; end <- "<!-- END REPORT DATA -->"
+  b <- str_locate(html, fixed(begin))[1, "start"]; e <- str_locate(html, fixed(end))[1, "end"]
+  if (is.na(b) || is.na(e) || e < b) stop("docs/index.html has no BEGIN/END REPORT DATA block.")
+  js <- as.character(toJSON(out, auto_unbox = TRUE, na = "null", digits = NA))
+  js <- str_replace_all(js, fixed("</"), "<\\/")               # keeps the block from closing early
+  block <- paste0("<!-- BEGIN REPORT DATA: written by scripts/15_html_report_data.R from the processed data. Do not edit by hand. -->\n",
+                  "<script id=\"report-data\" type=\"application/json\">", js, "</script>\n", end)
+  html <- paste0(substr(html, 1, b - 1), block, substr(html, e + 1, nchar(html)))
+  con <- file(page, open = "wb"); writeBin(charToRaw(enc2utf8(paste0(html, "\n"))), con); close(con)
+  cat(sprintf("Wrote the data block into docs/index.html: page is now %.0f KB\n", file.size(page) / 1024))
+} else cat("docs/index.html not found: data block not written.\n")
+add_log("H11", "Saved docs/report_data.json and wrote the same data, plus the numbers quoted in the text, into the marked data block of docs/index.html; no listing IDs, host details or coordinates",
+        "The page carries its own data, so it works as one file with no internet connection")
 
 # ---- Record the steps in the wrangling log (replacing this script's earlier rows) -------------------
 wl <- readLines("documentation/wrangling_log.md", encoding = "UTF-8", warn = FALSE)
