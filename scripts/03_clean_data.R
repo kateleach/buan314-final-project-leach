@@ -7,7 +7,7 @@
 # Writes:  data/processed/listings_clean.rds   (keeps column types; for later scripts)
 #          data/processed/listings_clean.csv   (same data, opens in a spreadsheet)
 #          documentation/wrangling_log.md      (one row per step)
-#          documentation/codebook.md           (one row per variable kept or created)
+#          (the codebook is written by scripts/04_codebook.R)
 #
 # After each step the script prints rows before and after. If a step affects a
 # different number of rows or values than the plan predicted, it STOPS.
@@ -18,14 +18,11 @@ suppressPackageStartupMessages({
   library(readr)
   library(dplyr)
   library(stringr)
-  library(readxl)
 })
 
 if (!file.exists("README.md")) stop("Run this script from the project folder.")
 
 raw_file  <- "data/raw/listings.csv.gz"
-dict_file <- "data/raw/InsideAirbnbDataDictionary.xlsx"
-dict_sheet <- "listings.csv detail v4.3"
 out_rds   <- "data/processed/listings_clean.rds"
 out_csv   <- "data/processed/listings_clean.csv"
 script    <- "scripts/03_clean_data.R"
@@ -177,57 +174,7 @@ wl <- c("# Wrangling Log", "",
                 ifelse(lg$step == "0", "scripts/01_download_data.R", script)))
 writeLines(wl, "documentation/wrangling_log.md", useBytes = TRUE)
 
-# ---- Codebook ---------------------------------------------------------------
-d <- read_excel(dict_file, sheet = dict_sheet, col_names = FALSE, .name_repair = "minimal", col_types = "text")
-h <- which(d[[1]] == "Field")[1]; d <- d[(h + 1):nrow(d), ]
-desc <- setNames(d[[4]], d[[1]])
-define <- function(v) {
-  if (!v %in% names(desc) || is.na(desc[[v]]) || desc[[v]] == "") return("UNDOCUMENTED")
-  str_squish(str_replace_all(desc[[v]], "\\|", "/"))
-}
-rng <- function(v) {
-  z <- x[[v]]
-  if (is.factor(z)) return(sprintf("%d categories: %s", nlevels(z), paste(levels(z), collapse = ", ")))
-  if (is.logical(z)) return(sprintf("TRUE (%s) / FALSE (%s); missing %s", fmt(sum(z, na.rm = TRUE)), fmt(sum(!z, na.rm = TRUE)), fmt(sum(is.na(z)))))
-  if (inherits(z, "Date")) return(sprintf("%s to %s", min(z, na.rm = TRUE), max(z, na.rm = TRUE)))
-  if (is.numeric(z)) return(sprintf("%s to %s; missing %s", fmt(min(z, na.rm = TRUE)), fmt(max(z, na.rm = TRUE)), fmt(sum(is.na(z)))))
-  if (v == "id") return("unique per row")
-  sprintf("text; %s distinct; missing %s", fmt(n_distinct(z, na.rm = TRUE)), fmt(sum(is.na(z) | z == "")))
-}
-cb <- tibble::tribble(
-  ~variable,                ~units,        ~source,                 ~derived,
-  "id",                     "",            "id",                    "No",
-  "price",                  "euros/night", "price",                 "Yes: text converted to a number (step 3)",
-  "room_type",              "",            "room_type",             "Yes: stored as a category, comparison group Entire home/apt (step 16)",
-  "property_type",          "",            "property_type",         "No",
-  "accommodates",           "guests",      "accommodates",          "No (stored as a whole number)",
-  "bedrooms",               "bedrooms",    "bedrooms",              "No (stored as a whole number)",
-  "beds",                   "beds",        "beds",                  "No (stored as a whole number)",
-  "bathrooms_text",         "",            "bathrooms_text",        "No",
-  "bathrooms",              "bathrooms",   "bathrooms_text",        "Yes: number in the text; half-bath = 0.5; \"No bathroom\" = 0 (step 6)",
-  "bathroom_shared",        "",            "bathrooms_text",        "Yes: TRUE if the text contains \"shared\" (step 7)",
-  "amenities",              "",            "amenities",             "No",
-  "amenity_count",          "amenities",   "amenities",             "Yes: number of items listed; empty list = missing (steps 11-13)",
-  "neighbourhood_cleansed", "",            "neighbourhood_cleansed","Yes: stored as a category, comparison group Buttes-Montmartre (step 16)",
-  "review_scores_rating",   "UNDOCUMENTED",      "review_scores_rating",  "No",
-  "number_of_reviews",      "reviews",     "number_of_reviews",     "No (stored as a whole number)",
-  "minimum_nights",         "nights",      "minimum_nights",        "No (stored as a whole number)",
-  "last_scraped",           "date",        "last_scraped",          "No (stored as a date)"
-)
-new_desc <- c(bathrooms = "Number of bathrooms, taken from bathrooms_text (created in this project)",
-              bathroom_shared = "Whether the bathroom is shared, taken from bathrooms_text (created in this project)",
-              amenity_count = "Number of amenities listed (created in this project)")
-cb$description <- vapply(cb$variable, function(v) if (v %in% names(new_desc)) new_desc[[v]] else define(v), "")
-cb$type <- vapply(cb$variable, function(v) class(x[[v]])[1], "")
-cb$range <- vapply(cb$variable, rng, "")
-cbl <- c("# Codebook", "",
-         sprintf("_Written by `%s` for `%s` (%s rows). Definitions are quoted from data dictionary sheet \"%s\"; UNDOCUMENTED where the dictionary gives none._",
-                 script, out_rds, fmt(nrow(x)), dict_sheet), "",
-         "| Variable | Description | Type | Units | Allowed values / range | Source column | Derived? (how) |",
-         "|---|---|---|---|---|---|---|",
-         sprintf("| `%s` | %s | %s | %s | %s | `%s` | %s |", cb$variable, cb$description, cb$type, cb$units,
-                 cb$range, cb$source, cb$derived))
-writeLines(cbl, "documentation/codebook.md", useBytes = TRUE)
+# The codebook is written by scripts/04_codebook.R.
 
 # ---- Accounting -------------------------------------------------------------
 removed <- lg$before - lg$after

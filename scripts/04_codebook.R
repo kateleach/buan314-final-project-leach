@@ -1,0 +1,148 @@
+# =============================================================================
+# 04_codebook.R
+# Writes documentation/codebook.md: one row per variable in the processed data.
+#
+# Reads:  data/processed/listings_clean.rds  (made by scripts/03_clean_data.R)
+#         data/raw/InsideAirbnbDataDictionary.xlsx, sheet "listings.csv detail v4.3"
+# Writes: documentation/codebook.md
+#
+# Definitions are quoted from the publisher's dictionary, with the sheet and row.
+# Where the dictionary is silent the definition is UNDOCUMENTED and the label
+# is left for Kate. Ranges and missing shares are computed from the processed
+# file, never copied from the dictionary. Changes no data.
+# =============================================================================
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(stringr)
+  library(readxl)
+})
+
+if (!file.exists("README.md")) stop("Run this script from the project folder.")
+
+processed  <- "data/processed/listings_clean.rds"
+dict_file  <- "data/raw/InsideAirbnbDataDictionary.xlsx"
+dict_sheet <- "listings.csv detail v4.3"
+x <- readRDS(processed)
+n <- nrow(x)
+fmt <- function(v) format(v, big.mark = ",", scientific = FALSE, trim = TRUE)
+
+# ---- Publisher's dictionary (row numbers are the spreadsheet's own rows) ----
+d <- read_excel(dict_file, sheet = dict_sheet, col_names = FALSE, .name_repair = "minimal",
+                col_types = "text")
+dict_def <- function(field) {
+  i <- which(d[[1]] == field)[1]
+  if (is.na(i)) return(list(text = "UNDOCUMENTED (not in dictionary)", where = "", type = ""))
+  txt <- d[[4]][i]
+  where <- sprintf("dictionary sheet \"%s\", row %d", dict_sheet, i)
+  if (is.na(txt) || txt == "") return(list(text = "UNDOCUMENTED", where = paste0(where, " (field listed, no description)"),
+                                           type = ifelse(is.na(d[[2]][i]), "not stated", d[[2]][i])))
+  txt <- str_squish(str_replace_all(txt, "[\r\n]+", " "))
+  txt <- str_replace_all(txt, "\\|", "/")
+  if (nchar(txt) > 220) txt <- paste0(substr(txt, 1, 217), "...")
+  list(text = paste0("\"", txt, "\""), where = where, type = ifelse(is.na(d[[2]][i]), "not stated", d[[2]][i]))
+}
+
+# ---- What each variable is (labels from the dictionary wording) -------------
+# label = "" means the dictionary is silent: left for Kate.
+spec <- tibble::tribble(
+  ~variable,               ~label,                                   ~units,                 ~source,                 ~transform,                                                                                    ~allowed,
+  "id",                    "Listing ID",                             "",                     "id",                    "None (kept as text, because the 19-digit IDs are too long to store exactly as numbers)",    "unique per row (dictionary type: integer)",
+  "price",                 "Nightly price",                          "euros per night",      "price",                 "Text such as \"$1,234.00\" converted to a number (step 3); rows with no price dropped (step 4)", "not stated (dictionary type: currency)",
+  "room_type",             "Room type",                              "",                     "room_type",             "Stored as a category; comparison group Entire home/apt (step 16)",                         "Entire home/apt, Private room, Shared room, Hotel (as listed in the dictionary)",
+  "property_type",         "Property type (chosen by the host)",     "",                     "property_type",         "None",                                                                                      "not stated (dictionary type: text)",
+  "accommodates",          "Maximum number of guests",               "guests",               "accommodates",          "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "bedrooms",              "Number of bedrooms",                     "bedrooms",             "bedrooms",              "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "beds",                  "Number of beds",                         "beds",                 "beds",                  "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "bathrooms_text",        "Bathrooms, as written on Airbnb",        "",                     "bathrooms_text",        "None",                                                                                      "not stated (dictionary type: string)",
+  "bathrooms",             "Number of bathrooms",                    "bathrooms",            "bathrooms_text",        "Created (step 6): the number in bathrooms_text; any half-bath = 0.5; \"No bathroom\" = 0; blank = missing", "0 or more, in steps of 0.5 (by construction)",
+  "bathroom_shared",       "Bathroom is shared",                     "",                     "bathrooms_text",        "Created (step 7): TRUE if bathrooms_text contains \"shared\"; blank text = missing",          "TRUE or FALSE (by construction)",
+  "amenities",             "",                                       "",                     "amenities",             "None",                                                                                      "not stated (dictionary type: json)",
+  "amenity_count",         "Number of amenities listed",             "amenities",            "amenities",             "Created (steps 11-13): number of items in the amenities list, counted as listed; empty list = missing", "whole number, 1 or more (by construction: empty lists set to missing)",
+  "neighbourhood_cleansed","Neighbourhood (from the listing's map location)", "",            "neighbourhood_cleansed","Stored as a category; comparison group Buttes-Montmartre (step 16)",                       "not stated (dictionary type: text)",
+  "review_scores_rating",  "",                                       "",                     "review_scores_rating",  "None; missing kept as missing (step 14)",                                                    "not stated",
+  "number_of_reviews",     "Number of reviews",                      "reviews",              "number_of_reviews",     "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "minimum_nights",        "Minimum nights per stay",                "nights",               "minimum_nights",        "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime)"
+)
+derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities")
+
+# ---- Observed values, computed from the processed file ----------------------
+observed <- function(v) {
+  z <- x[[v]]
+  if (v == "id") return(sprintf("%s distinct of %s rows", fmt(n_distinct(z)), fmt(n)))
+  if (is.factor(z)) {
+    tb <- table(z)
+    return(paste(sprintf("%s (%s)", names(tb), fmt(as.integer(tb))), collapse = "; "))
+  }
+  if (is.logical(z)) return(sprintf("TRUE (%s); FALSE (%s)", fmt(sum(z, na.rm = TRUE)), fmt(sum(!z, na.rm = TRUE))))
+  if (inherits(z, "Date")) return(sprintf("%s to %s", min(z, na.rm = TRUE), max(z, na.rm = TRUE)))
+  if (is.numeric(z)) return(sprintf("%s to %s", fmt(min(z, na.rm = TRUE)), fmt(max(z, na.rm = TRUE))))
+  sprintf("text; %s distinct values", fmt(n_distinct(z[!is.na(z) & z != ""])))
+}
+missing_share <- function(v) {
+  z <- x[[v]]
+  m <- sum(is.na(z) | (is.character(z) & z == ""))
+  sprintf("%.1f%% (%s of %s)", 100 * m / n, fmt(m), fmt(n))
+}
+
+# ---- Check observed values against the stated range -------------------------
+outside <- list()
+flag <- function(v, msg) outside[[length(outside) + 1]] <<- c(v, msg)
+if (any(duplicated(x$id))) flag("id", "duplicated ids")
+stated_rooms <- c("Entire home/apt", "Private room", "Shared room", "Hotel")
+extra_rooms <- setdiff(levels(x$room_type), stated_rooms)
+if (length(extra_rooms)) flag("room_type", sprintf("value(s) not in the dictionary's list: %s (%s listings); the dictionary lists \"Hotel\"",
+                                                   paste(extra_rooms, collapse = ", "), fmt(sum(x$room_type %in% extra_rooms))))
+for (v in c("accommodates", "bedrooms", "beds", "number_of_reviews", "minimum_nights")) {
+  z <- x[[v]]; if (any(!is.na(z) & z != round(z))) flag(v, "non-whole numbers, but dictionary type is integer")
+}
+b <- x$bathrooms
+if (any(b < 0 | (b * 2) != round(b * 2), na.rm = TRUE)) flag("bathrooms", "values below 0 or not in steps of 0.5")
+if (any(x$amenity_count < 1, na.rm = TRUE)) flag("amenity_count", "values below 1")
+lt <- x$last_scraped
+if (inherits(lt, "Date")) flag("last_scraped", "dictionary type is datetime (date and time), but the file holds dates only (no times)")
+
+# ---- Write the codebook -----------------------------------------------------
+rows <- vapply(seq_len(nrow(spec)), function(i) {
+  s <- spec[i, ]
+  v <- s$variable
+  def <- dict_def(if (v %in% names(derived_def)) derived_def[[v]] else v)
+  if (v %in% names(derived_def)) {
+    definition <- sprintf("Created in this project from `%s`, which the dictionary defines as: %s", derived_def[[v]], def$text)
+  } else definition <- def$text
+  label <- if (s$label == "") "_left for Kate_" else s$label
+  notes <- c()
+  if (def$where != "") notes <- c(notes, paste0("Definition from ", def$where, "."))
+  if (v == "price") notes <- c(notes, "Units: the dictionary says \"local currency\"; the publisher's Paris page shows prices in euros (https://insideairbnb.com/paris/).",
+                               sprintf("%s listings above 10,000 kept as listed (decision 5A).", fmt(sum(x$price > 10000))))
+  if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four.")
+  if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is UNDOCUMENTED.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
+  if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
+  if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
+  sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s | `%s` | %s | %s |",
+          v, label, definition, class(x[[v]])[1], s$units, s$allowed, observed(v), missing_share(v),
+          s$source, s$transform, paste(notes, collapse = " "))
+}, character(1))
+
+cb <- c("# Codebook",
+        "",
+        sprintf("_Written by `scripts/04_codebook.R` from `%s` (%s rows × %d columns). Definitions are quoted from the publisher's data dictionary (`data/raw/InsideAirbnbDataDictionary.xlsx`, sheet \"%s\"), with the row they come from. Where the dictionary gives no description, the definition says UNDOCUMENTED and the label is left for Kate. \"Observed values\" and \"%% missing\" are computed from the processed file. Re-run the script to rebuild this file._",
+                processed, fmt(n), ncol(x), dict_sheet),
+        "",
+        "| Variable | Label (plain English) | Definition (publisher's words) | Type | Units | Allowed values (stated) | Observed values | % missing | Raw column | How it was transformed | Notes |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+        rows,
+        "",
+        "## Checks",
+        "",
+        sprintf("- Variables in this codebook: %d. Columns in the processed file: %d. %s",
+                nrow(spec), ncol(x), ifelse(nrow(spec) == ncol(x) && setequal(spec$variable, names(x)), "They match.", "THEY DO NOT MATCH.")),
+        "- Variables whose observed values fall outside their stated allowed values or type:",
+        if (length(outside)) vapply(outside, function(o) sprintf("  - `%s`: %s", o[1], o[2]), character(1)) else "  - none")
+writeLines(cb, "documentation/codebook.md", useBytes = TRUE)
+
+cat("Codebook rows:", nrow(spec), "| processed columns:", ncol(x),
+    "| same variables:", setequal(spec$variable, names(x)), "\n")
+cat("Outside stated range or type:\n")
+if (length(outside)) for (o in outside) cat(" -", o[1], ":", o[2], "\n") else cat(" none\n")
