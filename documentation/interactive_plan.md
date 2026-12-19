@@ -62,3 +62,20 @@ Not report figures: `figure_style_sample` and `figure_style_colour_vision` (they
 6. Fig. 12, correlation heat map (required)
 
 That is five chart forms (histogram, dots and lines, line or scatter, paired dots/bars, heat map), three figures with three or more variables, and three or four interactive figures.
+
+## Chosen set (picked 18 Dec 2026 at Kate's request: "pick the figures you think are best, while still meeting the requirements")
+
+| Order in report | Fig. | Sub-question | Chart form | Variables shown | In the page |
+|---|---|---|---|---|---|
+| 1 | 1 | Q1 typical price and range | Histogram | 1 (price) | Static |
+| 2 | 4 | Q4 guests, coloured by room type | Dots and lines per group | **3** (price, guests, room type) | Interactive: room types on/off, hover |
+| 3 | 6a | Q6 rating, group means | Line on a true rating scale | 2 | Static |
+| 4 | 6b | Q6 rating, every listing | Scatter with regression line | 2 (plus the group means as a layer) | Interactive: zoom, hover, layers on/off |
+| 5 | 9 | Q9 slopes alone vs together | Paired dot chart | **3** (feature, slope, model) | Static |
+| 6 | 11 | Q11 neighbourhoods alone vs together | Paired bar chart | **3** (neighbourhood, difference, model) | Interactive: re-sort, hover |
+| 7 | 12 | Correlation check (Part 6) | Heat map | 15 variables | Interactive: hover shows listings per pair |
+| (explorer) | – | Q1, Q7 and the prescriptive statement | Histogram + summary table | price, neighbourhood, room type | Two controls |
+
+**Why these:** they cover the price itself (Q1), one size feature with room type (Q4), quality (Q6, both views), the full model (Q9) and place (Q11), and the heat map is required. Q2, Q3, Q5, Q7, Q8 and Q10 are left out because their story is already carried by fig. 4 (size), fig. 9 (all slopes) and fig. 11 (neighbourhoods); their tables stay in `output/tables`.
+
+**Requirements met:** 7 figures (minimum 6); 7 chart forms (histogram, grouped dots and lines, line, scatter, paired dots, paired bars, heat map; minimum 4); 3 figures with three or more variables shown through colour (minimum 2); the heat map is included; 4 interactive figures in the page (minimum 3), of which 4 and 6b have the strongest reasons; the explorer has two controls that change a chart and a summary table.
