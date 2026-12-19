@@ -66,6 +66,11 @@ spec <- tibble::tribble(
   "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime; dates only accepted by Kate, 18 Dec 2026)"
 )
 derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities")
+# Definitions written for columns the dictionary leaves blank; approved by Kate on 18 Dec 2026.
+kate_def <- c(
+  amenities = "The list of amenities the host says the listing offers, such as \"Wifi\", \"Kitchen\" and \"Washer\", stored as one text field in list form, like [\"Wifi\", \"Kitchen\"].",
+  review_scores_rating = "The listing's overall rating from guest reviews, on a scale from 0 to 5. Missing when the listing has no reviews yet.")
+kate_label <- c(amenities = "Amenities list", review_scores_rating = "Overall guest rating")
 
 # ---- Observed values, computed from the processed file ----------------------
 observed <- function(v) {
@@ -110,8 +115,10 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   def <- dict_def(if (v %in% names(derived_def)) derived_def[[v]] else v)
   if (v %in% names(derived_def)) {
     definition <- sprintf("Created in this project from `%s`, which the dictionary defines as: %s", derived_def[[v]], def$text)
+  } else if (v %in% names(kate_def)) {
+    definition <- paste0("Kate's definition, based on observed values (the dictionary gives none): ", kate_def[[v]])
   } else definition <- def$text
-  label <- if (s$label == "") "_left for Kate_" else s$label
+  label <- if (v %in% names(kate_label)) kate_label[[v]] else if (s$label == "") "_left for Kate_" else s$label
   notes <- c()
   if (def$where != "") notes <- c(notes, paste0("Definition from ", def$where, "."))
   if (v == "price") notes <- c(notes, "Units: the dictionary says \"local currency\"; the publisher's Paris page shows prices in euros (https://insideairbnb.com/paris/).",
