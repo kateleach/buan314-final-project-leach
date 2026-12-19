@@ -46,4 +46,4 @@ Every model is an ordinary linear regression (as the project rules require), wit
 
 - **Missing values.** Each model uses the listings that have every value it needs, and reports how many were used. For Q6 and Q8 that means only listings with a rating: 7,432 listings with no rating are left out of those models.
 - **Very high prices.** Every regression is run twice: once with all prices, and once with only prices under €10,000 (31 listings left out). The tables show both and how much each estimate changes.
-- **Beds and bedrooms together.** Both stay in the full model (Q8). Kate's reason: a listing can have, for example, 4 beds in 1 bedroom (two sets of bunk beds), and those cases should not be ignored.
+- **Beds and bedrooms together.** Both stay in the full model (Q8). Kate's reason: a listing can have, for example, 4 beds in 1 bedroom (two sets of bunk beds), and those cases should not be ignored.- **Correlation matrix (18 Dec 2026):** each pair uses every listing where both values are present (pairwise), and the number of rows behind each pair is saved in output/tables/correlation_matrix_rows_used.csv.

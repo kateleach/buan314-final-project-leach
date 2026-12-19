@@ -219,15 +219,19 @@ cor_vars <- c("price", "accommodates", "bedrooms", "beds", "bathrooms", "bathroo
               "amenity_count", "review_scores_rating", "number_of_reviews", "minimum_nights",
               "maximum_nights", "availability_30", "latitude", "longitude", "above_similar_median")
 cm_data <- x[, cor_vars] |> mutate(across(everything(), as.numeric))
-cc <- complete.cases(cm_data)
-n_cor <- sum(cc)
-cat("\nCorrelation matrix: rows used (every variable present):", n_cor, "of", nrow(x), "\n")
-cm <- cor(cm_data[cc, ])
+# Kate's decision (18 Dec 2026): each pair uses every listing where both values
+# are present (pairwise), and the number of rows behind each pair is saved.
+cm <- cor(cm_data, use = "pairwise.complete.obs")
+nmat <- crossprod(!is.na(as.matrix(cm_data)))
+cat("\nCorrelation matrix: rows used per pair range from", min(nmat), "to", max(nmat), "of", nrow(x), "\n")
 lab_short <- unname(lab[cor_vars])
 cm_out <- as.data.frame(round(cm, 3))
 names(cm_out) <- lab_short
-cm_out <- tibble(Variable = lab_short, `Rows used (count)` = n_cor) |> bind_cols(cm_out)
+cm_out <- tibble(Variable = lab_short) |> bind_cols(cm_out)
 save(cm_out, "correlation_matrix.csv")
+n_out <- as.data.frame(nmat); names(n_out) <- lab_short
+n_out <- tibble(Variable = lab_short) |> bind_cols(n_out)
+save(n_out, "correlation_matrix_rows_used.csv")
 
 # Heat map with the value in each cell; colours centred on zero
 dir.create("output/figures", showWarnings = FALSE, recursive = TRUE)
@@ -242,7 +246,7 @@ p <- ggplot(hm, aes(col_lab, row_lab, fill = r)) +
                        limits = c(-1, 1), name = "Correlation") +
   labs(x = NULL, y = NULL,
        title = "Correlations between numeric and yes/no variables",
-       subtitle = sprintf("Paris Airbnb listings, September 2026; %s listings with every value present", format(n_cor, big.mark = ","))) +
+       subtitle = sprintf("Paris Airbnb listings, September 2026; each pair uses every listing with both values (%s to %s listings)", format(min(nmat), big.mark = ","), format(max(nmat), big.mark = ","))) +
   theme_minimal(base_size = 11) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
 ggsave("output/figures/correlation_heatmap.png", p, width = 11, height = 9, dpi = 200)
@@ -251,7 +255,7 @@ cat("Saved output/figures/correlation_heatmap.png\n")
 # Pairs with |r| >= 0.2, strongest first
 up <- which(upper.tri(cm), arr.ind = TRUE)
 pairs <- tibble(`Variable 1` = lab_short[up[, 1]], `Variable 2` = lab_short[up[, 2]],
-                Correlation = round(cm[up], 3), `Rows used (count)` = n_cor) |>
+                Correlation = round(cm[up], 3), `Rows used (count)` = nmat[up]) |>
   filter(abs(Correlation) >= 0.2) |>
   arrange(desc(abs(Correlation)))
 save(pairs, "correlation_pairs_0.2_or_more.csv")

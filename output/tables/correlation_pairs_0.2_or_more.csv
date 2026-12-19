@@ -1,14 +1,15 @@
 Variable 1,Variable 2,Correlation,Rows used (count)
-Maximum number of guests,Number of beds,0.848,34784
-Maximum number of guests,Number of bedrooms,0.726,34784
-Number of bedrooms,Number of beds,0.696,34784
-Number of bedrooms,Number of bathrooms,0.628,34784
-Maximum number of guests,Number of bathrooms,0.563,34784
-Number of beds,Number of bathrooms,0.515,34784
-Maximum number of guests,Number of amenities listed,0.268,34784
-Number of beds,Number of amenities listed,0.249,34784
-Number of bathrooms,Number of amenities listed,0.224,34784
-Nightly price,Maximum number of guests,0.211,34784
-Number of bedrooms,Number of amenities listed,0.211,34784
-Number of reviews,Maximum nights per stay,0.205,34784
-Nightly price,Number of bedrooms,0.2,34784
+Maximum number of guests,Number of beds,0.835,41818
+Maximum number of guests,Number of bedrooms,0.731,43522
+Number of bedrooms,Number of beds,0.705,41807
+Number of bedrooms,Number of bathrooms,0.634,43480
+Maximum number of guests,Number of bathrooms,0.567,43491
+Number of beds,Number of bathrooms,0.523,41776
+Maximum number of guests,Number of amenities listed,0.247,43485
+Nightly price,Maximum number of guests,0.226,43533
+Number of beds,Number of amenities listed,0.225,41772
+Nightly price,Number of bedrooms,0.221,43522
+Nightly price,Number of bathrooms,0.221,43491
+Days available in the next 30 days,"Costs more than similar listings (1 = yes, 0 = no)",0.217,43533
+Number of bathrooms,Number of amenities listed,0.208,43443
+Number of reviews,Maximum nights per stay,0.208,43417
