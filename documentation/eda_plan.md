@@ -30,3 +30,34 @@ _Proposed 18 Dec 2026. No analysis has been run. The last two columns are for Ka
 - **Place:** question 8 uses latitude and longitude. The publisher moves each location up to 150 m from the real address, so the map shows areas, not exact addresses.
 - **Time:** not included. All listings were collected between 17 and 24 September 2026 (`last_scraped`), and the statement covers one month, so there is no time trend to study.
 - **Room type** (`room_type`) is not in the statement, so it has no question of its own.
+
+## Second set: regression sub-questions (proposed 18 Dec 2026, at Kate's request)
+
+_No analysis has been run. The last two columns are for Kate. Every model is an ordinary linear regression (as the project rules require), with no data split and no automatic choice of variables._
+
+**How the set is built, in three stages:**
+
+1. **One feature at a time (R1–R8).** A simple regression of price on one feature. The slope answers "how much more does a listing cost, on average, for one more bedroom (or amenity, or guest…)". These match the statement's "how does nightly price differ across …".
+2. **All features together (R9).** One multiple regression with every feature at once. Each slope now means "the extra price for one more bedroom, *for listings that are otherwise the same*" (same guests, bathrooms, amenities, neighbourhood and rating).
+3. **Comparing the two (R10–R12).** Where a feature's slope shrinks a lot from stage 1 to stage 2, part of its price link was really another feature (for example, bigger listings have more bedrooms *and* more guests). This answers "which features really come with higher prices and what is worth paying more for".
+
+| # | Kind | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | Part of the problem statement it serves | What I expect | What I found |
+|---|---|---|---|---|---|---|---|---|
+| R1 | 2V, simple regression | On average, how much more does a listing cost for each extra bedroom? | `price`, `bedrooms` | `price ~ bedrooms`: slope (euros per bedroom), R², number of listings used | Scatter plot with the fitted line | "how does nightly price differ across … bedrooms" | | |
+| R2 | 2V, simple regression | How much more does a listing cost for each extra bed? | `price`, `beds` | `price ~ beds`: slope, R², number of listings used | Scatter plot with the fitted line | "bedrooms" (beds as a second measure of size) | | |
+| R3 | 2V, simple regression | How much more does a listing cost for each extra bathroom? | `price`, `bathrooms` | `price ~ bathrooms`: slope, R², number of listings used | Scatter plot with the fitted line | "bathrooms" | | |
+| R4 | 2V, simple regression | How much less does a listing with a shared bathroom cost than one with a private bathroom? | `price`, `bathroom_shared` | `price ~ bathroom_shared`: the coefficient is the average difference in euros; R², count in each group | Bar chart of average price, shared vs private | "bathrooms" | | |
+| R5 | 2V, simple regression | How much more does a listing cost for each extra guest it can hold? | `price`, `accommodates` | `price ~ accommodates`: slope (euros per guest), R², number of listings used | Scatter plot with the fitted line | "guest capacity" | | |
+| R6 | 2V, simple regression | How much more does a listing cost for each extra amenity? | `price`, `amenity_count` | `price ~ amenity_count`: slope (euros per amenity), R², number of listings used | Scatter plot with the fitted line | "number of amenities" | | |
+| R7 | 2V, simple regression | How much more does a listing cost for each extra rating point? | `price`, `review_scores_rating` | `price ~ review_scores_rating`: slope (euros per point), R², number of listings used (listings with no rating are left out of this model) | Scatter plot with the fitted line | "rating" | | |
+| R8 | 2V, simple regression | How much more or less does each neighbourhood cost compared with Buttes-Montmartre? | `price`, `neighbourhood_cleansed` | `price ~ neighbourhood_cleansed`: one coefficient per neighbourhood = its average difference from Buttes-Montmartre in euros; R², count per neighbourhood | Sorted bar chart of the 19 differences | "neighborhood" | | |
+| R9 | Multiple regression | When all features are in one model, how much does each one add to price, holding the others the same? | `price`, `bedrooms`, `beds`, `bathrooms`, `bathroom_shared`, `accommodates`, `amenity_count`, `review_scores_rating`, `neighbourhood_cleansed` | `price ~` all eight features: each coefficient, R², number of listings used (only listings with every value present) | Coefficient chart (one bar or dot per feature) | "which features really come with higher prices" | | |
+| R10 | Comparison | Which features' price link shrinks or grows once the other features are held the same? | Same as R9 | Table: each feature's slope alone (R1–R8) next to its slope in R9, and the change | Paired dot chart (alone vs together) for each feature | "which features really come with higher prices" | | |
+| R11 | Comparison | Which single feature explains the most of the differences in price, and how much more do all of them explain together? | Same as R9 | R² of each simple model (R1–R8) next to the R² of R9 | Bar chart of R² values | "what is worth paying more for" | | |
+| R12 | 3V and place | Do the neighbourhood price differences stay once listing size, amenities and rating are the same? | `price`, `neighbourhood_cleansed` plus the R9 features | Each neighbourhood's coefficient in R8 (alone) next to its coefficient in R9 (with all features) | Paired bar chart by neighbourhood, or a map of the R9 neighbourhood coefficients | "neighborhood"; "which features really come with higher prices" | | |
+
+### Decisions Kate will need to make before these are run
+
+- **Missing values.** Each model can only use listings that have every value it needs. For example, 7,433 listings have no rating, so R7 and R9 would leave them out. The project rules say models use all rows, so there is a choice: run on the complete rows and report how many were used, or keep those listings in with a "no rating" yes/no added to the model.
+- **Very high prices.** You kept the 31 listings priced above €10,000. A few very large prices can pull a regression line a lot. One option is to also look at price on a log scale, where slopes mean "percent more" instead of "euros more".
+- **Beds and bedrooms together.** Both measure size, so in R9 they share the credit. That is part of what R10 shows.
