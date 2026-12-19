@@ -14,9 +14,9 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 | Bathrooms | + (EDA plan Q3: "Yes") | Yes | +139.11 per bathroom | Yes | |
 | Bedrooms | + | No (19 Dec 2026, after fitting) | +49.75 per bedroom | Yes | |
 | Days available in the next 30 (`availability_30`) | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +10.53 per day | **No** | I expected listings with fewer open days to cost more: hosts who see high demand may raise their price, and popular listings may be able to charge more the more booked they are. The estimate shows the opposite, so a likely reason is that higher-priced listings are booked less often and therefore have more open days. |
-| Room type: Private room (vs Entire home/apt) | | | +57.50 | | |
-| Room type: Hotel room (vs Entire home/apt) | | | +129.48 | | |
-| Room type: Shared room (vs Entire home/apt) | | | −131.13 | | |
+| Room type: Private room (vs Entire home/apt) | − (a private room should cost less than an entire home, since the guest has only part of the property) | No (19 Dec 2026, after fitting) | +57.50 | **No** | The model compares listings with the same number of guests, bedrooms and bathrooms. A private room that matches an entire home on all of these is unusual, such as a room in a guesthouse, bed-and-breakfast or boutique property, and such listings may be priced more like hotel stays, which would explain why they come out higher once size is held fixed. |
+| Room type: Hotel room (vs Entire home/apt) | + (a hotel room should cost more than an entire home, given hotel services and typically central locations) | No (19 Dec 2026, after fitting) | +129.48 | Yes | |
+| Room type: Shared room (vs Entire home/apt) | − (a shared room should cost less than an entire home, since the guest shares the space with others) | No (19 Dec 2026, after fitting) | −131.13 | Yes | |
 | Neighbourhood (vs Buttes-Montmartre) | Central areas higher (EDA plan Q7: "Yes") | Yes | −75.57 (Buttes-Chaumont) to +147.57 (Élysée) | | |
 
 ## Yes/no model (probability of costing more than similar listings; 35,920 listings)
@@ -28,4 +28,4 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 | Shared bathroom (yes vs no) | − ("would be less expensive") | No (19 Dec 2026, after fitting) | −0.17714 | Yes | |
 | Rating | + | No (19 Dec 2026, after fitting) | +0.15263 per rating point | Yes | |
 | Amenities | + | No (19 Dec 2026, after fitting) | +0.00549 per amenity | Yes | |
-| Bathrooms | | | +0.04399 per bathroom | | |
+| Bathrooms | + (listings with more bathrooms should be more likely to cost more than similar listings) | No (19 Dec 2026, after fitting) | +0.04399 per bathroom | Yes | |
