@@ -129,14 +129,14 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   notes <- c()
   if (def$where != "") notes <- c(notes, paste0("Definition from ", def$where, "."))
   if (v == "price") notes <- c(notes, "Units: the dictionary says \"local currency\"; the publisher's Paris page shows prices in euros (https://insideairbnb.com/paris/).",
-                               sprintf("%s listings above 10,000 kept as listed (decision 5A).", fmt(sum(x$price > 10000))))
+                               "Listings priced above 10,000 were dropped (step 5, decision 5B).")
   if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four. The dictionary's \"Hotel\" is treated as the data's \"Hotel room\" (Kate's decision, 18 Dec 2026).")
   if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is UNDOCUMENTED.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
   if (v %in% c("latitude", "longitude")) notes <- c(notes, "The publisher says listing locations are moved \"from 0-450 feet (150 metres) of the actual address\" (https://insideairbnb.com/data-assumptions/). Kept at Kate's request (18 Dec 2026); not used in models.")
   if (v == "maximum_nights") notes <- c(notes, sprintf("%s listings have minimum_nights greater than maximum_nights, kept as listed.", fmt(sum(x$minimum_nights > x$maximum_nights, na.rm = TRUE))))
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
   if (v == "bathroom_shared") notes <- c(notes, "0/1 coding: TRUE = 1 (shared), FALSE = 0 (not shared), as used in the correlation matrix.")
-  if (v == "above_similar_median") notes <- c(notes, "0/1 coding: 1 = yes, price is above the median of listings with the same guest count, neighbourhood and room type; 0 = no, at or below it. Yes/no target from Kate's approved predictive statement (18 Dec 2026). 515 groups; 2,612 listings are in groups of fewer than 30 and are kept.")
+  if (v == "above_similar_median") notes <- c(notes, "0/1 coding: 1 = yes, price is above the median of listings with the same guest count, neighbourhood and room type; 0 = no, at or below it. Yes/no target from Kate's approved predictive statement (18 Dec 2026). 514 groups; 2,606 listings are in groups of fewer than 30 and are kept.")
   if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
   sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s | `%s` | %s | %s |",
           v, label, definition, class(x[[v]])[1], s$units, s$allowed, observed(v), missing_share(v),

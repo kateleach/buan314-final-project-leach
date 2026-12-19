@@ -1,11 +1,11 @@
 Measure,Nightly price (price),Count behind it
-Listings with a price (count),43533,43533
-Listings with no price (count),0,43533
-Mean,337.17,43533
-Median,218,43533
-25th percentile,139,43533
-75th percentile,359,43533
-Middle 50% width (75th minus 25th),220,43533
-Minimum,10.38,43533
-Maximum,100666.1,43533
-Mean minus median,119.17,43533
+Listings with a price (count),43502,43502
+Listings with no price (count),0,43502
+Mean,322.91,43502
+Median,218,43502
+25th percentile,139,43502
+75th percentile,358.4,43502
+Middle 50% width (75th minus 25th),219.4,43502
+Minimum,10.38,43502
+Maximum,9904.96,43502
+Mean minus median,104.91,43502

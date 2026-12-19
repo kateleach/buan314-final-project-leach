@@ -1,21 +1,21 @@
-Model,Term,"Estimate (euros), all prices","Standard error, all prices","p value, all prices","Listings used (count), all prices","Listings left out for missing values (count), all prices","R squared, all prices","Estimate (euros), prices under 10,000","Standard error, prices under 10,000","p value, prices under 10,000","Listings used (count), prices under 10,000","Listings left out for missing values (count), prices under 10,000","R squared, prices under 10,000","Change in estimate (under 10,000 minus all)"
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Intercept,252.713,13.789,9.54e-75,43533,0,0.0132,252.713,7.139,1.1999999999999994e-270,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Batignolles-Monceau,95.135,21.371,8.55e-6,43533,0,0.0132,44.254,11.07,6.41e-5,43502,0,0.0388,-50.881
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Bourse,166.404,23.66,2.05e-12,43533,0,0.0132,156.641,12.251,2.3e-37,43502,0,0.0388,-9.763
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Buttes-Chaumont,-29.875,23.594,0.205,43533,0,0.0132,-46.812,12.217,1.27e-4,43502,0,0.0388,-16.937
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Élysée,293.111,24.295,1.84e-33,43533,0,0.0132,267.182,12.585,1.6099999999999996e-99,43502,0,0.0388,-25.929
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Entrepôt,27.693,21.369,0.195,43533,0,0.0132,20.334,11.066,0.0661,43502,0,0.0388,-7.359
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Gobelins,-16.03,27.615,0.562,43533,0,0.0132,-24.664,14.301,0.0846,43502,0,0.0388,-8.634
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Hôtel-de-Ville,137.126,25.857,1.14e-7,43533,0,0.0132,116.926,13.393,2.62e-18,43502,0,0.0388,-20.2
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Louvre,189.27,27.349,4.56e-12,43533,0,0.0132,174.846,14.167,6.17e-35,43502,0,0.0388,-14.424
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Luxembourg,152.106,25.727,3.4e-9,43533,0,0.0132,152.106,13.32,3.68e-30,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Ménilmontant,-54.587,24.146,0.0238,43533,0,0.0132,-54.587,12.501,1.26e-5,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Observatoire,-9.915,26.433,0.708,43533,0,0.0132,-9.915,13.685,0.469,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Opéra,140.645,22.889,8.09e-10,43533,0,0.0132,140.645,11.85,1.94e-32,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Palais-Bourbon,259.37,26.723,3e-22,43533,0,0.0132,173.824,13.853,4.73e-36,43502,0,0.0388,-85.546
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Panthéon,84.321,26.163,0.00127,43533,0,0.0132,84.321,13.545,4.85e-10,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Passy,256.346,20.997,3.19e-34,43533,0,0.0132,214.268,10.876,5.039999999999999e-86,43502,0,0.0388,-42.078
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Popincourt,2.895,20.042,0.885,43533,0,0.0132,-1.172,10.377,0.91,43502,0,0.0388,-4.067
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Reuilly,-4.827,25.169,0.848,43533,0,0.0132,-18.389,13.036,0.158,43502,0,0.0388,-13.562
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Temple,111.768,22.568,7.35e-7,43533,0,0.0132,111.768,11.684,1.1700000000000001e-21,43502,0,0.0388,0
-price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Vaugirard,35.243,20.184,0.0808,43533,0,0.0132,32.278,10.45,0.00201,43502,0,0.0388,-2.965
+Model,Term,Estimate (euros),Standard error,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Intercept,252.713,7.139,1.1999999999999994e-270,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Batignolles-Monceau,44.254,11.07,6.41e-5,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Bourse,156.641,12.251,2.3e-37,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Buttes-Chaumont,-46.812,12.217,1.27e-4,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Élysée,267.182,12.585,1.6099999999999996e-99,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Entrepôt,20.334,11.066,0.0661,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Gobelins,-24.664,14.301,0.0846,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Hôtel-de-Ville,116.926,13.393,2.62e-18,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Louvre,174.846,14.167,6.17e-35,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Luxembourg,152.106,13.32,3.68e-30,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Ménilmontant,-54.587,12.501,1.26e-5,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Observatoire,-9.915,13.685,0.469,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Opéra,140.645,11.85,1.94e-32,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Palais-Bourbon,173.824,13.853,4.73e-36,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Panthéon,84.321,13.545,4.85e-10,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Passy,214.268,10.876,5.039999999999999e-86,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Popincourt,-1.172,10.377,0.91,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Reuilly,-18.389,13.036,0.158,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Temple,111.768,11.684,1.1700000000000001e-21,43502,0,0.0388
+price ~ neighbourhood_cleansed (compared with Buttes-Montmartre),Neighbourhood (from the listing's map location): Vaugirard,32.278,10.45,0.00201,43502,0,0.0388

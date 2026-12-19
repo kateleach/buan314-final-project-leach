@@ -1,7 +1,7 @@
-Overall guest rating (review_scores_rating) in groups,Listings (count),"Share of all 43,533 listings (%)",Mean of Nightly price (price),Median of Nightly price (price),25th percentile of Nightly price (price),75th percentile of Nightly price (price),Small group flag
+Overall guest rating (review_scores_rating) in groups,Listings (count),"Share of all 43,502 listings (%)",Mean of Nightly price (price),Median of Nightly price (price),25th percentile of Nightly price (price),75th percentile of Nightly price (price),Small group flag
 0 to below 4,900,2.07,267.75,180.92,116.83,286,
-4 to below 4.5,3559,8.18,276.06,188,120,284.3,
-4.5 to below 4.8,10592,24.33,276.41,205.46,138.5,313,
-4.8 to below 4.9,6675,15.33,303.98,223,148,344,
-4.9 to 5,14375,33.02,329.85,227.75,144.5,376.71,
-(missing),7432,17.07,505.39,250.28,133.5,510,
+4 to below 4.5,3556,8.17,257.38,187.83,120,284,
+4.5 to below 4.8,10589,24.34,267.79,205.37,138.5,313,
+4.8 to below 4.9,6674,15.34,288.94,222.75,148,344,
+4.9 to 5,14369,33.03,322.49,227.7,144.5,376.5,
+(missing),7414,17.04,471.14,250,133.22,505.91,

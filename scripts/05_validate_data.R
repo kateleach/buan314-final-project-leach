@@ -18,7 +18,7 @@ suppressPackageStartupMessages({
 if (!file.exists("README.md")) stop("Run this script from the project folder.")
 
 x <- readRDS("data/processed/listings_clean.rds")
-expected_rows <- 43533   # 43,537 until step 21 (approved 18 Dec 2026) dropped 4 listings
+expected_rows <- 43502   # 43,537 after step 4; step 5 (decision 5B) dropped 31 and step 21 dropped 4 (both approved 18 Dec 2026)
 fmt <- function(v) format(v, big.mark = ",", scientific = FALSE, trim = TRUE)
 
 results <- data.frame(test = character(), result = character(), detail = character())

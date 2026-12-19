@@ -98,9 +98,18 @@ check("4", "rows remaining", nrow(x), 43537)
 log_step("4", "Dropped 33,612 listings with no price",
          "Price is the outcome in every problem statement, so rows without it cannot be used (decision 4B)", before, nrow(x))
 
-# ---- Step 5: keep prices over 10,000 as listed (decision: 5A) --------------
-check("5", "listings priced above 10,000 (kept as listed)", sum(x$price > 10000), 31)
-log_step("5", "No change: 31 listings priced above 10,000 kept, price as listed", "Kate's decision 5A", nrow(x), nrow(x))
+# ---- Step 5: drop listings priced over 10,000 (decision 5B, 18 Dec 2026) -----
+# Kate first kept them (5A); on 18 Dec 2026 she chose to drop them, because these
+# 31 listings (0.07%) changed the all-features regression a great deal (R squared
+# 0.0607 with them, 0.3195 without) and a nightly price over 10,000 euros is outside
+# the range of the question (what a traveller pays). They were not checked for errors.
+before <- nrow(x)
+over10k <- x$price > 10000
+check("5", "listings priced above 10,000 (dropped)", sum(over10k), 31)
+x <- x[!over10k, ]
+check("5", "rows remaining", nrow(x), 43506)
+log_step("5", "Dropped 31 listings priced above 10,000 euros per night (highest 100,666.10)",
+         "Outside the range of the question (what a traveller pays) and they changed the all-features regression a great deal (decision 5B, 18 Dec 2026; replaces 5A)", before, nrow(x))
 
 # ---- Step 6: number of bathrooms from bathrooms_text (decision: 6A) --------
 before <- nrow(x)
@@ -146,8 +155,8 @@ log_step("11-13", sprintf("Created amenity_count = number of items in the amenit
          "Problem statement uses number of amenities; an empty list is more likely not filled in than a real 0 (decisions 11A, 12A, 13B)", before, nrow(x))
 
 # ---- Step 14: keep rows with no rating, rating missing (decision 14A) ------
-check("14", "rows with no rating (kept, rating missing)", sum(is.na(x$review_scores_rating)), 7433)
-log_step("14", "No change: 7,433 listings with no rating kept, rating left missing (all have 0 reviews)",
+check("14", "rows with no rating (kept, rating missing)", sum(is.na(x$review_scores_rating)), 7415)
+log_step("14", "No change: 7,415 listings with no rating kept, rating left missing (all have 0 reviews)",
          "Kate's decision 14A", nrow(x), nrow(x))
 
 # ---- Step 16: room type and neighbourhood as categories (decision 16A) -----
@@ -170,7 +179,7 @@ before <- nrow(x)
 over <- !is.na(x$maximum_nights) & x$maximum_nights > 1125
 check("21", "listings with maximum_nights above 1,125", sum(over), 4)
 x <- x[!over, ]
-check("21", "rows remaining", nrow(x), 43533)
+check("21", "rows remaining", nrow(x), 43502)
 log_step("21", "Dropped 4 listings with maximum_nights above 1,125 (one at 3,000 and three at 2,147,483,647); the maximum allowed is now 1,125",
          "1,125 is a common upper setting in the data (8,842 listings); values above it look like placeholders (decision 21B)", before, nrow(x))
 
@@ -187,11 +196,11 @@ x <- x |>
   ungroup()
 x$above_similar_median <- as.integer(x$price > x$group_median)
 check("22", "groups of similar listings (same guests, neighbourhood, room type)",
-      nrow(dplyr::distinct(x, accommodates, neighbourhood_cleansed, room_type)), 515)
-check("22", "listings coded 1 (price above the group median)", sum(x$above_similar_median == 1), 21560)
-check("22", "listings coded 0 (price at or below the group median)", sum(x$above_similar_median == 0), 21973)
-check("22", "listings in groups with fewer than 30 listings (kept)", sum(x$group_size < 30), 2612)
-log_step("22", "Created above_similar_median: 1 if price is above the median price of listings with the same guest count, neighbourhood and room type (515 groups), 0 otherwise; 21,560 coded 1, 21,973 coded 0, none missing; the 2,612 listings in groups of fewer than 30 are kept",
+      nrow(dplyr::distinct(x, accommodates, neighbourhood_cleansed, room_type)), 514)
+check("22", "listings coded 1 (price above the group median)", sum(x$above_similar_median == 1), 21545)
+check("22", "listings coded 0 (price at or below the group median)", sum(x$above_similar_median == 0), 21957)
+check("22", "listings in groups with fewer than 30 listings (kept)", sum(x$group_size < 30), 2606)
+log_step("22", "Created above_similar_median: 1 if price is above the median price of listings with the same guest count, neighbourhood and room type (514 groups), 0 otherwise; 21,545 coded 1, 21,957 coded 0, none missing; the 2,606 listings in groups of fewer than 30 are kept",
          "Yes/no target from Kate's approved predictive statement; replaces costs_more_than_predicted (Kate's decision, 18 Dec 2026); no rows removed", before, nrow(x))
 x <- x |> select(-group_median, -group_size)
 

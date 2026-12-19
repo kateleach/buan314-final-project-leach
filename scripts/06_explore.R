@@ -9,7 +9,8 @@
 # Column headings use the variable labels from documentation/codebook.md.
 # Models are ordinary linear regressions (lm). Each model uses the listings
 # that have every value it needs; the number used is reported with it.
-# Each regression is run on all prices and again on prices under 10,000.
+# Listings priced over 10,000 were dropped in cleaning (step 5, decision 5B), so
+# each regression is run once.
 # Run from the project folder (the one that holds README.md).
 # =============================================================================
 
@@ -21,9 +22,6 @@ suppressPackageStartupMessages({
 
 if (!file.exists("README.md")) stop("Run this script from the project folder.")
 x <- readRDS("data/processed/listings_clean.rds")
-# Kate's decision (18 Dec 2026): every regression is also run on prices under 10,000
-x_u <- x[x$price < 10000, ]
-cat("Listings with price under 10,000:", nrow(x_u), "| left out:", nrow(x) - nrow(x_u), "\n")
 dir.create("output/tables", showWarnings = FALSE, recursive = TRUE)
 
 # ---- Labels from the codebook ----------------------------------------------
@@ -56,24 +54,14 @@ by_group <- function(d, g, glabel) {
   out
 }
 
-# Regression table: one row per coefficient. Each model is fitted twice:
-# on all prices and on prices under 10,000 (Kate's decision, 18 Dec 2026).
+# Regression table: one row per coefficient
 reg_table <- function(formula, model_name) {
-  one <- function(d, tag) {
-    m <- lm(formula, data = d); s <- summary(m); co <- as.data.frame(s$coefficients)
-    out <- tibble(Term = rownames(co),
-                  est = round(co[, 1], 3), se = round(co[, 2], 3), p = signif(co[, 4], 3),
-                  n = nobs(m), out = nrow(d) - nobs(m), r2 = round(s$r.squared, 4))
-    names(out)[-1] <- paste0(c("Estimate (euros)", "Standard error", "p value", "Listings used (count)",
-                               "Listings left out for missing values (count)", "R squared"), ", ", tag)
-    out
-  }
-  a <- one(x, "all prices"); b <- one(x_u, "prices under 10,000")
-  left_join(a, b, by = "Term") |>
-    mutate(`Change in estimate (under 10,000 minus all)` =
-             round(`Estimate (euros), prices under 10,000` - `Estimate (euros), all prices`, 3),
-           Model = model_name) |>
-    relocate(Model, Term)
+  m <- lm(formula, data = x); s <- summary(m); co <- as.data.frame(s$coefficients)
+  tibble(Model = model_name, Term = rownames(co),
+         `Estimate (euros)` = round(co[, 1], 3), `Standard error` = round(co[, 2], 3),
+         `p value` = signif(co[, 4], 3), `Listings used (count)` = nobs(m),
+         `Listings left out for missing values (count)` = nrow(x) - nobs(m),
+         `R squared` = round(s$r.squared, 4))
 }
 
 save <- function(tbl, name) {
@@ -152,7 +140,6 @@ save(reg_table(price ~ neighbourhood_cleansed, "price ~ neighbourhood_cleansed (
 full_f <- price ~ bedrooms + beds + bathrooms + bathroom_shared + accommodates +
   amenity_count + review_scores_rating + neighbourhood_cleansed
 full <- lm(full_f, data = x)
-full_u <- lm(full_f, data = x_u)
 q8 <- reg_table(full_f, "price ~ all features") |> mutate(Term = term_label(Term))
 save(q8, "q08_regression_all_features.csv")
 
@@ -170,7 +157,7 @@ slopes <- function(d, fm, tag) bind_rows(lapply(names(feat), function(v) {
          `Listings used in full model (count)` = nobs(fm),
          `Change (full minus alone)` = round(coef(fm)[[feat[[v]]]] - coef(m1)[[feat[[v]]]], 3))
 }))
-q9 <- bind_rows(slopes(x, full, "All prices"), slopes(x_u, full_u, "Prices under 10,000"))
+q9 <- slopes(x, full, "All listings") |> select(-Sample)
 save(q9, "q09_slopes_alone_vs_full.csv")
 
 # =============================================================================
@@ -182,7 +169,7 @@ r2s <- function(d, fm, tag) bind_rows(lapply(c(names(feat), "neighbourhood_clean
          `R squared` = round(summary(m1)$r.squared, 4), `Listings used (count)` = nobs(m1))
 }), tibble(Sample = tag, Model = "price ~ all features", `Feature(s)` = "All of the above",
            `R squared` = round(summary(fm)$r.squared, 4), `Listings used (count)` = nobs(fm)))
-q10 <- bind_rows(r2s(x, full, "All prices"), r2s(x_u, full_u, "Prices under 10,000"))
+q10 <- r2s(x, full, "All listings") |> select(-Sample)
 save(q10, "q10_r_squared_alone_vs_full.csv")
 
 # =============================================================================
@@ -204,7 +191,7 @@ nbhd <- function(d, fm, tag) {
     select(-Term) |>
     rename(!!L("neighbourhood_cleansed") := Neighbourhood)
 }
-q11 <- bind_rows(nbhd(x, full, "All prices"), nbhd(x_u, full_u, "Prices under 10,000"))
+q11 <- nbhd(x, full, "All listings") |> select(-Sample)
 save(q11, "q11_neighbourhood_alone_vs_full.csv")
 
 
@@ -268,7 +255,7 @@ save(pairs, "correlation_pairs_0.2_or_more.csv")
 # with the same rules as the cleaning script, all rows kept. Each pair uses
 # every row where both values are present (pairwise), at every stage, so the
 # differences come only from the cleaning steps that change rows or values:
-# step 4 (drop listings with no price), step 13 (empty amenity lists set to
+# step 4 (drop listings with no price), step 5 (drop prices over 10,000), step 13 (empty amenity lists set to
 # missing) and step 21 (drop 4 listings with maximum_nights above 1,125).
 raw <- read_csv("data/raw/listings.csv.gz", col_types = cols(.default = col_character()), progress = FALSE)
 bt <- str_to_lower(raw$bathrooms_text)
@@ -287,27 +274,30 @@ empty_am <- raw$amenities == "[]"
 pw <- function(d) cor(d, use = "pairwise.complete.obs")
 s0 <- st                                                   # raw (before cleaning)
 s4 <- st[!is.na(st$price), ]                               # after step 4
-s13 <- s4; s13$amenity_count[empty_am[!is.na(st$price)]] <- NA   # after step 13
+keep5 <- s4$price <= 10000
+s5 <- s4[keep5, ]                                          # after step 5
+s13 <- s5; s13$amenity_count[empty_am[!is.na(st$price)][keep5]] <- NA   # after step 13
 s21 <- s13[is.na(s13$maximum_nights) | s13$maximum_nights <= 1125, ]  # after step 21
 vars0 <- names(st)
-c0 <- pw(s0); c4 <- pw(s4); c13 <- pw(s13); c21 <- pw(s21)
+c0 <- pw(s0); c4 <- pw(s4); c5 <- pw(s5); c13 <- pw(s13); c21 <- pw(s21)
 # Sanity check: the last stage equals the processed data
 c_proc <- pw(x[, vars0] |> mutate(across(everything(), as.numeric)))
 stopifnot(max(abs(c21 - c_proc), na.rm = TRUE) < 1e-9)
 up0 <- which(upper.tri(c0), arr.ind = TRUE)
 ch <- tibble(`Variable 1` = lab[vars0[up0[, 1]]], `Variable 2` = lab[vars0[up0[, 2]]],
              `Before cleaning` = c0[up0], `After cleaning` = c21[up0],
-             d4 = c4[up0] - c0[up0], d13 = c13[up0] - c4[up0], d21 = c21[up0] - c13[up0]) |>
+             d4 = c4[up0] - c0[up0], d5 = c5[up0] - c4[up0], d13 = c13[up0] - c5[up0], d21 = c21[up0] - c13[up0]) |>
   mutate(Change = `After cleaning` - `Before cleaning`,
          `Step responsible` = c("Step 4 (listings with no price dropped)",
+                                "Step 5 (31 listings priced over 10,000 dropped)",
                                 "Step 13 (empty amenity lists set to missing)",
                                 "Step 21 (4 listings with maximum_nights above 1,125 dropped)")[
-                                  max.col(abs(cbind(d4, d13, d21)), ties.method = "first")],
+                                  max.col(abs(cbind(d4, d5, d13, d21)), ties.method = "first")],
          `Rows before (count)` = nrow(s0), `Rows after (count)` = nrow(s21)) |>
   filter(abs(Change) > 0.05) |>
   arrange(desc(abs(Change))) |>
   mutate(across(c(`Before cleaning`, `After cleaning`, Change), \(v) round(v, 3))) |>
-  select(-d4, -d13, -d21)
+  select(-d4, -d5, -d13, -d21)
 save(ch, "correlation_changes_after_cleaning.csv")
 cat("Before-cleaning correlations of price (pairwise; Part 2 recorded 0.23, 0.22, 0.22):",
     sprintf("accommodates %.3f, bathrooms %.3f, bedrooms %.3f", c0["price", "accommodates"], c0["price", "bathrooms"], c0["price", "bedrooms"]), "\n")

@@ -1,5 +1,5 @@
-Model,Term,"Estimate (euros), all prices","Standard error, all prices","p value, all prices","Listings used (count), all prices","Listings left out for missing values (count), all prices","R squared, all prices","Estimate (euros), prices under 10,000","Standard error, prices under 10,000","p value, prices under 10,000","Listings used (count), prices under 10,000","Listings left out for missing values (count), prices under 10,000","R squared, prices under 10,000","Change in estimate (under 10,000 minus all)"
-price ~ bathrooms,Intercept,-63.24,9.39,1.66e-11,43491,42,0.0489,-33.833,4.696,5.91e-13,43460,42,0.1402,29.407
-price ~ bathrooms,Number of bathrooms (bathrooms),329.311,6.965,0,43491,42,0.0489,293.566,3.487,0,43460,42,0.1402,-35.745
-price ~ bathroom_shared,Intercept,344.436,4.236,0,43491,42,0.0019,329.623,2.218,0,43460,42,0.0058,-14.813
-price ~ bathroom_shared,Bathroom is shared: yes (vs no),-199.883,22.141,1.82e-19,43491,42,0.0019,-185.071,11.589,3.05e-57,43460,42,0.0058,14.812
+Model,Term,Estimate (euros),Standard error,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ bathrooms,Intercept,-33.833,4.696,5.91e-13,43460,42,0.1402
+price ~ bathrooms,Number of bathrooms (bathrooms),293.566,3.487,0,43460,42,0.1402
+price ~ bathroom_shared,Intercept,329.623,2.218,0,43460,42,0.0058
+price ~ bathroom_shared,Bathroom is shared: yes (vs no),-185.071,11.589,3.05e-57,43460,42,0.0058

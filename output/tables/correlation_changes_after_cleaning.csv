@@ -1,9 +1,14 @@
 Variable 1,Variable 2,Before cleaning,After cleaning,Change,Step responsible,Rows before (count),Rows after (count)
-Number of amenities listed,Minimum nights per stay,-0.322,-0.084,0.238,Step 4 (listings with no price dropped),77149,43533
-Number of reviews,Maximum nights per stay,-0.003,0.208,0.211,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
-Minimum nights per stay,Days available in the next 30 days,-0.03,0.13,0.161,Step 4 (listings with no price dropped),77149,43533
-Number of amenities listed,Days available in the next 30 days,-0.064,-0.195,-0.131,Step 4 (listings with no price dropped),77149,43533
-Minimum nights per stay,Maximum nights per stay,-0.002,0.119,0.122,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
-Number of reviews,Days available in the next 30 days,-0.066,-0.152,-0.086,Step 4 (listings with no price dropped),77149,43533
-Overall guest rating,Maximum nights per stay,0.004,-0.068,-0.072,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
-Maximum number of guests,Number of bathrooms,0.503,0.567,0.064,Step 4 (listings with no price dropped),77149,43533
+Number of amenities listed,Minimum nights per stay,-0.322,-0.084,0.238,Step 4 (listings with no price dropped),77149,43502
+Number of reviews,Maximum nights per stay,-0.003,0.209,0.212,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43502
+Minimum nights per stay,Days available in the next 30 days,-0.03,0.13,0.161,Step 4 (listings with no price dropped),77149,43502
+Nightly price,Maximum number of guests,0.226,0.386,0.16,"Step 5 (31 listings priced over 10,000 dropped)",77149,43502
+Nightly price,Number of beds,0.19,0.348,0.158,"Step 5 (31 listings priced over 10,000 dropped)",77149,43502
+Nightly price,Number of bathrooms,0.221,0.374,0.153,"Step 5 (31 listings priced over 10,000 dropped)",77149,43502
+Nightly price,Number of bedrooms,0.221,0.371,0.151,"Step 5 (31 listings priced over 10,000 dropped)",77149,43502
+Number of amenities listed,Days available in the next 30 days,-0.064,-0.195,-0.131,Step 4 (listings with no price dropped),77149,43502
+Minimum nights per stay,Maximum nights per stay,-0.002,0.119,0.122,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43502
+Nightly price,Days available in the next 30 days,0.15,0.252,0.102,"Step 5 (31 listings priced over 10,000 dropped)",77149,43502
+Number of reviews,Days available in the next 30 days,-0.066,-0.152,-0.086,Step 4 (listings with no price dropped),77149,43502
+Overall guest rating,Maximum nights per stay,0.004,-0.068,-0.072,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43502
+Maximum number of guests,Number of bathrooms,0.503,0.566,0.063,Step 4 (listings with no price dropped),77149,43502
