@@ -193,12 +193,38 @@ numbers <- setNames(as.list(str_replace_all(nt[, 3], c("\\\\textminus\\{\\}" = "
                     nt[, 2])
 if (any(str_detect(unlist(numbers), "\\\\"))) stop("A number in numbers.tex still contains LaTeX.")
 
+# ---- Tables 1 to 7: the same tables the PDF report shows -------------------------------------------
+# Read from the LaTeX tables written by 13_report_tables.R and turned into plain text, so the
+# page's tables match the PDF report cell for cell.
+latex_to_text <- function(s) {
+  s <- str_replace_all(s, c("\\\\texttt\\{([^}]*)\\}" = "\\1", "\\\\euro\\{\\}" = "\u20ac", "\\\\textminus\\{\\}" = "\u2212",
+                            "\\$R\\^2\\$" = "R\u00b2", "\\$p\\$" = "p", "\\$<\\$" = "<", "\\\\%" = "%", "\\\\\\$" = "$",
+                            "\\\\_" = "_", "\\\\&" = "&", "\\\\quad\\s*" = "\u2003", "\\\\ " = " ", "``" = "\u201c", "''" = "\u201d", "---" = "\u2014"))
+  str_squish(s)
+}
+read_tex_table <- function(name) {
+  l <- readLines(file.path("report/static/generated/tables", paste0(name, ".tex")), encoding = "UTF-8", warn = FALSE)
+  head_i <- which(str_detect(l, "^\\\\toprule"))[1] + 1
+  start <- max(which(str_detect(l, "^\\\\midrule|^\\\\endlastfoot"))) + 1
+  end <- which(str_detect(l, "^\\\\bottomrule|^\\\\end\\{(tabular|longtable)\\}"))
+  end <- min(end[end >= start]) - 1
+  split_row <- function(r) latex_to_text(str_split(str_remove(r, "\\\\\\\\\\s*$"), " & ")[[1]])
+  body <- l[start:end]; body <- body[str_detect(body, "\\\\\\\\\\s*$")]
+  list(header = split_row(l[head_i]), rows = lapply(body, split_row))
+}
+report_tables <- list(table_key_variables = read_tex_table("tab_key_variables"), table_cleaning = read_tex_table("tab_cleaning"),
+                      table_price_model = read_tex_table("tab_price_model"), table_yes_model = read_tex_table("tab_yes_model"),
+                      table_confusion = read_tex_table("tab_confusion"), table_model_fit = read_tex_table("tab_model_fit"),
+                      table_cases = read_tex_table("tab_cases"))
+if (any(str_detect(unlist(report_tables), "\\\\"))) stop("A table cell still contains LaTeX.")
+cat("Tables for the page:", paste(sapply(report_tables, function(z) length(z$rows)), collapse = ", "), "rows\n")
+
 # ---- Write the file --------------------------------------------------------------------------
 out <- list(
   title = "Paris AirBnB Analysis: data for the interactive report",
   source = "Inside Airbnb, Paris, scraped 16 September 2026 (processed data), CC BY 4.0",
   built_by = "scripts/15_html_report_data.R", processed_listings = N,
-  labels = labels, colours = fromJSON("report/static/figure_colors.json"), numbers = numbers, views = views)
+  labels = labels, colours = fromJSON("report/static/figure_colors.json"), numbers = numbers, tables = report_tables, views = views)
 write_json(out, "docs/report_data.json", auto_unbox = TRUE, na = "null", digits = NA)
 
 # ---- Write the same data into the marked block of docs/index.html ------------------------------------
