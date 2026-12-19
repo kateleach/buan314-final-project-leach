@@ -57,12 +57,12 @@ log_step("0", "Raw data downloaded into data/raw; nothing changed (no rows or co
 keep <- c("id", "price", "room_type", "property_type", "accommodates", "bedrooms", "beds",
           "bathrooms_text", "amenities", "neighbourhood_cleansed", "review_scores_rating",
           "number_of_reviews", "minimum_nights", "maximum_nights", "latitude", "longitude",
-          "last_scraped")
+          "availability_30", "last_scraped")
 before <- nrow(x)
 x <- x[, keep]
-check("1", "columns kept", ncol(x), 17)
-log_step("1", "Kept 17 columns: id, price, room_type, property_type, accommodates, bedrooms, beds, bathrooms_text, amenities, neighbourhood_cleansed, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude, last_scraped. Dropped the other 73 (incl. 13 empty and the personal/host columns).",
-         "Keeps every variable in the problem statements plus a few for checking; keeps personal details out of the processed file (decision 1A; revised 18 Dec 2026 at Kate's request to add maximum_nights, latitude and longitude)", before, nrow(x))
+check("1", "columns kept", ncol(x), 18)
+log_step("1", "Kept 18 columns: id, price, room_type, property_type, accommodates, bedrooms, beds, bathrooms_text, amenities, neighbourhood_cleansed, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude, availability_30, last_scraped. Dropped the other 72 (incl. 13 empty and the personal/host columns).",
+         "Keeps every variable in the problem statements plus a few for checking; keeps personal details out of the processed file (decision 1A; revised 18 Dec 2026 at Kate's request to add maximum_nights, latitude and longitude, and availability_30 so the yes/no target has a variable correlated at 0.2 or more)", before, nrow(x))
 
 # ---- Step 2: keep original column names (decision: 2B) ---------------------
 log_step("2", "No change: original column names kept", "Kate's decision 2B", nrow(x), nrow(x))
@@ -80,13 +80,14 @@ x <- x |> mutate(accommodates = as.integer(accommodates), bedrooms = as.integer(
                  number_of_reviews = as.integer(number_of_reviews),
                  minimum_nights = as.integer(minimum_nights), maximum_nights = as.numeric(maximum_nights),
                  latitude = as.numeric(latitude), longitude = as.numeric(longitude),
+                 availability_30 = as.integer(availability_30),
                  last_scraped = as.Date(last_scraped))
 for (v in c("accommodates", "bedrooms", "beds", "review_scores_rating", "number_of_reviews",
-            "minimum_nights", "maximum_nights", "latitude", "longitude", "last_scraped")) {
+            "minimum_nights", "maximum_nights", "latitude", "longitude", "availability_30", "last_scraped")) {
   check("3", paste0(v, " values lost when stored as a number/date"),
         sum(is.na(x[[v]])) - sum(is.na(raw_text[[v]]) | raw_text[[v]] == ""), 0)
 }
-log_step("3", "Converted price from text (e.g. \"$1,234.00\") to a number in euros: 43,537 values converted, 33,612 missing. Numeric columns (accommodates, bedrooms, beds, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude) set to numbers and last_scraped to a date; no values changed.",
+log_step("3", "Converted price from text (e.g. \"$1,234.00\") to a number in euros: 43,537 values converted, 33,612 missing. Numeric columns (accommodates, bedrooms, beds, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude, availability_30) set to numbers and last_scraped to a date; no values changed.",
          "Price must be a number to compare or model it; the $ sign is an export artifact per the data dictionary (decision 3A)", before, nrow(x))
 
 # ---- Step 4: drop listings with no price (decision: 4B) --------------------
@@ -173,28 +174,33 @@ check("21", "rows remaining", nrow(x), 43533)
 log_step("21", "Dropped 4 listings with maximum_nights above 1,125 (one at 3,000 and three at 2,147,483,647); the maximum allowed is now 1,125",
          "1,125 is a common upper setting in the data (8,842 listings); values above it look like placeholders (decision 21B)", before, nrow(x))
 
-# ---- Step 22: yes/no target costs_more_than_predicted (Kate's decision, 18 Dec 2026)
-# 1 = the listing's price is above what the all-features regression (EDA Q8,
-# all prices) predicts for it (positive residual); 0 = at or below it.
-# Missing where the regression cannot predict (a feature value is missing).
+# ---- Step 22: yes/no target above_similar_median (Kate's decision, 18 Dec 2026)
+# 1 = the listing's price is above the median price of listings with the same
+# guest count (accommodates), neighbourhood and room type; 0 = at or below it.
+# This is the target in Kate's approved predictive statement. It replaces an
+# earlier version (costs_more_than_predicted), which was built from a regression
+# on the same features and had no correlation of 0.2 or more with any variable.
 before <- nrow(x)
-full_f <- price ~ bedrooms + beds + bathrooms + bathroom_shared + accommodates +
-  amenity_count + review_scores_rating + neighbourhood_cleansed
-m22 <- lm(full_f, data = x, na.action = na.exclude)
-res <- residuals(m22)
-x$costs_more_than_predicted <- ifelse(is.na(res), NA_integer_, as.integer(res > 0))
-check("22", "listings used by the regression", nobs(m22), 34831)
-check("22", "listings coded 1 (price above prediction)", sum(x$costs_more_than_predicted == 1, na.rm = TRUE), 13568)
-check("22", "listings coded 0 (price at or below prediction)", sum(x$costs_more_than_predicted == 0, na.rm = TRUE), 21263)
-check("22", "listings with no value (a feature is missing)", sum(is.na(x$costs_more_than_predicted)), 8702)
-log_step("22", "Created costs_more_than_predicted: 1 if price is above the all-features regression's prediction (positive residual), 0 otherwise; 13,568 coded 1, 21,263 coded 0, 8,702 missing because a feature value is missing",
-         "Yes/no target for the classification problem (Kate's decision); no rows removed", before, nrow(x))
+x <- x |>
+  group_by(accommodates, neighbourhood_cleansed, room_type) |>
+  mutate(group_median = median(price), group_size = n()) |>
+  ungroup()
+x$above_similar_median <- as.integer(x$price > x$group_median)
+check("22", "groups of similar listings (same guests, neighbourhood, room type)",
+      nrow(dplyr::distinct(x, accommodates, neighbourhood_cleansed, room_type)), 515)
+check("22", "listings coded 1 (price above the group median)", sum(x$above_similar_median == 1), 21560)
+check("22", "listings coded 0 (price at or below the group median)", sum(x$above_similar_median == 0), 21973)
+check("22", "listings in groups with fewer than 30 listings (kept)", sum(x$group_size < 30), 2612)
+log_step("22", "Created above_similar_median: 1 if price is above the median price of listings with the same guest count, neighbourhood and room type (515 groups), 0 otherwise; 21,560 coded 1, 21,973 coded 0, none missing; the 2,612 listings in groups of fewer than 30 are kept",
+         "Yes/no target from Kate's approved predictive statement; replaces costs_more_than_predicted (Kate's decision, 18 Dec 2026); no rows removed", before, nrow(x))
+x <- x |> select(-group_median, -group_size)
+
 # ---- Save ------------------------------------------------------------------
 x <- x |> select(id, price, room_type, property_type, accommodates, bedrooms, beds,
                  bathrooms_text, bathrooms, bathroom_shared, amenities, amenity_count,
                  neighbourhood_cleansed, review_scores_rating, number_of_reviews,
-                 minimum_nights, maximum_nights, latitude, longitude, last_scraped,
-                 costs_more_than_predicted)
+                 minimum_nights, maximum_nights, latitude, longitude, availability_30,
+                 last_scraped, above_similar_median)
 dir.create("data/processed", showWarnings = FALSE)
 saveRDS(x, out_rds)
 write_csv(x, out_csv, na = "")

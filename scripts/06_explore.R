@@ -212,12 +212,12 @@ save(q11, "q11_neighbourhood_alone_vs_full.csv")
 # Correlation matrix of every numeric and 0/1 variable (Kate's request, 18 Dec 2026)
 # =============================================================================
 # Variables: every numeric column of the processed data, plus the 0/1 variables
-# bathroom_shared (TRUE = 1, FALSE = 0) and costs_more_than_predicted (1 = yes).
+# bathroom_shared (TRUE = 1, FALSE = 0) and above_similar_median (1 = yes).
 # id is left out (an identifier, not a measurement); last_scraped is a date.
 suppressPackageStartupMessages(library(ggplot2))
 cor_vars <- c("price", "accommodates", "bedrooms", "beds", "bathrooms", "bathroom_shared",
               "amenity_count", "review_scores_rating", "number_of_reviews", "minimum_nights",
-              "maximum_nights", "latitude", "longitude", "costs_more_than_predicted")
+              "maximum_nights", "availability_30", "latitude", "longitude", "above_similar_median")
 cm_data <- x[, cor_vars] |> mutate(across(everything(), as.numeric))
 cc <- complete.cases(cm_data)
 n_cor <- sum(cc)
@@ -277,6 +277,7 @@ st <- tibble(
   amenity_count = as.numeric(vapply(str_match_all(raw$amenities, '"((?:[^"\\\\]|\\\\.)*)"'), nrow, integer(1))),
   review_scores_rating = as.numeric(raw$review_scores_rating), number_of_reviews = as.numeric(raw$number_of_reviews),
   minimum_nights = as.numeric(raw$minimum_nights), maximum_nights = as.numeric(raw$maximum_nights),
+  availability_30 = as.numeric(raw$availability_30),
   latitude = as.numeric(raw$latitude), longitude = as.numeric(raw$longitude))
 empty_am <- raw$amenities == "[]"
 pw <- function(d) cor(d, use = "pairwise.complete.obs")
