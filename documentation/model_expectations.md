@@ -13,7 +13,7 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 | Guests (`accommodates`) | + (EDA plan Q4: "Yes") | Yes | +45.78 per guest | Yes | |
 | Bathrooms | + (EDA plan Q3: "Yes") | Yes | +139.11 per bathroom | Yes | |
 | Bedrooms | + | No (19 Dec 2026, after fitting) | +49.75 per bedroom | Yes | |
-| Days available in the next 30 (`availability_30`) | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +10.53 per day | **No** | I believed that as the number of days a listing is available decreases, the price will increase. I believe hosts will see the high demand for the property and potentially increase the price. Or, their listing may be popular, so they are able to price it highly the more booked out it is. |
+| Days available in the next 30 (`availability_30`) | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +10.53 per day | **No** | I expected listings with fewer open days to cost more: hosts who see high demand may raise their price, and popular listings may be able to charge more the more booked they are. The estimate shows the opposite, so a likely reason is that higher-priced listings are booked less often and therefore have more open days. |
 | Room type: Private room (vs Entire home/apt) | | | +57.50 | | |
 | Room type: Hotel room (vs Entire home/apt) | | | +129.48 | | |
 | Room type: Shared room (vs Entire home/apt) | | | −131.13 | | |
@@ -23,8 +23,8 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 
 | Predictor | Expected direction (Kate) | Written before fitting? | Actual estimate | Same as expected? | Explanation if not (Kate) |
 |---|---|---|---|---|---|
-| Days available in the next 30 | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +0.01299 per day | **No** | It is a small increase in price. My guess would be that because the listing has not been booked, it may be because it is less affordable. Guests may chose to book more inexpensive listings, so those with a higher price might still be available. |
-| Minimum nights | + | No (19 Dec 2026, after fitting) | −0.00334 per night | **No** | There was a small negative slope. A more expensive booking may be able to accept guests for a shorter stay, whereas a less expensive booking may force a longer stay to make cleaning fees worthwhile, etc. |
+| Days available in the next 30 | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +0.01299 per day | **No** | Each open day is associated with about 1.3 percentage points higher probability of costing more than similar listings. A likely reason is that listings priced above similar ones are less affordable, so guests book cheaper options first and the pricier listings stay available longer. |
+| Minimum nights | + | No (19 Dec 2026, after fitting) | −0.00334 per night | **No** | The slope is small and negative (about 0.3 percentage points lower per extra minimum night). A likely reason is that pricier listings can accept short stays, while cheaper listings may require longer stays to make cleaning and turnover costs worthwhile. |
 | Shared bathroom (yes vs no) | − ("would be less expensive") | No (19 Dec 2026, after fitting) | −0.17714 | Yes | |
 | Rating | + | No (19 Dec 2026, after fitting) | +0.15263 per rating point | Yes | |
 | Amenities | + | No (19 Dec 2026, after fitting) | +0.00549 per amenity | Yes | |
