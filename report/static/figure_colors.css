@@ -1,0 +1,36 @@
+/* Written by scripts/00_figure_style.R. Do not edit by hand. */
+:root {
+  --room-type-entire-home-apt: #0072B2;
+  --room-type-private-room: #E69F00;
+  --room-type-hotel-room: #000000;
+  --room-type-shared-room: #999999;
+  --bathroom-shared-shared: #D55E00;
+  --bathroom-shared-not-shared: #56B4E9;
+  --above-similar-median-yes: #D55E00;
+  --above-similar-median-no: #56B4E9;
+  --neighbourhood-cleansed-louvre: #0B0405;
+  --neighbourhood-cleansed-bourse: #180D16;
+  --neighbourhood-cleansed-temple: #241628;
+  --neighbourhood-cleansed-hotel-de-ville: #2E1E3C;
+  --neighbourhood-cleansed-pantheon: #372850;
+  --neighbourhood-cleansed-luxembourg: #3D3165;
+  --neighbourhood-cleansed-palais-bourbon: #403C7A;
+  --neighbourhood-cleansed-elysee: #40498E;
+  --neighbourhood-cleansed-opera: #3B5799;
+  --neighbourhood-cleansed-entrepot: #37659E;
+  --neighbourhood-cleansed-popincourt: #3573A1;
+  --neighbourhood-cleansed-reuilly: #3480A4;
+  --neighbourhood-cleansed-gobelins: #348EA7;
+  --neighbourhood-cleansed-observatoire: #359BAA;
+  --neighbourhood-cleansed-vaugirard: #38A9AC;
+  --neighbourhood-cleansed-passy: #3FB6AD;
+  --neighbourhood-cleansed-batignolles-monceau: #4CC3AD;
+  --neighbourhood-cleansed-buttes-montmartre: #63CFAC;
+  --neighbourhood-cleansed-buttes-chaumont: #86D9B1;
+  --neighbourhood-cleansed-menilmontant: #A8E1BC;
+  --single-main: #0072B2;
+  --single-highlight: #D55E00;
+  --single-reference: #555555;
+  --single-grid: #E5E5E5;
+  --single-text: #222222;
+}

@@ -1,0 +1,17 @@
+Variable,View,Categories,Smallest difference (delta E),Smallest difference 2+ steps apart,Lightness keeps rising in order,Rule,Pass
+Room type,normal,4,27,NA,NA,every pair >= 15,TRUE
+Room type,protanopia,4,24.3,NA,NA,every pair >= 15,TRUE
+Room type,deuteranopia,4,28.7,NA,NA,every pair >= 15,TRUE
+Room type,tritanopia,4,24.8,NA,NA,every pair >= 15,TRUE
+Bathroom is shared,normal,2,52.3,NA,NA,every pair >= 15,TRUE
+Bathroom is shared,protanopia,2,52.2,NA,NA,every pair >= 15,TRUE
+Bathroom is shared,deuteranopia,2,52.8,NA,NA,every pair >= 15,TRUE
+Bathroom is shared,tritanopia,2,62.7,NA,NA,every pair >= 15,TRUE
+Costs more than similar listings,normal,2,52.3,NA,NA,every pair >= 15,TRUE
+Costs more than similar listings,protanopia,2,52.2,NA,NA,every pair >= 15,TRUE
+Costs more than similar listings,deuteranopia,2,52.8,NA,NA,every pair >= 15,TRUE
+Costs more than similar listings,tritanopia,2,62.7,NA,NA,every pair >= 15,TRUE
+Neighbourhood (arrondissement order),normal,20,4.6,9.2,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
+Neighbourhood (arrondissement order),protanopia,20,2.4,5.3,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
+Neighbourhood (arrondissement order),deuteranopia,20,3.2,6.7,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
+Neighbourhood (arrondissement order),tritanopia,20,2.8,5.9,TRUE,lightness in order and 2+ steps apart >= 5,TRUE

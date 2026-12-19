@@ -1,0 +1,47 @@
+{
+  "variables": {
+    "room_type": {
+      "Entire home/apt": "#0072B2",
+      "Private room": "#E69F00",
+      "Hotel room": "#000000",
+      "Shared room": "#999999"
+    },
+    "bathroom_shared": {
+      "Shared": "#D55E00",
+      "Not shared": "#56B4E9"
+    },
+    "above_similar_median": {
+      "Yes": "#D55E00",
+      "No": "#56B4E9"
+    },
+    "neighbourhood_cleansed": {
+      "Louvre": "#0B0405",
+      "Bourse": "#180D16",
+      "Temple": "#241628",
+      "Hôtel-de-Ville": "#2E1E3C",
+      "Panthéon": "#372850",
+      "Luxembourg": "#3D3165",
+      "Palais-Bourbon": "#403C7A",
+      "Élysée": "#40498E",
+      "Opéra": "#3B5799",
+      "Entrepôt": "#37659E",
+      "Popincourt": "#3573A1",
+      "Reuilly": "#3480A4",
+      "Gobelins": "#348EA7",
+      "Observatoire": "#359BAA",
+      "Vaugirard": "#38A9AC",
+      "Passy": "#3FB6AD",
+      "Batignolles-Monceau": "#4CC3AD",
+      "Buttes-Montmartre": "#63CFAC",
+      "Buttes-Chaumont": "#86D9B1",
+      "Ménilmontant": "#A8E1BC"
+    }
+  },
+  "single": {
+    "main": "#0072B2",
+    "highlight": "#D55E00",
+    "reference": "#555555",
+    "grid": "#E5E5E5",
+    "text": "#222222"
+  }
+}
