@@ -64,3 +64,9 @@ Together, bedrooms, beds, bathrooms, shared bathroom, guests, amenities, rating 
 
 Comparing listings with the same features (holding the other predictors fixed), a listing in Élysée costs about **€166 more per night** than one in Buttes-Montmartre (€166.34, 34,818 listings), down from €267.18 when neighbourhood is used alone (43,502 listings). Most expensive neighbourhoods' gaps shrink in the same way: Passy falls from €214.27 to €96.81, Bourse from €156.64 to €88.12 and Opéra from €140.64 to €84.48. Part of what makes these areas look expensive is the kind of listings there, which tend to be larger. Even with features matched, the central neighbourhoods remain the most expensive (Élysée €166.34, Louvre €147.32, Palais-Bourbon €133.09 more than Buttes-Montmartre). The cheapest neighbourhoods change little: Buttes-Chaumont stays about €47 below Buttes-Montmartre (−€46.81 alone, −€47.80 with features), and Ménilmontant moves from €54.59 to €42.93 below.
 *Source: `q11_neighbourhood_alone_vs_full.csv`.*
+
+# Part 8 models (Kate's own words, draft of 19 Dec 2026)
+
+The price model predicts price in euros of a nightly listing from number of guests accommodated, bathrooms, bedrooms, neighborhood, room type, and days available. The model holds other predictors fixed to evaluate the impact of predictors. The model predicts about 26% of price, and the RMSE is 391.45 euros, making it limited.
+
+For the Yes/no model: This model predicts the probability that a listing costs more than similar listings. It's accurary is 64.53% correct, which is higher than the prediction of 51.85% for always guessing no.
