@@ -56,12 +56,13 @@ log_step("0", "Raw data downloaded into data/raw; nothing changed (no rows or co
 # ---- Step 1: keep the 14 columns the analysis needs (decision: 1A) ---------
 keep <- c("id", "price", "room_type", "property_type", "accommodates", "bedrooms", "beds",
           "bathrooms_text", "amenities", "neighbourhood_cleansed", "review_scores_rating",
-          "number_of_reviews", "minimum_nights", "last_scraped")
+          "number_of_reviews", "minimum_nights", "maximum_nights", "latitude", "longitude",
+          "last_scraped")
 before <- nrow(x)
 x <- x[, keep]
-check("1", "columns kept", ncol(x), 14)
-log_step("1", "Kept 14 columns: id, price, room_type, property_type, accommodates, bedrooms, beds, bathrooms_text, amenities, neighbourhood_cleansed, review_scores_rating, number_of_reviews, minimum_nights, last_scraped. Dropped the other 76 (incl. 13 empty and the personal/host columns).",
-         "Keeps every variable in the problem statements plus a few for checking; keeps personal details out of the processed file (decision 1A)", before, nrow(x))
+check("1", "columns kept", ncol(x), 17)
+log_step("1", "Kept 17 columns: id, price, room_type, property_type, accommodates, bedrooms, beds, bathrooms_text, amenities, neighbourhood_cleansed, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude, last_scraped. Dropped the other 73 (incl. 13 empty and the personal/host columns).",
+         "Keeps every variable in the problem statements plus a few for checking; keeps personal details out of the processed file (decision 1A; revised 18 Dec 2026 at Kate's request to add maximum_nights, latitude and longitude)", before, nrow(x))
 
 # ---- Step 2: keep original column names (decision: 2B) ---------------------
 log_step("2", "No change: original column names kept", "Kate's decision 2B", nrow(x), nrow(x))
@@ -69,6 +70,7 @@ log_step("2", "No change: original column names kept", "Kate's decision 2B", nro
 # ---- Step 3: convert price from text to a number in euros (decision: 3A) ---
 before <- nrow(x)
 has_price_text <- !is.na(x$price) & x$price != ""
+raw_text <- x   # text copy, used only to check that no values are lost below
 x$price <- parse_number(x$price)
 check("3", "price values converted to numbers", sum(!is.na(x$price)), 43537)
 check("3", "price values still missing", sum(is.na(x$price)), 33612)
@@ -76,8 +78,15 @@ check("3", "price values that were text but failed to convert", sum(has_price_te
 x <- x |> mutate(accommodates = as.integer(accommodates), bedrooms = as.integer(bedrooms),
                  beds = as.integer(beds), review_scores_rating = as.numeric(review_scores_rating),
                  number_of_reviews = as.integer(number_of_reviews),
-                 minimum_nights = as.integer(minimum_nights), last_scraped = as.Date(last_scraped))
-log_step("3", "Converted price from text (e.g. \"$1,234.00\") to a number in euros: 43,537 values converted, 33,612 missing. Numeric columns (accommodates, bedrooms, beds, review_scores_rating, number_of_reviews, minimum_nights) set to numbers and last_scraped to a date; no values changed.",
+                 minimum_nights = as.integer(minimum_nights), maximum_nights = as.numeric(maximum_nights),
+                 latitude = as.numeric(latitude), longitude = as.numeric(longitude),
+                 last_scraped = as.Date(last_scraped))
+for (v in c("accommodates", "bedrooms", "beds", "review_scores_rating", "number_of_reviews",
+            "minimum_nights", "maximum_nights", "latitude", "longitude", "last_scraped")) {
+  check("3", paste0(v, " values lost when stored as a number/date"),
+        sum(is.na(x[[v]])) - sum(is.na(raw_text[[v]]) | raw_text[[v]] == ""), 0)
+}
+log_step("3", "Converted price from text (e.g. \"$1,234.00\") to a number in euros: 43,537 values converted, 33,612 missing. Numeric columns (accommodates, bedrooms, beds, review_scores_rating, number_of_reviews, minimum_nights, maximum_nights, latitude, longitude) set to numbers and last_scraped to a date; no values changed.",
          "Price must be a number to compare or model it; the $ sign is an export artifact per the data dictionary (decision 3A)", before, nrow(x))
 
 # ---- Step 4: drop listings with no price (decision: 4B) --------------------
@@ -157,7 +166,7 @@ log_step("16", sprintf("Stored room_type (4 categories) and neighbourhood_cleans
 x <- x |> select(id, price, room_type, property_type, accommodates, bedrooms, beds,
                  bathrooms_text, bathrooms, bathroom_shared, amenities, amenity_count,
                  neighbourhood_cleansed, review_scores_rating, number_of_reviews,
-                 minimum_nights, last_scraped)
+                 minimum_nights, maximum_nights, latitude, longitude, last_scraped)
 dir.create("data/processed", showWarnings = FALSE)
 saveRDS(x, out_rds)
 write_csv(x, out_csv, na = "")

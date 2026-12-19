@@ -63,6 +63,9 @@ spec <- tibble::tribble(
   "review_scores_rating",  "",                                       "",                     "review_scores_rating",  "None; missing kept as missing (step 14)",                                                    "not stated",
   "number_of_reviews",     "Number of reviews",                      "reviews",              "number_of_reviews",     "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
   "minimum_nights",        "Minimum nights per stay",                "nights",               "minimum_nights",        "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
+  "maximum_nights",        "Maximum nights per stay",                "nights",               "maximum_nights",        "Stored as a number (step 3); values unchanged",                                             "not stated (dictionary type: integer)",
+  "latitude",              "Latitude of the listing (approximate)",  "degrees",              "latitude",              "Stored as a number (step 3); values unchanged",                                             "not stated (dictionary type: numeric)",
+  "longitude",             "Longitude of the listing (approximate)", "degrees",              "longitude",             "Stored as a number (step 3); values unchanged",                                             "not stated (dictionary type: numeric)",
   "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime; dates only accepted by Kate, 18 Dec 2026)"
 )
 derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities")
@@ -82,7 +85,9 @@ observed <- function(v) {
   }
   if (is.logical(z)) return(sprintf("TRUE (%s); FALSE (%s)", fmt(sum(z, na.rm = TRUE)), fmt(sum(!z, na.rm = TRUE))))
   if (inherits(z, "Date")) return(sprintf("%s to %s", min(z, na.rm = TRUE), max(z, na.rm = TRUE)))
-  if (is.numeric(z)) return(sprintf("%s to %s", fmt(min(z, na.rm = TRUE)), fmt(max(z, na.rm = TRUE))))
+  # Full precision, so the stated range contains every value exactly (no rounding).
+  full <- function(v) format(v, big.mark = ",", scientific = FALSE, trim = TRUE, digits = 15)
+  if (is.numeric(z)) return(sprintf("%s to %s", full(min(z, na.rm = TRUE)), full(max(z, na.rm = TRUE))))
   sprintf("text; %s distinct values", fmt(n_distinct(z[!is.na(z) & z != ""])))
 }
 missing_share <- function(v) {
@@ -125,6 +130,8 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
                                sprintf("%s listings above 10,000 kept as listed (decision 5A).", fmt(sum(x$price > 10000))))
   if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four. The dictionary's \"Hotel\" is treated as the data's \"Hotel room\" (Kate's decision, 18 Dec 2026).")
   if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is UNDOCUMENTED.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
+  if (v %in% c("latitude", "longitude")) notes <- c(notes, "The publisher says listing locations are moved \"from 0-450 feet (150 metres) of the actual address\" (https://insideairbnb.com/data-assumptions/). Kept at Kate's request (18 Dec 2026); not used in models.")
+  if (v == "maximum_nights") notes <- c(notes, sprintf("%s listings have minimum_nights greater than maximum_nights, kept as listed.", fmt(sum(x$minimum_nights > x$maximum_nights, na.rm = TRUE))))
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
   if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
   sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s | `%s` | %s | %s |",
