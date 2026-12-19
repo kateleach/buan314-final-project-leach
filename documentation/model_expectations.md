@@ -17,7 +17,7 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 | Room type: Private room (vs Entire home/apt) | − (a private room should cost less than an entire home, since the guest has only part of the property) | No (19 Dec 2026, after fitting) | +57.50 | **No** | The model compares listings with the same number of guests, bedrooms and bathrooms. A private room that matches an entire home on all of these is unusual, such as a room in a guesthouse, bed-and-breakfast or boutique property, and such listings may be priced more like hotel stays, which would explain why they come out higher once size is held fixed. |
 | Room type: Hotel room (vs Entire home/apt) | + (a hotel room should cost more than an entire home, given hotel services and typically central locations) | No (19 Dec 2026, after fitting) | +129.48 | Yes | |
 | Room type: Shared room (vs Entire home/apt) | − (a shared room should cost less than an entire home, since the guest shares the space with others) | No (19 Dec 2026, after fitting) | −131.13 | Yes | |
-| Neighbourhood (vs Buttes-Montmartre) | Central areas higher (EDA plan Q7: "Yes") | Yes | −75.57 (Buttes-Chaumont) to +147.57 (Élysée) | | |
+| Neighbourhood (vs Buttes-Montmartre) | Central areas higher (EDA plan Q7: "Yes") | Yes | −75.57 (Buttes-Chaumont) to +147.57 (Élysée); central areas (Élysée, Palais-Bourbon, Louvre, Luxembourg, Passy) are highest | Yes | |
 
 ## Yes/no model (probability of costing more than similar listings; 35,920 listings)
 
