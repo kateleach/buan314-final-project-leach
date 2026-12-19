@@ -1,6 +1,6 @@
-Overall guest rating (groups),Listings (count),Mean nightly price (euros),Median nightly price (euros)
-0 to below 4,900,267.75,180.92
-4 to below 4.5,3556,257.38,187.83
-4.5 to below 4.8,10589,267.79,205.37
-4.8 to below 4.9,6674,288.94,222.75
-4.9 to 5,14369,322.49,227.7
+Overall guest rating (groups),Listings (count),Mean rating in group,Mean nightly price (euros),Median nightly price (euros),Group starts at rating,Group ends before rating
+0 to below 4,900,2.96,267.75,180.92,0,4
+4 to below 4.5,3556,4.26,257.38,187.83,4,4.5
+4.5 to below 4.8,10589,4.67,267.79,205.37,4.5,4.8
+4.8 to below 4.9,6674,4.85,288.94,222.75,4.8,4.9
+4.9 to 5,14369,4.97,322.49,227.7,4.9,5

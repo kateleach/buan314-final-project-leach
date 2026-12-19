@@ -24,32 +24,54 @@ q6 <- x |>
                                        "4.8 to below 4.9", "4.9 to 5"),
                             right = FALSE, include.lowest = TRUE)) |>
   group_by(rating_group) |>
-  summarise(listings = n(), mean_price = mean(price), median_price = median(price), .groups = "drop")
+  summarise(listings = n(), mean_rating = mean(review_scores_rating),
+            mean_price = mean(price), median_price = median(price), .groups = "drop") |>
+  mutate(from = c(0, 4, 4.5, 4.8, 4.9), to = c(4, 4.5, 4.8, 4.9, 5))   # rating range each group covers
 stopifnot(sum(q6$listings) == sum(!is.na(x$review_scores_rating)))
 n_rated   <- sum(q6$listings)
 n_unrated <- sum(is.na(x$review_scores_rating))
 
 cat("\nSummary table behind figure q06 (listings with a rating):\n")
-print(as.data.frame(q6 |> mutate(mean_price = round(mean_price, 2), median_price = round(median_price, 2))), row.names = FALSE)
-readr::write_csv(q6 |> mutate(across(c(mean_price, median_price), \(v) round(v, 2))) |>
+print(as.data.frame(q6 |> mutate(across(c(mean_rating, mean_price, median_price), \(v) round(v, 2)))), row.names = FALSE)
+readr::write_csv(q6 |> mutate(across(c(mean_rating, mean_price, median_price), \(v) round(v, 2))) |>
                    rename(`Overall guest rating (groups)` = rating_group, `Listings (count)` = listings,
+                          `Mean rating in group` = mean_rating, `Group starts at rating` = from, `Group ends before rating` = to,
                           `Mean nightly price (euros)` = mean_price, `Median nightly price (euros)` = median_price),
                  "output/tables/q06_figure_data.csv")
 
-q6_title <- "As rating goes up, mean of nightly price goes up, rating below 4 has mean nightly price of 267.75, to the highest range 4.9 -5 rating having a mean nightly price of 329.85"
-p6 <- ggplot(q6, aes(x = rating_group, y = mean_price, group = 1)) +
-  geom_line(colour = project_single[["main"]], linewidth = 1) +
-  geom_point(colour = project_single[["main"]], size = 2.6) +
-  geom_text(aes(label = sprintf("%.2f\n(n = %s)", mean_price, format(listings, big.mark = ",", trim = TRUE))),
-            vjust = -0.45, size = fig_base * 0.24, lineheight = 0.9, colour = project_single[["text"]]) +
-  scale_y_continuous(limits = c(0, 400), breaks = seq(0, 400, 100), expand = expansion(mult = c(0, 0.02))) +
-  labs(title = str_wrap(q6_title, 58),
-       x = "Overall guest rating (0 to 5 scale), in groups",
+# Revised 18 Dec 2026 after Kate's review (problems 1, 3 and 5):
+#  1. The rating axis is a true number line. Each group's dot sits at the mean
+#     rating of its listings, and a thin bar shows the ratings the group covers,
+#     so the unequal group widths are drawn to scale.
+#  3. A short title that matches the numbers (Kate asked for an accurate, simple title).
+#  5. Larger text for a 6.5-inch figure. Labels sit in a row above the data with
+#     a thin line to their dot, so the three close groups near 5 do not overlap.
+# The axis starts at rating 2 so the groups near 5 have room; the lowest group
+# (0 to below 4) runs off the left edge, which the caption says.
+q6_base <- 12
+q6 <- q6 |> mutate(label_x = c(2.5, 3.2, 3.85, 4.47, 5.08), label_y = 385)
+q6_title <- sprintf("Mean nightly price stays near €%.0f–%.0f for ratings below 4.8, then rises to €%.0f for ratings of 4.9 to 5",
+                    min(q6$mean_price[1:3]), max(q6$mean_price[1:3]), q6$mean_price[5])
+p6 <- ggplot(q6) +
+  geom_segment(aes(x = from, xend = to, y = mean_price, yend = mean_price),
+               colour = project_single[["main"]], linewidth = 2.2, alpha = 0.3, lineend = "butt") +
+  geom_line(aes(x = mean_rating, y = mean_price), colour = project_single[["main"]], linewidth = 1) +
+  geom_point(aes(x = mean_rating, y = mean_price), colour = project_single[["main"]], size = 3) +
+  geom_segment(aes(x = label_x, xend = mean_rating, y = label_y - 18, yend = mean_price + 8),
+               colour = "#9A9A9A", linewidth = 0.3) +
+  geom_text(aes(x = label_x, y = label_y, label = sprintf("€%.2f
+n = %s", mean_price, format(listings, big.mark = ",", trim = TRUE))),
+            size = q6_base * 0.3, lineheight = 0.9, colour = project_single[["text"]]) +
+  scale_x_continuous(breaks = seq(2, 5, 0.5)) +
+  scale_y_continuous(breaks = seq(0, 400, 100), expand = expansion(mult = c(0, 0.02))) +
+  coord_cartesian(xlim = c(2, 5.3), ylim = c(0, 410), clip = "on") +
+  labs(title = str_wrap(q6_title, 55),
+       x = "Overall guest rating (0 to 5 scale)",
        y = "Mean nightly price (euros per night)",
-       caption = str_wrap(sprintf("%s %s listings with a rating; %s listings with no rating are not shown.",
-                                  source_note, format(n_rated, big.mark = ","), format(n_unrated, big.mark = ",")), 95)) +
-  theme_project(base_size = fig_base) +
-  theme(axis.text.x = element_text(size = rel(0.75)), plot.title = element_text(size = rel(0.95)))
+       caption = str_wrap(sprintf("Source: Inside Airbnb, Paris, scraped 16 September 2026 (processed data). %s listings with a rating. Dot: each group's mean rating and mean price; bar: the ratings the group covers (the lowest group runs from 0).",
+                                  format(n_rated, big.mark = ",")), 80)) +
+  theme_project(base_size = q6_base) +
+  theme(plot.title = element_text(size = rel(1.0)), plot.caption = element_text(size = rel(0.75)))
 save_figure(p6, "q06_price_by_rating_line", width = fig_width, height = 4.8)
 cat("Saved output/figures/q06_price_by_rating_line.pdf and .png\n")
 
