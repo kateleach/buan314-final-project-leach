@@ -10,7 +10,8 @@
 #   Base   a typical listing: the most common room type and neighbourhood
 #          (Entire home/apt, Buttes-Montmartre) and the median of every number
 #          predictor in the processed data.
-#   Case 1 the base listing with no amenities (1a: 0) and with 10 amenities (1b);
+#   Case 1 the base listing with 1 amenity (1a; Kate chose 1 because no listing has 0)
+#          and with 10 amenities (1b);
 #          everything else held the same.
 #   Case 2 a real listing whose actual price is 2 to 3 RMSE above its predicted
 #          price in the price model (picked at random with seed 314).
@@ -48,7 +49,7 @@ real <- rows_price[pick, ]
 
 cases <- bind_rows(
   base |> mutate(case = "Base: typical listing", actual_price = NA_real_),
-  base |> mutate(case = "1a: no amenities (0)", amenity_count = 0, actual_price = NA_real_),
+  base |> mutate(case = "1a: 1 amenity (fewest in the data)", amenity_count = 1, actual_price = NA_real_),
   base |> mutate(case = "1b: 10 amenities", amenity_count = 10, actual_price = NA_real_),
   real |> transmute(case = paste0("2: real listing priced 2-3 RMSE above its prediction (id ", id, ")"),
                     accommodates, bathrooms, bedrooms, neighbourhood_cleansed, room_type, availability_30,

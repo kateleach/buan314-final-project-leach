@@ -1,6 +1,6 @@
 case,accommodates,bathrooms,bedrooms,neighbourhood_cleansed,room_type,availability_30,minimum_nights,bathroom_shared,review_scores_rating,amenity_count,predicted_price_euros,predicted_probability_yes,actual_price,residual_in_rmse,outside_range_price_model,outside_range_yes_model
 Base: typical listing,3,1,1,Buttes-Montmartre,Entire home/apt,4,2,FALSE,4.84,30,169.82,0.4682,NA,NA,none,none
-1a: no amenities (0),3,1,1,Buttes-Montmartre,Entire home/apt,4,2,FALSE,4.84,0,169.82,0.3036,NA,NA,none,amenity_count = 0 (seen 1 to 110)
+1a: 1 amenity (fewest in the data),3,1,1,Buttes-Montmartre,Entire home/apt,4,2,FALSE,4.84,1,169.82,0.3091,NA,NA,none,none
 1b: 10 amenities,3,1,1,Buttes-Montmartre,Entire home/apt,4,2,FALSE,4.84,10,169.82,0.3585,NA,NA,none,none
 2: real listing priced 2-3 RMSE above its prediction (id 968763527644996982),4,2,2,Panthéon,Entire home/apt,27,3,FALSE,5,32,723.23,0.8431,1796,2.74,none,none
 3a: low rating (3.0),3,1,1,Buttes-Montmartre,Entire home/apt,4,2,FALSE,3,30,169.82,0.1873,NA,NA,none,none
