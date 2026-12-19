@@ -63,7 +63,7 @@ spec <- tibble::tribble(
   "review_scores_rating",  "",                                       "",                     "review_scores_rating",  "None; missing kept as missing (step 14)",                                                    "not stated",
   "number_of_reviews",     "Number of reviews",                      "reviews",              "number_of_reviews",     "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
   "minimum_nights",        "Minimum nights per stay",                "nights",               "minimum_nights",        "Stored as a whole number (step 3); values unchanged",                                       "not stated (dictionary type: integer)",
-  "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime)"
+  "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime; dates only accepted by Kate, 18 Dec 2026)"
 )
 derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities")
 
@@ -90,7 +90,7 @@ missing_share <- function(v) {
 outside <- list()
 flag <- function(v, msg) outside[[length(outside) + 1]] <<- c(v, msg)
 if (any(duplicated(x$id))) flag("id", "duplicated ids")
-stated_rooms <- c("Entire home/apt", "Private room", "Shared room", "Hotel")
+stated_rooms <- c("Entire home/apt", "Private room", "Shared room", "Hotel room")  # Kate, 18 Dec 2026: the dictionary's "Hotel" = "Hotel room"
 extra_rooms <- setdiff(levels(x$room_type), stated_rooms)
 if (length(extra_rooms)) flag("room_type", sprintf("value(s) not in the dictionary's list: %s (%s listings); the dictionary lists \"Hotel\"",
                                                    paste(extra_rooms, collapse = ", "), fmt(sum(x$room_type %in% extra_rooms))))
@@ -101,7 +101,7 @@ b <- x$bathrooms
 if (any(b < 0 | (b * 2) != round(b * 2), na.rm = TRUE)) flag("bathrooms", "values below 0 or not in steps of 0.5")
 if (any(x$amenity_count < 1, na.rm = TRUE)) flag("amenity_count", "values below 1")
 lt <- x$last_scraped
-if (inherits(lt, "Date")) flag("last_scraped", "dictionary type is datetime (date and time), but the file holds dates only (no times)")
+# Kate, 18 Dec 2026: dates only are acceptable for last_scraped, so this is not flagged.
 
 # ---- Write the codebook -----------------------------------------------------
 rows <- vapply(seq_len(nrow(spec)), function(i) {
@@ -116,7 +116,7 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   if (def$where != "") notes <- c(notes, paste0("Definition from ", def$where, "."))
   if (v == "price") notes <- c(notes, "Units: the dictionary says \"local currency\"; the publisher's Paris page shows prices in euros (https://insideairbnb.com/paris/).",
                                sprintf("%s listings above 10,000 kept as listed (decision 5A).", fmt(sum(x$price > 10000))))
-  if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four.")
+  if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four. The dictionary's \"Hotel\" is treated as the data's \"Hotel room\" (Kate's decision, 18 Dec 2026).")
   if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is UNDOCUMENTED.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
   if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
