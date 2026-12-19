@@ -1,0 +1,4 @@
+id,accommodates,bathrooms,bedrooms,neighbourhood,room_type,availability_30,steps,predicted,predicted_by_R,actual,error
+977459246091638106,3,1,1,Temple,Entire home/apt,6,Intercept -198.49; accommodates 137.33; bathrooms 139.11; bedrooms 49.75; availability_30 63.18; neighbourhood 80.11; room_type 0.00,270.99,270.99,159.75,-111.24
+870900463734457271,4,2,2,Vaugirard,Entire home/apt,3,Intercept -198.49; accommodates 183.11; bathrooms 278.22; bedrooms 99.51; availability_30 31.59; neighbourhood 9.77; room_type 0.00,403.7,403.7,354.5,-49.2
+1031065862994315322,2,1,1,Palais-Bourbon,Entire home/apt,10,Intercept -198.49; accommodates 91.56; bathrooms 139.11; bedrooms 49.75; availability_30 105.30; neighbourhood 139.73; room_type 0.00,326.96,326.96,407,80.04

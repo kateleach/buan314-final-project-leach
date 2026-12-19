@@ -1,0 +1,36 @@
+Fitted equation (ordinary linear regression, all rows with no missing values)
+Rows used: 43449. R squared: 0.2604. RMSE: 391.45 euros.
+
+predicted price (euros per night) = -198.49
+    + 45.78 x accommodates
+    + 139.11 x bathrooms
+    + 49.75 x bedrooms
+    + 10.53 x availability_30
+    + neighbourhood amount (below)
+    + room type amount (below)
+
+Neighbourhood amount (euros; Buttes-Montmartre = 0):
+    Batignolles-Monceau         3.62
+    Bourse                     82.80
+    Buttes-Chaumont           -75.57
+    Élysée                  147.57
+    Entrepôt                  -4.13
+    Gobelins                  -47.21
+    Hôtel-de-Ville           105.78
+    Louvre                    134.90
+    Luxembourg                123.41
+    Ménilmontant             -68.53
+    Observatoire              -35.53
+    Opéra                    106.21
+    Palais-Bourbon            139.73
+    Panthéon                  76.58
+    Passy                     115.08
+    Popincourt                 -3.06
+    Reuilly                   -44.55
+    Temple                     80.11
+    Vaugirard                   9.77
+
+Room type amount (euros; Entire home/apt = 0):
+    Hotel room                129.48
+    Private room               57.50
+    Shared room              -131.13

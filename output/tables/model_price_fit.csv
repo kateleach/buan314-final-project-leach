@@ -1,0 +1,11 @@
+Measure,Value
+R squared,0.2604
+Adjusted R squared,0.2599
+Root mean squared error (euros),391.45
+Rows used (count),43449
+Rows left out for missing values (count),53
+Left out because bathrooms is missing,42
+Left out because bedrooms is missing,11
+Left out because both are missing,0
+Comparison category: room type,Entire home/apt
+Comparison category: neighbourhood,Buttes-Montmartre
