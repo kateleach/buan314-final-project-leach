@@ -6,12 +6,12 @@ _Proposed 18 Dec 2026. No analysis has been run. The last two columns are for Ka
 
 **Data:** `data/processed/listings_clean.rds`, 43,533 listings (one row per listing). Variable names are as in `documentation/codebook.md`.
 
+_Questions 1 and 2 were removed by Kate on 18 Dec 2026 (1: "unusually high" is subjective; 2: not wanted). The remaining questions keep their numbers._
+
 **Kinds of question:** 1V = one variable, 2V = two variables, 3V = three variables, Place = location.
 
 | # | Kind | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | Part of the problem statement it serves | What I expect | What I found |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1V | How are nightly prices spread across Paris listings, and how many are unusually high? | `price` | Count, min, median, mean, max, quartiles; number of listings above a few price levels | Histogram of price (also on a log scale, since a few prices are very high) | "nightly price (in euros)" | | |
-| 2 | 1V | How are the features spread: how many amenities, bedrooms, bathrooms and guests do listings have, and what ratings do they get? | `amenity_count`, `bedrooms`, `bathrooms`, `accommodates`, `review_scores_rating` | For each: count, missing, min, median, mean, max; counts of each value for bedrooms, bathrooms and guests | One histogram or bar chart per feature (small multiples) | "number of amenities, bedrooms, bathrooms, guest capacity … and rating" | | |
 | 3 | 2V | Does price rise with the number of amenities? | `price`, `amenity_count` | Median price (with count) for amenity-count groups, e.g. 1–10, 11–20, …; correlation | Scatter plot with a trend line, or box plots by amenity group | "how does nightly price differ across number of amenities" | | |
 | 4 | 2V | How does price change with each extra bedroom? | `price`, `bedrooms` | Median and mean price (with count) for 0, 1, 2, 3, 4, 5+ bedrooms | Box plots of price by bedrooms | "how does nightly price differ across … bedrooms" | | |
 | 5 | 2V | How does price change with the number of bathrooms, and do shared bathrooms cost less? | `price`, `bathrooms`, `bathroom_shared` | Median price (with count) by bathrooms (0, 0.5, 1, 1.5, 2, 3+); median price shared vs private | Box plots by bathrooms; side-by-side bars for shared vs private | "how does nightly price differ across … bathrooms" | | |
@@ -25,8 +25,8 @@ _Proposed 18 Dec 2026. No analysis has been run. The last two columns are for Ka
 
 ## Checks
 
-- **Every sub-question traces to the statement.** See the "Part of the problem statement it serves" column. Each feature named in the statement (number of amenities, bedrooms, bathrooms, guest capacity, neighborhood, rating) has its own two-variable question (3–7, 9). Question 1 covers "nightly price"; questions 10–12 cover "which features really come with higher prices and what is worth paying more for".
-- **One, two and three variables:** one-variable (1–2), two-variable (3–7, 9, 12), three-variable (10–11).
+- **Every sub-question traces to the statement.** See the "Part of the problem statement it serves" column. Each feature named in the statement (number of amenities, bedrooms, bathrooms, guest capacity, neighborhood, rating) has its own two-variable question (3–7, 9). Questions 10–12 cover "which features really come with higher prices and what is worth paying more for".
+- **One, two and three variables:** two-variable (3–7, 9, 12), three-variable (10–11). There are no one-variable questions since Kate removed 1 and 2.
 - **Place:** question 8 uses latitude and longitude. The publisher moves each location up to 150 m from the real address, so the map shows areas, not exact addresses.
 - **Time:** not included. All listings were collected between 17 and 24 September 2026 (`last_scraped`), and the statement covers one month, so there is no time trend to study.
 - **Room type** (`room_type`) is not in the statement, so it has no question of its own.
