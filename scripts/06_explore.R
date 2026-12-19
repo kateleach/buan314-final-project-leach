@@ -101,9 +101,9 @@ save(q1, "q01_price_summary.csv")
 # =============================================================================
 # Q2-Q7: groups and a simple regression for each feature
 # =============================================================================
-# Q2 bedrooms
-save(by_group(x, "bedrooms", L("bedrooms")), "q02_price_by_bedrooms.csv")
-save(reg_table(price ~ bedrooms, "price ~ bedrooms") |> mutate(Term = term_label(Term)), "q02_regression_bedrooms.csv")
+# Q2 beds (switched from bedrooms by Kate, 18 Dec 2026)
+save(by_group(x, "beds", L("beds")), "q02_price_by_beds.csv")
+save(reg_table(price ~ beds, "price ~ beds") |> mutate(Term = term_label(Term)), "q02_regression_beds.csv")
 
 # Q3 bathrooms, and shared vs private
 save(by_group(x, "bathrooms", L("bathrooms")), "q03_price_by_bathrooms.csv")

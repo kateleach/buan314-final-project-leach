@@ -11,7 +11,7 @@ _"What I expect" was written by Kate on 18 Dec 2026, before she read the explora
 **How the questions are built:**
 
 1. **The outcome on its own (Q1).** What a typical Paris listing costs, before comparing anything.
-2. **One feature at a time (Q2–Q7).** A simple regression of price on one feature. The slope shows whether price goes up, down or stays flat with one more bedroom (or amenity, or guest…), and by how much. The questions are worded so they do not assume price rises. These match the statement's "how does nightly price differ across …".
+2. **One feature at a time (Q2–Q7).** A simple regression of price on one feature. The slope shows whether price goes up, down or stays flat with one more bed (or amenity, or guest…), and by how much. The questions are worded so they do not assume price rises. These match the statement's "how does nightly price differ across …".
 3. **All features together (Q8).** One multiple regression with every feature at once. Each slope shows how price changes with one more bedroom (if at all) for listings that are otherwise the same.
 4. **Comparing the two (Q9–Q11).** If a feature's slope changes from Q2–Q7 to Q8, part of its link to price was really another feature. This answers "which features really come with higher prices and what is worth paying more for".
 
@@ -22,7 +22,7 @@ Every model is an ordinary linear regression (as the project rules require), wit
 | # | Kind | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | Part of the problem statement it serves | What I expect | What I found |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 1V | What does a typical Paris listing cost per night, and how wide is the range of prices? | `price` | Count, median, mean, middle 50% (25th to 75th percentile), min and max of price; how far the mean sits from the median | Histogram of price (also on a log scale, so the long tail of high prices does not squash the rest) | "nightly price (in euros)" | About 350 per night; range about 4,500 | |
-| 2 | 2V | Does price rise with the number of bedrooms? | `price`, `bedrooms` | `price ~ bedrooms`: slope (euros per bedroom), R², number of listings used | Scatter plot with the fitted line | "how does nightly price differ across … bedrooms" | Yes | |
+| 2 | 2V | Does price rise with the number of beds? | `price`, `beds` | `price ~ beds`: slope (euros per bed), R², number of listings used | Scatter plot with the fitted line | "how does nightly price differ across … bedrooms" (beds as the measure of sleeping space; switched from bedrooms by Kate, 18 Dec 2026) | Yes | |
 | 3 | 2V | Does price change with the number of bathrooms, and does it differ when the bathroom is shared? | `price`, `bathrooms`, `bathroom_shared` | `price ~ bathrooms` (slope in euros per bathroom) and `price ~ bathroom_shared` (average difference, shared vs private); R² and number of listings for each | Scatter plot with the fitted line; bar chart of average price, shared vs private | "bathrooms" | Yes | |
 | 4 | 2V | Does price rise with guest capacity? | `price`, `accommodates` | `price ~ accommodates`: slope (euros per guest), R², number of listings used | Scatter plot with the fitted line | "guest capacity" | Yes | |
 | 5 | 2V | Does price rise with the number of amenities? | `price`, `amenity_count` | `price ~ amenity_count`: slope (euros per amenity), R², number of listings used | Scatter plot with the fitted line | "number of amenities" | Yes | |
@@ -35,12 +35,12 @@ Every model is an ordinary linear regression (as the project rules require), wit
 
 ## Checks
 
-- **Every sub-question traces to the statement.** See the "Part of the problem statement it serves" column. Each feature the statement names (number of amenities, bedrooms, bathrooms, guest capacity, neighborhood, rating) has its own question (Q2–Q7). Q1 covers "nightly price". Q8–Q11 cover "which features really come with higher prices and what is worth paying more for".
+- **Every sub-question traces to the statement.** See the "Part of the problem statement it serves" column. Each feature the statement names has its own question (Q2–Q7); for "bedrooms", Q2 uses the number of beds (Kate's choice). Q1 covers "nightly price". Q8–Q11 cover "which features really come with higher prices and what is worth paying more for".
 - **One, two and three or more variables:** one variable (Q1), two variables (Q2–Q7), three or more (Q8–Q11).
 - **Place:** Q11 compares neighbourhoods. The map question (old Q8) was removed by Kate on 18 Dec 2026, so `latitude` and `longitude` are not used in this plan.
 - **Time:** not included. All listings were collected between 17 and 24 September 2026 (`last_scraped`), so there is no change over time to study.
 - **Room type** (`room_type`) is not in the statement, so it has no question of its own.
-- **Beds** (`beds`) has no question of its own; it is in the full model (Q8) as a second measure of size.
+- **Bedrooms** (`bedrooms`) no longer has a question of its own (Kate switched Q2 to beds); it stays in the full model (Q8), and Q9 still compares its slope alone and in the full model.
 
 ## Decisions Kate will need to make before these are run
 
