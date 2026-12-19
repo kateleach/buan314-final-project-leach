@@ -1,5 +1,7 @@
 # Expected and actual slope directions for the Part 8 models
 
+Room type and neighbourhood are categories, so each category gets its own expected direction compared with the comparison category (Entire home/apt; Buttes-Montmartre). For example: "Private room: − (cheaper than an entire home)".
+
 **Kate fills in the "Expected direction" column** (+ = higher value goes with a higher price or probability, − = lower), then explains any slope that came out the other way. Where Kate already wrote an expectation before fitting, in `documentation/eda_plan.md` ("What I expect", 18 Dec 2026), it is quoted. Expectations added after the models were fitted are marked as such.
 
 Actual values come from `output/tables/model_price_estimates.csv` and `output/tables/model_yes_estimates.csv`.
@@ -8,10 +10,10 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 
 | Predictor | Expected direction (Kate) | Written before fitting? | Actual estimate | Same as expected? | Explanation if not (Kate) |
 |---|---|---|---|---|---|
-| Guests (`accommodates`) | + (EDA plan Q4: "Yes") | Yes | +45.78 per guest | | |
-| Bathrooms | + (EDA plan Q3: "Yes") | Yes | +139.11 per bathroom | | |
-| Bedrooms | | | +49.75 per bedroom | | |
-| Days available in the next 30 (`availability_30`) | | | +10.53 per day | | |
+| Guests (`accommodates`) | + (EDA plan Q4: "Yes") | Yes | +45.78 per guest | Yes | |
+| Bathrooms | + (EDA plan Q3: "Yes") | Yes | +139.11 per bathroom | Yes | |
+| Bedrooms | + | No (19 Dec 2026, after fitting) | +49.75 per bedroom | Yes | |
+| Days available in the next 30 (`availability_30`) | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +10.53 per day | **No** | |
 | Room type: Private room (vs Entire home/apt) | | | +57.50 | | |
 | Room type: Hotel room (vs Entire home/apt) | | | +129.48 | | |
 | Room type: Shared room (vs Entire home/apt) | | | −131.13 | | |
@@ -21,9 +23,9 @@ Actual values come from `output/tables/model_price_estimates.csv` and `output/ta
 
 | Predictor | Expected direction (Kate) | Written before fitting? | Actual estimate | Same as expected? | Explanation if not (Kate) |
 |---|---|---|---|---|---|
-| Days available in the next 30 | | | +0.01299 per day | | |
-| Minimum nights | | | −0.00334 per night | | |
-| Shared bathroom (yes vs no) | | | −0.17714 | | |
-| Rating | | | +0.15263 per rating point | | |
-| Amenities | | | +0.00549 per amenity | | |
+| Days available in the next 30 | − ("less days available, more expensive") | No (19 Dec 2026, after fitting) | +0.01299 per day | **No** | |
+| Minimum nights | + | No (19 Dec 2026, after fitting) | −0.00334 per night | **No** | |
+| Shared bathroom (yes vs no) | − ("would be less expensive") | No (19 Dec 2026, after fitting) | −0.17714 | Yes | |
+| Rating | + | No (19 Dec 2026, after fitting) | +0.15263 per rating point | Yes | |
+| Amenities | + | No (19 Dec 2026, after fitting) | +0.00549 per amenity | Yes | |
 | Bathrooms | | | +0.04399 per bathroom | | |
