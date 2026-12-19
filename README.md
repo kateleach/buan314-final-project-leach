@@ -56,7 +56,7 @@ The exact versions are recorded in [renv.lock](renv.lock) (written by `record_ve
 4. **Run it.** Click **Source** at the top right of the `run_all.R` tab. Each script is reported in the Console as it finishes; if one fails, the run stops and shows why.
 5. **Check the results.** Open `output/run_report.md` for the run time and the list of files written. Tables are in `output/tables/`, figures in `output/figures/`, and the documentation in `documentation/`.
 
-**Expected run time:** about 1.5 minutes once the raw data is downloaded (81.8 seconds on the author's laptop, 19 Dec 2026), plus the download time on the first run. Every table is reproduced identically; only the PDF figures differ, because they record the time they were made.
+**Expected run time:** about 3 minutes in total, including the first download of the raw data (a fresh copy downloaded from GitHub ran in 160 seconds on 19 Dec 2026). Every table is reproduced identically; only the PDF figures differ, because they record the time they were made.
 
 ## Folder map
 
