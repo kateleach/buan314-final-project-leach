@@ -1,0 +1,8 @@
+Term,Model term,Estimate (change in probability),Standard error,t value,p value,Rows used (count)
+Intercept,(Intercept),-0.52443,0.03109,-16.87,1.3799999999999997e-63,35920
+Days available in the next 30 days (availability_30),availability_30,0.01299,3.2e-4,40.81,0,35920
+Minimum nights per stay (minimum_nights),minimum_nights,-0.00334,1e-4,-33.66,1.2399999999999994e-244,35920
+Bathroom is shared: yes (vs no),bathroom_sharedTRUE,-0.17714,0.01308,-13.55,1.0699999999999999e-41,35920
+Overall guest rating (review_scores_rating),review_scores_rating,0.15263,0.00648,23.54,1.3599999999999997e-121,35920
+Number of amenities listed (amenity_count),amenity_count,0.00549,2e-4,27,5.809999999999998e-159,35920
+Number of bathrooms (bathrooms),bathrooms,0.04399,0.00441,9.97,2.3099999999999999e-23,35920

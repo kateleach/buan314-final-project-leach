@@ -137,6 +137,7 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
   if (v == "bathroom_shared") notes <- c(notes, "0/1 coding: TRUE = 1 (shared), FALSE = 0 (not shared), as used in the correlation matrix.")
   if (v == "above_similar_median") notes <- c(notes, "0/1 coding: 1 = yes, price is above the median of listings with the same guest count, neighbourhood and room type; 0 = no, at or below it. Yes/no target from Kate's approved predictive statement (18 Dec 2026). 514 groups; 2,606 listings are in groups of fewer than 30 and are kept.")
+  if (v == "above_similar_median") notes <- c(notes, "Model use (Part 8): target of the linear probability model in scripts/10_model_above_median.R, which rebuilds it with the same rule and checks it is identical; a predicted probability of 0.5 or more is counted as a predicted yes.")
   if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
   sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s | `%s` | %s | %s |",
           v, label, definition, class(x[[v]])[1], s$units, s$allowed, observed(v), missing_share(v),

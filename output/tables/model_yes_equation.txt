@@ -1,0 +1,10 @@
+Fitted equation (linear probability model: ordinary linear regression of the 0/1 target)
+Rows used: 35920. R squared: 0.1090.
+
+predicted probability of yes = -0.52443
+    + 0.01299 x availability_30
+    - 0.00334 x minimum_nights
+    - 0.17714 x bathroom_shared (1 if shared, 0 if not)
+    + 0.15263 x review_scores_rating
+    + 0.00549 x amenity_count
+    + 0.04399 x bathrooms

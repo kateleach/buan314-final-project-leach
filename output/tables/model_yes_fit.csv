@@ -1,0 +1,14 @@
+Measure,Value
+R squared,0.109
+Rows used (count),35920
+Rows left out for missing values (count),7582
+Smallest predicted probability,-1.27588
+Largest predicted probability,2.18048
+Predictions below 0 (count),286
+"Predictions below 0 (share, %)",0.8
+Predictions above 1 (count),46
+"Predictions above 1 (share, %)",0.13
+Share classified correctly at cutoff 0.5 (%),64.53
+"Share correct by always guessing the more common category, No (%)",51.85
+Share of yes rows (%),48.1487
+Average predicted probability (%),48.1487
