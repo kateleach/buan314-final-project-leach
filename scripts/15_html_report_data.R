@@ -46,13 +46,16 @@ add_log <- function(step, what, why) log_rows[[length(log_rows) + 1]] <<-
           format(N, big.mark = ","), format(N, big.mark = ","))
 
 # ---- View 1 (Q1): histogram of price on a log scale ------------------------------------
-br1 <- 10^seq(log10(min(x$price)), log10(max(x$price)), length.out = 61)
-h1 <- hist(x$price, breaks = br1, plot = FALSE, include.lowest = TRUE)
+# The bins are taken from the report figure itself (ggplot2, 60 bins on a log10 scale,
+# as in scripts/12_report_figures.R), so the page draws exactly the same bars.
+suppressPackageStartupMessages(library(ggplot2))
+ld <- layer_data(ggplot(x, aes(x = price)) + geom_histogram(bins = 60) + scale_x_log10())
+h1 <- list(counts = as.integer(ld$count))
 views$q01_histogram <- list(
-  bins = data.frame(from = r2(head(br1, -1)), to = r2(br1[-1]), listings = h1$counts),
+  bins = data.frame(from = r2(10^ld$xmin), to = r2(10^ld$xmax), listings = h1$counts),
   median = r2(median(x$price)), mean = r2(mean(x$price)), q25 = r2(q(x$price, .25)), q75 = r2(q(x$price, .75)),
   listings = N)
-add_log("H1", "HTML data, Q1 histogram: counted all listings into 60 bins of equal width on a log10 price scale (10.38 to 9,904.96); median, mean and quartiles rounded to 2 decimals",
+add_log("H1", "HTML data, Q1 histogram: counted all listings into the 60 bins of equal width on a log10 price scale used by the report figure (bin edges taken from the figure); bin edges, median, mean and quartiles rounded to 2 decimals",
         "The page draws bars, not 43,502 listings; same 60 bins as the report figure")
 
 # ---- View 2 (Q4): median price by guests, one line per room type -----------------------------
