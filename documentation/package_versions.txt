@@ -1,0 +1,57 @@
+Package versions for the Paris AirBnB Analysis (BUAN 314-370, Kate Leach)
+Recorded 2026-12-19 by record_versions.R from the packages the scripts load.
+
+R: R version 4.6.1 (2026-06-24 ucrt)
+renv (used to restore): 1.3.1
+
+Packages the scripts load directly:
+  digest       0.6.39
+  dplyr        1.2.1
+  farver       2.1.2
+  ggplot2      4.0.3
+  jsonlite     2.0.0
+  readr        2.2.0
+  readxl       1.5.0
+  scales       1.4.0
+  stringr      1.6.0
+  tibble       3.3.1
+  viridisLite  0.4.3
+
+Packages those depend on (installed automatically with them):
+  bit          4.6.0
+  bit64        4.8.6
+  cellranger   1.1.0
+  cli          3.6.6
+  clipr        0.8.1
+  cpp11        0.5.5
+  crayon       1.5.3
+  generics     0.1.4
+  glue         1.8.1
+  gtable       0.3.6
+  hms          1.1.4
+  isoband      0.3.0
+  labeling     0.4.3
+  lifecycle    1.0.5
+  magrittr     2.0.5
+  pillar       1.11.1
+  pkgconfig    2.0.3
+  prettyunits  1.2.0
+  progress     1.2.3
+  R6           2.6.1
+  RColorBrewer 1.1.3
+  rematch      2.0.0
+  rlang        1.3.0
+  S7           0.2.2
+  stringi      1.8.9
+  tidyselect   1.2.1
+  tzdb         0.5.0
+  utf8         1.2.6
+  vctrs        0.7.3
+  vroom        1.7.1
+  withr        3.0.3
+
+How to restore these exact versions:
+  In R, from the project folder, run install.packages("renv") and then renv::restore(lockfile = "renv.lock").
+  renv reads renv.lock and installs each package at the recorded version, so the scripts run with the same versions used here.
+
+Packages the scripts load that are missing from renv.lock: none

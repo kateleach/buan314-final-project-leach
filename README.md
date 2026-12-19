@@ -43,6 +43,8 @@ The full proposal and viability scorecard are in [documentation/proposal.md](doc
 
 An internet connection is needed the first time, to download the raw data (about 40 MB).
 
+The exact versions are recorded in [renv.lock](renv.lock) (written by `record_versions.R`), with a plain-text copy in [documentation/package_versions.txt](documentation/package_versions.txt). To install those exact versions instead of the newest ones, run `install.packages("renv")` and then `renv::restore(lockfile = "renv.lock")` from the project folder.
+
 ## How to run everything (5 steps)
 
 1. **Download the project.** On the GitHub page, click the green **Code** button, then **Download ZIP**, and unzip it anywhere on your computer.
@@ -62,6 +64,8 @@ An internet connection is needed the first time, to download the raw data (about
 buan314-final-project-leach/
 ├── README.md              this page
 ├── run_all.R              master script: runs every numbered script in order
+├── record_versions.R      records R and package versions in renv.lock
+├── renv.lock              exact package versions, for renv::restore()
 ├── CLAUDE.md              standing rules given to the AI assistant
 ├── data/
 │   ├── raw/               files exactly as downloaded; never edited (listings file not on GitHub)
