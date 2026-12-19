@@ -31,7 +31,8 @@ sample_df <- bind_rows(lapply(names(project_colors), function(v) {
   group_by(variable) |> mutate(pos = row_number()) |> ungroup()
 var_titles <- c(room_type = "Room type", bathroom_shared = "Bathroom is shared",
                 above_similar_median = "Costs more than similar listings",
-                neighbourhood_cleansed = "Neighbourhood (arrondissement order)")
+                neighbourhood_cleansed = "Neighbourhood (arrondissement order)",
+                model_version = "Model version (Q9, Q11)")
 sample_df$variable <- factor(var_titles[sample_df$variable], levels = var_titles)
 p <- ggplot(sample_df, aes(x = 1, y = -pos)) +
   geom_tile(aes(fill = colour), width = 0.5, height = 0.85) +

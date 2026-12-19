@@ -15,3 +15,7 @@ Neighbourhood (arrondissement order),normal,20,4.6,9.2,TRUE,lightness in order a
 Neighbourhood (arrondissement order),protanopia,20,2.4,5.3,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
 Neighbourhood (arrondissement order),deuteranopia,20,3.2,6.7,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
 Neighbourhood (arrondissement order),tritanopia,20,2.8,5.9,TRUE,lightness in order and 2+ steps apart >= 5,TRUE
+"Model version (Q9, Q11)",normal,2,28.7,NA,NA,every pair >= 15,TRUE
+"Model version (Q9, Q11)",protanopia,2,18,NA,NA,every pair >= 15,TRUE
+"Model version (Q9, Q11)",deuteranopia,2,18.1,NA,NA,every pair >= 15,TRUE
+"Model version (Q9, Q11)",tritanopia,2,27.3,NA,NA,every pair >= 15,TRUE

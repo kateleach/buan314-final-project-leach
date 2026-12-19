@@ -61,7 +61,10 @@ project_colors <- list(
                       "Not shared" = okabe_ito[["sky_blue"]]),
   above_similar_median = c("Yes" = okabe_ito[["vermillion"]],
                            "No" = okabe_ito[["sky_blue"]]),
-  neighbourhood_cleansed = neighbourhood_colors
+  neighbourhood_cleansed = neighbourhood_colors,
+  # Q9 and Q11 compare each estimate from a regression with that feature alone
+  # against the same estimate in the model with all features (added 19 Dec 2026)
+  model_version = c("Feature alone" = "#BBBBBB", "With all features" = okabe_ito[["green"]])
 )
 # Single colours for figures with no categories (e.g. one histogram) and for
 # reference lines

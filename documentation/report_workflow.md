@@ -125,3 +125,10 @@ Either way, before you upload, `14_build_overleaf_zip.R` checks that every figur
 3. **Replication data:** `.rds` only (recommended) or the CSV too?
 4. **Citation style:** APA author-year (recommended for business courses) or numbered?
 5. **Later, during the build:** your three main findings and your recommendations.
+
+## 12. Decisions made (19 Dec 2026)
+
+1. The report takes up the **descriptive and predictive** problem statements; the prescriptive one goes in Next steps.
+2. Replication data: the processed **.rds only** (not the 29.6 MB CSV).
+3. Citation style: **APA author-year**.
+4. No local LaTeX install: **Kate uploads the ZIP to Overleaf** and sends any compile errors.

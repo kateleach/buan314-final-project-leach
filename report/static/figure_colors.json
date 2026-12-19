@@ -35,6 +35,10 @@
       "Buttes-Montmartre": "#63CFAC",
       "Buttes-Chaumont": "#86D9B1",
       "Ménilmontant": "#A8E1BC"
+    },
+    "model_version": {
+      "Feature alone": "#BBBBBB",
+      "With all features": "#009E73"
     }
   },
   "single": {
