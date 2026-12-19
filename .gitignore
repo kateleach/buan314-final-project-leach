@@ -47,6 +47,10 @@ secrets*
 # a download script fetches it instead.
 data/raw/*
 !data/raw/.gitkeep
+# Processed data is built from the raw data by scripts/03_clean_data.R,
+# so it is kept off GitHub for the same reason.
+data/processed/*
+!data/processed/.gitkeep
 *.csv.gz
 *.zip
 *.mp4

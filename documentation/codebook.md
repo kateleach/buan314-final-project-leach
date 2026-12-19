@@ -1,7 +1,23 @@
 # Codebook
 
+_Written by `scripts/03_clean_data.R` for `data/processed/listings_clean.rds` (43,537 rows). Definitions are quoted from data dictionary sheet "listings.csv detail v4.3"; UNDOCUMENTED where the dictionary gives none._
+
 | Variable | Description | Type | Units | Allowed values / range | Source column | Derived? (how) |
 |---|---|---|---|---|---|---|
-| | | | | | | |
-
-_As of 18 Dec 2026: no variables have been created, renamed or recoded yet. Rows will be added when cleaning starts. Definitions will come from data dictionary sheet "listings.csv detail v4.3"; anything not in it is marked UNDOCUMENTED._
+| `id` | Airbnb's unique identifier for the listing | character |  | unique per row | `id` | No |
+| `price` | daily price in local currency. NOTE: the $ sign is a technical artifact of the export, please ignore it | numeric | euros/night | 10.38 to 100,666.1; missing 0 | `price` | Yes: text converted to a number (step 3) |
+| `room_type` | [Entire home/apt/Private room/Shared room/Hotel] All homes are grouped into the following three room types: Entire place Private room Shared room Entire place Entire places are best if you're seeking a home away from home. With an entire place, you'll have the whole space to yourself. This usually includes a bedroom, a bathroom, a kitchen, and a separate, dedicated entrance. Hosts should note in the description if they'll be on the property or not (ex: "Host occupies first floor of the home"), and provide further details on the listing. Private rooms Private rooms are great for when you prefer a little privacy, and still value a local connection. When you book a private room, you'll have your own private room for sleeping and may share some spaces with others. You might need to walk through indoor spaces that another host or guest may occupy to get to your room. Shared rooms Shared rooms are for when you don't mind sharing a space with others. When you book a shared room, you'll be sleeping in a space that is shared with others and share the entire space with other people. Shared rooms are popular among flexible travelers looking for new friends and budget-friendly stays. | factor |  | 4 categories: Entire home/apt, Hotel room, Private room, Shared room | `room_type` | Yes: stored as a category, comparison group Entire home/apt (step 16) |
+| `property_type` | Self selected property type. Hotels and Bed and Breakfasts are described as such by their hosts in this field | character |  | text; 57 distinct; missing 0 | `property_type` | No |
+| `accommodates` | The maximum capacity of the listing | integer | guests | 1 to 16; missing 0 | `accommodates` | No (stored as a whole number) |
+| `bedrooms` | The number of bedrooms | integer | bedrooms | 0 to 33; missing 11 | `bedrooms` | No (stored as a whole number) |
+| `beds` | The number of bed(s) | integer | beds | 1 to 32; missing 1,715 | `beds` | No (stored as a whole number) |
+| `bathrooms_text` | The number of bathrooms in the listing. On the Airbnb web-site, the bathrooms field has evolved from a number to a textual description. For older scrapes, bathrooms is used. | character |  | text; 31 distinct; missing 42 | `bathrooms_text` | No |
+| `bathrooms` | Number of bathrooms, taken from bathrooms_text (created in this project) | numeric | bathrooms | 0 to 42; missing 42 | `bathrooms_text` | Yes: number in the text; half-bath = 0.5; "No bathroom" = 0 (step 6) |
+| `bathroom_shared` | Whether the bathroom is shared, taken from bathrooms_text (created in this project) | logical |  | TRUE (1,594) / FALSE (41,901); missing 42 | `bathrooms_text` | Yes: TRUE if the text contains "shared" (step 7) |
+| `amenities` | UNDOCUMENTED | character |  | text; 39,837 distinct; missing 0 | `amenities` | No |
+| `amenity_count` | Number of amenities listed (created in this project) | integer | amenities | 1 to 110; missing 48 | `amenities` | Yes: number of items listed; empty list = missing (steps 11-13) |
+| `neighbourhood_cleansed` | The neighbourhood as geocoded using the latitude and longitude against neighborhoods as defined by open or public digital shapefiles. | factor |  | 20 categories: Buttes-Montmartre, Batignolles-Monceau, Bourse, Buttes-Chaumont, Élysée, Entrepôt, Gobelins, Hôtel-de-Ville, Louvre, Luxembourg, Ménilmontant, Observatoire, Opéra, Palais-Bourbon, Panthéon, Passy, Popincourt, Reuilly, Temple, Vaugirard | `neighbourhood_cleansed` | Yes: stored as a category, comparison group Buttes-Montmartre (step 16) |
+| `review_scores_rating` | UNDOCUMENTED | numeric | UNDOCUMENTED | 0 to 5; missing 7,433 | `review_scores_rating` | No |
+| `number_of_reviews` | The number of reviews the listing has | integer | reviews | 0 to 4,760; missing 0 | `number_of_reviews` | No (stored as a whole number) |
+| `minimum_nights` | minimum number of night stay for the listing (calendar rules may be different) | integer | nights | 1 to 365; missing 116 | `minimum_nights` | No (stored as a whole number) |
+| `last_scraped` | UTC. The date and time this listing was "scraped". | Date | date | 2026-09-17 to 2026-09-24 | `last_scraped` | No (stored as a date) |
