@@ -19,7 +19,7 @@ The full proposal and viability scorecard are in [documentation/proposal.md](doc
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | _[link to come]_ |
+| Static report (PDF) | [report/report.pdf](report/report.pdf) (draft; final version after the interactive report is added) |
 | Interactive report | _[link to come]_ |
 
 ## Data: source, license and how to get it
