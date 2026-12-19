@@ -15,13 +15,12 @@ An exploratory data analysis in R of Paris Airbnb listings (Inside Airbnb, snaps
 
 The full proposal and viability scorecard are in [documentation/proposal.md](documentation/proposal.md).
 
-## Reports and recording
+## Reports
 
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | _[link to come]_ |
 | Interactive report | _[link to come]_ |
-| Presentation recording (video) | _[link to come]_ |
 
 ## Data: source, license and how to get it
 
@@ -75,7 +74,7 @@ buan314-final-project-leach/
 │   ├── figures/           figures as PDF (LaTeX report) and PNG (slides)
 │   └── run_report.md      written by run_all.R: run time and files written
 ├── report/static/         LaTeX report source, and the shared figure colours (CSS, JSON)
-├── presentation/          slides and the link to the recording
+├── presentation/          slides
 └── docs/                  the interactive HTML report
 ```
 
