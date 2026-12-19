@@ -42,8 +42,8 @@ Every model is an ordinary linear regression (as the project rules require), wit
 - **Room type** (`room_type`) is not in the statement, so it has no question of its own.
 - **Bedrooms** (`bedrooms`) no longer has a question of its own (Kate switched Q2 to beds); it stays in the full model (Q8), and Q9 still compares its slope alone and in the full model.
 
-## Decisions Kate will need to make before these are run
+## Decisions made by Kate (18 Dec 2026)
 
-- **Missing values.** Each model can only use listings that have every value it needs. For example, 7,433 listings have no rating, so Q6 and Q8 would leave them out. The project rules say models use all rows, so there is a choice: run on the complete rows and report how many were used, or keep those listings in with a "no rating" yes/no added to the model.
-- **Very high prices.** You kept the 31 listings priced above €10,000. A few very large prices can pull a regression line a lot. One option is to also look at price on a log scale, where slopes mean "percent more" instead of "euros more".
-- **Beds and bedrooms together.** Both measure size, so in Q8 they share the credit. That is part of what Q9 shows.
+- **Missing values.** Each model uses the listings that have every value it needs, and reports how many were used. For Q6 and Q8 that means only listings with a rating: 7,432 listings with no rating are left out of those models.
+- **Very high prices.** Every regression is run twice: once with all prices, and once with only prices under €10,000 (31 listings left out). The tables show both and how much each estimate changes.
+- **Beds and bedrooms together.** Both stay in the full model (Q8). Kate's reason: a listing can have, for example, 4 beds in 1 bedroom (two sets of bunk beds), and those cases should not be ignored.

@@ -1,8 +1,15 @@
-Feature,Slope alone (euros),Listings used alone (count),Slope in full model (euros),Listings used in full model (count),Change (full minus alone)
-Number of bedrooms (bedrooms),206.52,43522,67.125,34831,-139.394
-Number of beds (beds),139.018,41818,-33.99,34831,-173.009
-Number of bathrooms (bathrooms),329.311,43491,104.646,34831,-224.665
-Bathroom is shared (bathroom_shared),-199.883,43491,-21.996,34831,177.887
-Maximum number of guests (accommodates),104.727,43533,62.104,34831,-42.623
-Number of amenities listed (amenity_count),2.611,43485,0.924,34831,-1.687
-Overall guest rating (review_scores_rating),37.544,36101,26.165,34831,-11.38
+Sample,Feature,Slope alone (euros),Listings used alone (count),Slope in full model (euros),Listings used in full model (count),Change (full minus alone)
+All prices,Number of bedrooms (bedrooms),206.52,43522,67.125,34831,-139.394
+All prices,Number of beds (beds),139.018,41818,-33.99,34831,-173.009
+All prices,Number of bathrooms (bathrooms),329.311,43491,104.646,34831,-224.665
+All prices,Bathroom is shared (bathroom_shared),-199.883,43491,-21.996,34831,177.887
+All prices,Maximum number of guests (accommodates),104.727,43533,62.104,34831,-42.623
+All prices,Number of amenities listed (amenity_count),2.611,43485,0.924,34831,-1.687
+All prices,Overall guest rating (review_scores_rating),37.544,36101,26.165,34831,-11.38
+"Prices under 10,000",Number of bedrooms (bedrooms),182.685,43491,39.95,34818,-142.735
+"Prices under 10,000",Number of beds (beds),132.632,41787,-5.016,34818,-137.648
+"Prices under 10,000",Number of bathrooms (bathrooms),293.566,43460,115.292,34818,-178.274
+"Prices under 10,000",Bathroom is shared (bathroom_shared),-185.071,43460,-20.2,34818,164.871
+"Prices under 10,000",Maximum number of guests (accommodates),93.899,43502,48.582,34818,-45.317
+"Prices under 10,000",Number of amenities listed (amenity_count),2.787,43454,1.152,34818,-1.634
+"Prices under 10,000",Overall guest rating (review_scores_rating),38.733,36088,29.25,34818,-9.483

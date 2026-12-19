@@ -9,6 +9,7 @@
 # Column headings use the variable labels from documentation/codebook.md.
 # Models are ordinary linear regressions (lm). Each model uses the listings
 # that have every value it needs; the number used is reported with it.
+# Each regression is run on all prices and again on prices under 10,000.
 # Run from the project folder (the one that holds README.md).
 # =============================================================================
 
@@ -20,6 +21,9 @@ suppressPackageStartupMessages({
 
 if (!file.exists("README.md")) stop("Run this script from the project folder.")
 x <- readRDS("data/processed/listings_clean.rds")
+# Kate's decision (18 Dec 2026): every regression is also run on prices under 10,000
+x_u <- x[x$price < 10000, ]
+cat("Listings with price under 10,000:", nrow(x_u), "| left out:", nrow(x) - nrow(x_u), "\n")
 dir.create("output/tables", showWarnings = FALSE, recursive = TRUE)
 
 # ---- Labels from the codebook ----------------------------------------------
@@ -52,20 +56,24 @@ by_group <- function(d, g, glabel) {
   out
 }
 
-# Regression table: one row per coefficient, plus n used and R^2
+# Regression table: one row per coefficient. Each model is fitted twice:
+# on all prices and on prices under 10,000 (Kate's decision, 18 Dec 2026).
 reg_table <- function(formula, model_name) {
-  m <- lm(formula, data = x)
-  s <- summary(m)
-  co <- as.data.frame(s$coefficients)
-  tibble(Model = model_name,
-         Term = rownames(co),
-         `Estimate (euros)` = round(co[, 1], 3),
-         `Standard error` = round(co[, 2], 3),
-         `t value` = round(co[, 3], 2),
-         `p value` = signif(co[, 4], 3),
-         `Listings used (count)` = nobs(m),
-         `Listings left out for missing values (count)` = nrow(x) - nobs(m),
-         `R squared` = round(s$r.squared, 4))
+  one <- function(d, tag) {
+    m <- lm(formula, data = d); s <- summary(m); co <- as.data.frame(s$coefficients)
+    out <- tibble(Term = rownames(co),
+                  est = round(co[, 1], 3), se = round(co[, 2], 3), p = signif(co[, 4], 3),
+                  n = nobs(m), out = nrow(d) - nobs(m), r2 = round(s$r.squared, 4))
+    names(out)[-1] <- paste0(c("Estimate (euros)", "Standard error", "p value", "Listings used (count)",
+                               "Listings left out for missing values (count)", "R squared"), ", ", tag)
+    out
+  }
+  a <- one(x, "all prices"); b <- one(x_u, "prices under 10,000")
+  left_join(a, b, by = "Term") |>
+    mutate(`Change in estimate (under 10,000 minus all)` =
+             round(`Estimate (euros), prices under 10,000` - `Estimate (euros), all prices`, 3),
+           Model = model_name) |>
+    relocate(Model, Term)
 }
 
 save <- function(tbl, name) {
@@ -144,6 +152,7 @@ save(reg_table(price ~ neighbourhood_cleansed, "price ~ neighbourhood_cleansed (
 full_f <- price ~ bedrooms + beds + bathrooms + bathroom_shared + accommodates +
   amenity_count + review_scores_rating + neighbourhood_cleansed
 full <- lm(full_f, data = x)
+full_u <- lm(full_f, data = x_u)
 q8 <- reg_table(full_f, "price ~ all features") |> mutate(Term = term_label(Term))
 save(q8, "q08_regression_all_features.csv")
 
@@ -152,45 +161,50 @@ save(q8, "q08_regression_all_features.csv")
 # =============================================================================
 feat <- c(bedrooms = "bedrooms", beds = "beds", bathrooms = "bathrooms", bathroom_shared = "bathroom_sharedTRUE",
           accommodates = "accommodates", amenity_count = "amenity_count", review_scores_rating = "review_scores_rating")
-q9 <- bind_rows(lapply(names(feat), function(v) {
-  m1 <- lm(reformulate(v, "price"), data = x)
-  tibble(Feature = L(v),
+slopes <- function(d, fm, tag) bind_rows(lapply(names(feat), function(v) {
+  m1 <- lm(reformulate(v, "price"), data = d)
+  tibble(Sample = tag, Feature = L(v),
          `Slope alone (euros)` = round(coef(m1)[[feat[[v]]]], 3),
          `Listings used alone (count)` = nobs(m1),
-         `Slope in full model (euros)` = round(coef(full)[[feat[[v]]]], 3),
-         `Listings used in full model (count)` = nobs(full),
-         `Change (full minus alone)` = round(coef(full)[[feat[[v]]]] - coef(m1)[[feat[[v]]]], 3))
+         `Slope in full model (euros)` = round(coef(fm)[[feat[[v]]]], 3),
+         `Listings used in full model (count)` = nobs(fm),
+         `Change (full minus alone)` = round(coef(fm)[[feat[[v]]]] - coef(m1)[[feat[[v]]]], 3))
 }))
+q9 <- bind_rows(slopes(x, full, "All prices"), slopes(x_u, full_u, "Prices under 10,000"))
 save(q9, "q09_slopes_alone_vs_full.csv")
 
 # =============================================================================
 # Q10. R squared of each feature alone vs all together
 # =============================================================================
-q10 <- bind_rows(lapply(c(names(feat), "neighbourhood_cleansed"), function(v) {
-  m1 <- lm(reformulate(v, "price"), data = x)
-  tibble(Model = paste("price ~", v), `Feature(s)` = L(v),
+r2s <- function(d, fm, tag) bind_rows(lapply(c(names(feat), "neighbourhood_cleansed"), function(v) {
+  m1 <- lm(reformulate(v, "price"), data = d)
+  tibble(Sample = tag, Model = paste("price ~", v), `Feature(s)` = L(v),
          `R squared` = round(summary(m1)$r.squared, 4), `Listings used (count)` = nobs(m1))
-}), tibble(Model = "price ~ all features", `Feature(s)` = "All of the above",
-           `R squared` = round(summary(full)$r.squared, 4), `Listings used (count)` = nobs(full)))
+}), tibble(Sample = tag, Model = "price ~ all features", `Feature(s)` = "All of the above",
+           `R squared` = round(summary(fm)$r.squared, 4), `Listings used (count)` = nobs(fm)))
+q10 <- bind_rows(r2s(x, full, "All prices"), r2s(x_u, full_u, "Prices under 10,000"))
 save(q10, "q10_r_squared_alone_vs_full.csv")
 
 # =============================================================================
 # Q11. Neighbourhood differences alone vs with all features
 # =============================================================================
-m7 <- lm(price ~ neighbourhood_cleansed, data = x)
-nb <- grep("^neighbourhood_cleansed", names(coef(m7)), value = TRUE)
-nn <- table(x$neighbourhood_cleansed)
-q11 <- tibble(Term = nb) |>
-  mutate(Neighbourhood = str_remove(Term, "^neighbourhood_cleansed"),
-         `Listings in neighbourhood (count)` = as.integer(nn[Neighbourhood]),
-         `Difference from Buttes-Montmartre, alone (euros)` = round(coef(m7)[Term], 2),
-         `Listings used alone (count)` = nobs(m7),
-         `Difference from Buttes-Montmartre, with all features (euros)` = round(coef(full)[Term], 2),
-         `Listings used with all features (count)` = nobs(full),
-         `Change (with all features minus alone)` = round(coef(full)[Term] - coef(m7)[Term], 2),
-         `Small group flag` = flag(`Listings in neighbourhood (count)`)) |>
-  select(-Term) |>
-  rename(!!L("neighbourhood_cleansed") := Neighbourhood)
+nbhd <- function(d, fm, tag) {
+  m7 <- lm(price ~ neighbourhood_cleansed, data = d)
+  nb <- grep("^neighbourhood_cleansed", names(coef(m7)), value = TRUE)
+  nn <- table(d$neighbourhood_cleansed)
+  tibble(Term = nb) |>
+    mutate(Sample = tag, Neighbourhood = str_remove(Term, "^neighbourhood_cleansed"),
+           `Listings in neighbourhood (count)` = as.integer(nn[Neighbourhood]),
+           `Difference from Buttes-Montmartre, alone (euros)` = round(coef(m7)[Term], 2),
+           `Listings used alone (count)` = nobs(m7),
+           `Difference from Buttes-Montmartre, with all features (euros)` = round(coef(fm)[Term], 2),
+           `Listings used with all features (count)` = nobs(fm),
+           `Change (with all features minus alone)` = round(coef(fm)[Term] - coef(m7)[Term], 2),
+           `Small group flag` = flag(`Listings in neighbourhood (count)`)) |>
+    select(-Term) |>
+    rename(!!L("neighbourhood_cleansed") := Neighbourhood)
+}
+q11 <- bind_rows(nbhd(x, full, "All prices"), nbhd(x_u, full_u, "Prices under 10,000"))
 save(q11, "q11_neighbourhood_alone_vs_full.csv")
 
 cat("\nTables saved:", length(list.files("output/tables", pattern = "^q[0-9]{2}_")), "\n")

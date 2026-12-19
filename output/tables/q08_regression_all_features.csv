@@ -1,28 +1,28 @@
-Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
-price ~ all features,Intercept,-264.91,55.03,-4.81,1.49e-6,34831,8702,0.0607
-price ~ all features,Number of bedrooms (bedrooms),67.125,7.474,8.98,2.81e-19,34831,8702,0.0607
-price ~ all features,Number of beds (beds),-33.99,6.955,-4.89,1.03e-6,34831,8702,0.0607
-price ~ all features,Number of bathrooms (bathrooms),104.646,9.647,10.85,2.25e-27,34831,8702,0.0607
-price ~ all features,Bathroom is shared: yes (vs no),-21.996,22.771,-0.97,0.334,34831,8702,0.0607
-price ~ all features,Maximum number of guests (accommodates),62.104,4.748,13.08,5.35e-39,34831,8702,0.0607
-price ~ all features,Number of amenities listed (amenity_count),0.924,0.357,2.59,0.00955,34831,8702,0.0607
-price ~ all features,Overall guest rating (review_scores_rating),26.165,11.188,2.34,0.0194,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Batignolles-Monceau,65.539,22.647,2.89,0.00381,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Bourse,97.095,24.196,4.01,6.01e-5,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Buttes-Chaumont,-27.914,24.645,-1.13,0.257,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Élysée,174.424,26.111,6.68,2.43e-11,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Entrepôt,17.835,21.938,0.81,0.416,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Gobelins,-11.144,28.681,-0.39,0.698,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Hôtel-de-Ville,100.838,26.292,3.84,1.26e-4,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Louvre,155.394,28.111,5.53,3.27e-8,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Luxembourg,130.192,26.689,4.88,1.08e-6,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Ménilmontant,-43.647,25.183,-1.73,0.0831,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Observatoire,-25.454,27.468,-0.93,0.354,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Opéra,83.629,23.992,3.49,4.91e-4,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Palais-Bourbon,175.824,27.792,6.33,2.54e-10,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Panthéon,63.145,26.934,2.34,0.0191,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Passy,134.87,22.703,5.94,2.87e-9,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Popincourt,3.503,20.623,0.17,0.865,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Reuilly,-14.911,26.179,-0.57,0.569,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Temple,89.963,22.881,3.93,8.45e-5,34831,8702,0.0607
-price ~ all features,Neighbourhood (from the listing's map location): Vaugirard,28.588,21.142,1.35,0.176,34831,8702,0.0607
+Model,Term,"Estimate (euros), all prices","Standard error, all prices","p value, all prices","Listings used (count), all prices","Listings left out for missing values (count), all prices","R squared, all prices","Estimate (euros), prices under 10,000","Standard error, prices under 10,000","p value, prices under 10,000","Listings used (count), prices under 10,000","Listings left out for missing values (count), prices under 10,000","R squared, prices under 10,000","Change in estimate (under 10,000 minus all)"
+price ~ all features,Intercept,-264.91,55.03,1.49e-6,34831,8702,0.0607,-274.113,19.139,2.1499999999999998e-46,34818,8684,0.3195,-9.203
+price ~ all features,Number of bedrooms (bedrooms),67.125,7.474,2.81e-19,34831,8702,0.0607,39.95,2.6,4e-53,34818,8684,0.3195,-27.175
+price ~ all features,Number of beds (beds),-33.99,6.955,1.03e-6,34831,8702,0.0607,-5.016,2.419,0.0382,34818,8684,0.3195,28.974
+price ~ all features,Number of bathrooms (bathrooms),104.646,9.647,2.25e-27,34831,8702,0.0607,115.292,3.356,2.3399999999999987e-254,34818,8684,0.3195,10.646
+price ~ all features,Bathroom is shared: yes (vs no),-21.996,22.771,0.334,34831,8702,0.0607,-20.2,7.918,0.0107,34818,8684,0.3195,1.796
+price ~ all features,Maximum number of guests (accommodates),62.104,4.748,5.35e-39,34831,8702,0.0607,48.582,1.652,6.959999999999998e-188,34818,8684,0.3195,-13.522
+price ~ all features,Number of amenities listed (amenity_count),0.924,0.357,0.00955,34831,8702,0.0607,1.152,0.124,1.56e-20,34818,8684,0.3195,0.228
+price ~ all features,Overall guest rating (review_scores_rating),26.165,11.188,0.0194,34831,8702,0.0607,29.25,3.891,5.7e-14,34818,8684,0.3195,3.085
+price ~ all features,Neighbourhood (from the listing's map location): Batignolles-Monceau,65.539,22.647,0.00381,34831,8702,0.0607,12.271,7.877,0.119,34818,8684,0.3195,-53.268
+price ~ all features,Neighbourhood (from the listing's map location): Bourse,97.095,24.196,6.01e-5,34831,8702,0.0607,88.124,8.415,1.2599999999999999e-25,34818,8684,0.3195,-8.971
+price ~ all features,Neighbourhood (from the listing's map location): Buttes-Chaumont,-27.914,24.645,0.257,34831,8702,0.0607,-47.796,8.571,2.47e-8,34818,8684,0.3195,-19.882
+price ~ all features,Neighbourhood (from the listing's map location): Élysée,174.424,26.111,2.43e-11,34831,8702,0.0607,166.341,9.081,1.3399999999999997e-74,34818,8684,0.3195,-8.083
+price ~ all features,Neighbourhood (from the listing's map location): Entrepôt,17.835,21.938,0.416,34831,8702,0.0607,10.986,7.63,0.15,34818,8684,0.3195,-6.849
+price ~ all features,Neighbourhood (from the listing's map location): Gobelins,-11.144,28.681,0.698,34831,8702,0.0607,-22.036,9.976,0.0272,34818,8684,0.3195,-10.892
+price ~ all features,Neighbourhood (from the listing's map location): Hôtel-de-Ville,100.838,26.292,1.26e-4,34831,8702,0.0607,100.296,9.142,5.85e-28,34818,8684,0.3195,-0.542
+price ~ all features,Neighbourhood (from the listing's map location): Louvre,155.394,28.111,3.27e-8,34831,8702,0.0607,147.324,9.778,3.87e-51,34818,8684,0.3195,-8.07
+price ~ all features,Neighbourhood (from the listing's map location): Luxembourg,130.192,26.689,1.08e-6,34831,8702,0.0607,129.721,9.28,2.78e-44,34818,8684,0.3195,-0.471
+price ~ all features,Neighbourhood (from the listing's map location): Ménilmontant,-43.647,25.183,0.0831,34831,8702,0.0607,-42.926,8.756,9.51e-7,34818,8684,0.3195,0.721
+price ~ all features,Neighbourhood (from the listing's map location): Observatoire,-25.454,27.468,0.354,34831,8702,0.0607,-23.974,9.551,0.0121,34818,8684,0.3195,1.48
+price ~ all features,Neighbourhood (from the listing's map location): Opéra,83.629,23.992,4.91e-4,34831,8702,0.0607,84.476,8.342,4.55e-24,34818,8684,0.3195,0.847
+price ~ all features,Neighbourhood (from the listing's map location): Palais-Bourbon,175.824,27.792,2.54e-10,34831,8702,0.0607,133.088,9.667,5.15e-43,34818,8684,0.3195,-42.736
+price ~ all features,Neighbourhood (from the listing's map location): Panthéon,63.145,26.934,0.0191,34831,8702,0.0607,63.823,9.365,9.58e-12,34818,8684,0.3195,0.678
+price ~ all features,Neighbourhood (from the listing's map location): Passy,134.87,22.703,2.87e-9,34831,8702,0.0607,96.808,7.896,1.74e-34,34818,8684,0.3195,-38.062
+price ~ all features,Neighbourhood (from the listing's map location): Popincourt,3.503,20.623,0.865,34831,8702,0.0607,3.197,7.171,0.656,34818,8684,0.3195,-0.306
+price ~ all features,Neighbourhood (from the listing's map location): Reuilly,-14.911,26.179,0.569,34831,8702,0.0607,-15.671,9.103,0.0852,34818,8684,0.3195,-0.76
+price ~ all features,Neighbourhood (from the listing's map location): Temple,89.963,22.881,8.45e-5,34831,8702,0.0607,90.069,7.956,1.1600000000000001e-29,34818,8684,0.3195,0.106
+price ~ all features,Neighbourhood (from the listing's map location): Vaugirard,28.588,21.142,0.176,34831,8702,0.0607,24.006,7.352,0.00109,34818,8684,0.3195,-4.582
