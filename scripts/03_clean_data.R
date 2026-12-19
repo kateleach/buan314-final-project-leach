@@ -162,6 +162,17 @@ log_step("16", sprintf("Stored room_type (4 categories) and neighbourhood_cleans
                        room_levels[1], neigh_levels[1]),
          "Lets averages and regressions compare categories against a fixed group (decision 16A)", before, nrow(x))
 
+# ---- Step 21: maximum_nights limited to 1,125 (decision 21B, 18 Dec 2026) ---
+# Listings whose maximum_nights is above 1,125 are dropped. Listings with no
+# maximum_nights value are kept (they are not above the limit).
+before <- nrow(x)
+over <- !is.na(x$maximum_nights) & x$maximum_nights > 1125
+check("21", "listings with maximum_nights above 1,125", sum(over), 4)
+x <- x[!over, ]
+check("21", "rows remaining", nrow(x), 43533)
+log_step("21", "Dropped 4 listings with maximum_nights above 1,125 (one at 3,000 and three at 2,147,483,647); the maximum allowed is now 1,125",
+         "1,125 is a common upper setting in the data (8,842 listings); values above it look like placeholders (decision 21B)", before, nrow(x))
+
 # ---- Save ------------------------------------------------------------------
 x <- x |> select(id, price, room_type, property_type, accommodates, bedrooms, beds,
                  bathrooms_text, bathrooms, bathroom_shared, amenities, amenity_count,

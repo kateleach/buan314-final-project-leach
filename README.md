@@ -52,4 +52,4 @@ Citation: Inside Airbnb. (2026). *Paris Airbnb listings data, September 2026* [D
 
 - `data/processed/listings_clean.csv` and `.rds` are shared here so the cleaned data can be inspected directly. They are **modified** from the original: see [documentation/wrangling_log.md](documentation/wrangling_log.md) for every change. License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 - `data/raw/InsideAirbnbDataDictionary.xlsx` is the publisher's data dictionary, unmodified.
-- The raw listings file is not stored here; `scripts/01_download_data.R` downloads it, and its checksum in [documentation/data_provenance.md](documentation/data_provenance.md) confirms it is the same file.
+- **The raw listings file is not stored here because it contains personal information about hosts** (names, profile text and profile links). It is available only from Inside Airbnb: run `scripts/01_download_data.R` to download it, and its checksum in [documentation/data_provenance.md](documentation/data_provenance.md) confirms it is the same file.
