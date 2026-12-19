@@ -52,3 +52,33 @@ p6 <- ggplot(q6, aes(x = rating_group, y = mean_price, group = 1)) +
   theme(axis.text.x = element_text(size = rel(0.75)), plot.title = element_text(size = rel(0.95)))
 save_figure(p6, "q06_price_by_rating_line", width = fig_width, height = 4.8)
 cat("Saved output/figures/q06_price_by_rating_line.pdf and .png\n")
+
+# ---- Q6, version 2 (trial at Kate's request): scatter of rating against price
+# with the ordinary linear regression line (same model as output/tables/
+# q06_regression_rating.csv: price ~ review_scores_rating, all prices).
+# Price is drawn on a log scale because it runs from about 10 to 100,666 euros;
+# the regression itself is fitted on price in euros, so its straight line
+# appears gently curved on the log axis.
+r6 <- x |> filter(!is.na(review_scores_rating))
+m6 <- lm(price ~ review_scores_rating, data = r6)
+b6 <- coef(m6); rsq6 <- summary(m6)$r.squared
+cat(sprintf("\nQ6 scatter: %s listings; regression intercept %.2f, slope %.2f euros per rating point, R squared %.4f\n",
+            format(nrow(r6), big.mark = ","), b6[1], b6[2], rsq6))
+q6b_title <- sprintf("The regression line rises %.2f euros per rating point, but ratings explain almost none of the spread in price (R\u00b2 = %.4f)",
+                     b6[2], rsq6)
+p6b <- ggplot(r6, aes(x = review_scores_rating, y = price)) +
+  geom_point(colour = project_single[["main"]], alpha = 0.08, size = 0.8, stroke = 0,
+             position = position_jitter(width = 0.01, height = 0, seed = 314)) +
+  geom_function(fun = function(r) b6[1] + b6[2] * r, colour = project_single[["highlight"]], linewidth = 1.1, n = 200) +
+  scale_y_log10(breaks = c(10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000),
+                labels = scales::label_comma()) +
+  scale_x_continuous(limits = c(-0.05, 5.05), breaks = 0:5) +
+  labs(title = str_wrap(q6b_title, 58),
+       x = "Overall guest rating (0 to 5 scale)",
+       y = "Nightly price (euros per night, log scale)",
+       caption = str_wrap(sprintf("%s %s listings with a rating, one dot each; %s listings with no rating are not shown. Red line: ordinary linear regression of price on rating.",
+                                  source_note, format(nrow(r6), big.mark = ","), format(n_unrated, big.mark = ",")), 95)) +
+  theme_project(base_size = fig_base) +
+  theme(plot.title = element_text(size = rel(0.95)))
+save_figure(p6b, "q06_price_by_rating_scatter", width = fig_width, height = 4.8)
+cat("Saved output/figures/q06_price_by_rating_scatter.pdf and .png\n")
