@@ -5,11 +5,11 @@
 # the figures the report uses (from output/figures) and a replication package
 # into one folder, checks that everything the LaTeX refers to is present, and
 # zips it to output/overleaf_report.zip. Upload that ZIP to Overleaf with
-# New Project > Upload Project; it compiles with pdfLaTeX and Biber.
+# New Project > Upload Project; it compiles with pdfLaTeX and BibTeX (apacite).
 # Changes no data. Must run after 13_report_tables.R.
 #
 # Checks (the script stops if any fails):
-#   * every \includegraphics, \input and \addbibresource target exists
+#   * every \includegraphics and \input target exists
 #   * every \cite key is in references.bib
 #   * every number command used in the text is defined in numbers.tex
 # The raw listings file is not included (host personal information; the

@@ -16,7 +16,6 @@
 \DeclareUnicodeCharacter{20AC}{\euro}
 \usepackage[american]{babel}
 \usepackage{csquotes}
-\usepackage{microtype}
 \usepackage{setspace}
 \onehalfspacing
 
@@ -33,11 +32,12 @@
 \usepackage{enumitem}
 \setlist{itemsep=2pt, topsep=4pt}
 
-% ---- References (APA 7, author-year) -----------------------------------------------
-\usepackage[style=apa, backend=biber]{biblatex}
-\addbibresource{references.bib}
-
 \usepackage[hidelinks]{hyperref}
+
+% ---- References (APA, author-year) --------------------------------------------------
+% apacite runs with BibTeX, which compiles much faster than biblatex with Biber.
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite}
 
 % ---- Project commands ---------------------------------------------------------
 \input{generated/numbers}
@@ -88,7 +88,8 @@
 \input{sections/08_next_steps}
 
 \clearpage
-\printbibliography[heading=bibnumbered, title={References}]
+\addcontentsline{toc}{section}{References}
+\bibliography{references}
 
 \clearpage
 \appendix
