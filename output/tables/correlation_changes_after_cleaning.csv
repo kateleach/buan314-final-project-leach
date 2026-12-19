@@ -1,0 +1,6 @@
+Variable 1,Variable 2,Before cleaning,After cleaning,Change,Step responsible,Rows before (count),Rows after (count)
+Number of amenities listed,Minimum nights per stay,-0.322,-0.084,0.238,Step 4 (listings with no price dropped),77149,43533
+Number of reviews,Maximum nights per stay,-0.003,0.208,0.211,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
+Minimum nights per stay,Maximum nights per stay,-0.002,0.119,0.122,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
+Overall guest rating,Maximum nights per stay,0.004,-0.068,-0.072,"Step 21 (4 listings with maximum_nights above 1,125 dropped)",77149,43533
+Maximum number of guests,Number of bathrooms,0.503,0.567,0.064,Step 4 (listings with no price dropped),77149,43533

@@ -207,5 +207,105 @@ nbhd <- function(d, fm, tag) {
 q11 <- bind_rows(nbhd(x, full, "All prices"), nbhd(x_u, full_u, "Prices under 10,000"))
 save(q11, "q11_neighbourhood_alone_vs_full.csv")
 
+
+# =============================================================================
+# Correlation matrix of every numeric and 0/1 variable (Kate's request, 18 Dec 2026)
+# =============================================================================
+# Variables: every numeric column of the processed data, plus the 0/1 variables
+# bathroom_shared (TRUE = 1, FALSE = 0) and costs_more_than_predicted (1 = yes).
+# id is left out (an identifier, not a measurement); last_scraped is a date.
+suppressPackageStartupMessages(library(ggplot2))
+cor_vars <- c("price", "accommodates", "bedrooms", "beds", "bathrooms", "bathroom_shared",
+              "amenity_count", "review_scores_rating", "number_of_reviews", "minimum_nights",
+              "maximum_nights", "latitude", "longitude", "costs_more_than_predicted")
+cm_data <- x[, cor_vars] |> mutate(across(everything(), as.numeric))
+cc <- complete.cases(cm_data)
+n_cor <- sum(cc)
+cat("\nCorrelation matrix: rows used (every variable present):", n_cor, "of", nrow(x), "\n")
+cm <- cor(cm_data[cc, ])
+lab_short <- unname(lab[cor_vars])
+cm_out <- as.data.frame(round(cm, 3))
+names(cm_out) <- lab_short
+cm_out <- tibble(Variable = lab_short, `Rows used (count)` = n_cor) |> bind_cols(cm_out)
+save(cm_out, "correlation_matrix.csv")
+
+# Heat map with the value in each cell; colours centred on zero
+dir.create("output/figures", showWarnings = FALSE, recursive = TRUE)
+hm <- expand.grid(row = seq_along(cor_vars), col = seq_along(cor_vars))
+hm$r <- cm[cbind(hm$row, hm$col)]
+hm$row_lab <- factor(lab_short[hm$row], levels = rev(lab_short))
+hm$col_lab <- factor(lab_short[hm$col], levels = lab_short)
+p <- ggplot(hm, aes(col_lab, row_lab, fill = r)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = sprintf("%.2f", r)), size = 3) +
+  scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", midpoint = 0,
+                       limits = c(-1, 1), name = "Correlation") +
+  labs(x = NULL, y = NULL,
+       title = "Correlations between numeric and yes/no variables",
+       subtitle = sprintf("Paris Airbnb listings, September 2026; %s listings with every value present", format(n_cor, big.mark = ","))) +
+  theme_minimal(base_size = 11) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
+ggsave("output/figures/correlation_heatmap.png", p, width = 11, height = 9, dpi = 200)
+cat("Saved output/figures/correlation_heatmap.png\n")
+
+# Pairs with |r| >= 0.2, strongest first
+up <- which(upper.tri(cm), arr.ind = TRUE)
+pairs <- tibble(`Variable 1` = lab_short[up[, 1]], `Variable 2` = lab_short[up[, 2]],
+                Correlation = round(cm[up], 3), `Rows used (count)` = n_cor) |>
+  filter(abs(Correlation) >= 0.2) |>
+  arrange(desc(abs(Correlation)))
+save(pairs, "correlation_pairs_0.2_or_more.csv")
+
+# =============================================================================
+# Before vs after cleaning: which correlations changed by more than 0.05?
+# =============================================================================
+# The Part 2 matrix was not saved as a file, so it is rebuilt here from the raw
+# file the same way: price as a number, bathrooms/shared/amenity count derived
+# with the same rules as the cleaning script, all rows kept. Each pair uses
+# every row where both values are present (pairwise), at every stage, so the
+# differences come only from the cleaning steps that change rows or values:
+# step 4 (drop listings with no price), step 13 (empty amenity lists set to
+# missing) and step 21 (drop 4 listings with maximum_nights above 1,125).
+raw <- read_csv("data/raw/listings.csv.gz", col_types = cols(.default = col_character()), progress = FALSE)
+bt <- str_to_lower(raw$bathrooms_text)
+st <- tibble(
+  price = parse_number(raw$price),
+  accommodates = as.numeric(raw$accommodates), bedrooms = as.numeric(raw$bedrooms), beds = as.numeric(raw$beds),
+  bathrooms = case_when(is.na(bt) | bt == "" ~ NA_real_, str_detect(bt, "half-bath") ~ 0.5,
+                        bt == "no bathroom" ~ 0, TRUE ~ suppressWarnings(parse_number(bt))),
+  bathroom_shared = ifelse(is.na(bt) | bt == "", NA, as.numeric(str_detect(bt, "shared"))),
+  amenity_count = as.numeric(vapply(str_match_all(raw$amenities, '"((?:[^"\\\\]|\\\\.)*)"'), nrow, integer(1))),
+  review_scores_rating = as.numeric(raw$review_scores_rating), number_of_reviews = as.numeric(raw$number_of_reviews),
+  minimum_nights = as.numeric(raw$minimum_nights), maximum_nights = as.numeric(raw$maximum_nights),
+  latitude = as.numeric(raw$latitude), longitude = as.numeric(raw$longitude))
+empty_am <- raw$amenities == "[]"
+pw <- function(d) cor(d, use = "pairwise.complete.obs")
+s0 <- st                                                   # raw (before cleaning)
+s4 <- st[!is.na(st$price), ]                               # after step 4
+s13 <- s4; s13$amenity_count[empty_am[!is.na(st$price)]] <- NA   # after step 13
+s21 <- s13[is.na(s13$maximum_nights) | s13$maximum_nights <= 1125, ]  # after step 21
+vars0 <- names(st)
+c0 <- pw(s0); c4 <- pw(s4); c13 <- pw(s13); c21 <- pw(s21)
+# Sanity check: the last stage equals the processed data
+c_proc <- pw(x[, vars0] |> mutate(across(everything(), as.numeric)))
+stopifnot(max(abs(c21 - c_proc), na.rm = TRUE) < 1e-9)
+up0 <- which(upper.tri(c0), arr.ind = TRUE)
+ch <- tibble(`Variable 1` = lab[vars0[up0[, 1]]], `Variable 2` = lab[vars0[up0[, 2]]],
+             `Before cleaning` = c0[up0], `After cleaning` = c21[up0],
+             d4 = c4[up0] - c0[up0], d13 = c13[up0] - c4[up0], d21 = c21[up0] - c13[up0]) |>
+  mutate(Change = `After cleaning` - `Before cleaning`,
+         `Step responsible` = c("Step 4 (listings with no price dropped)",
+                                "Step 13 (empty amenity lists set to missing)",
+                                "Step 21 (4 listings with maximum_nights above 1,125 dropped)")[
+                                  max.col(abs(cbind(d4, d13, d21)), ties.method = "first")],
+         `Rows before (count)` = nrow(s0), `Rows after (count)` = nrow(s21)) |>
+  filter(abs(Change) > 0.05) |>
+  arrange(desc(abs(Change))) |>
+  mutate(across(c(`Before cleaning`, `After cleaning`, Change), \(v) round(v, 3))) |>
+  select(-d4, -d13, -d21)
+save(ch, "correlation_changes_after_cleaning.csv")
+cat("Before-cleaning correlations of price (pairwise; Part 2 recorded 0.23, 0.22, 0.22):",
+    sprintf("accommodates %.3f, bathrooms %.3f, bedrooms %.3f", c0["price", "accommodates"], c0["price", "bathrooms"], c0["price", "bedrooms"]), "\n")
+
 cat("\nTables saved:", length(list.files("output/tables", pattern = "^q[0-9]{2}_")), "\n")
 cat("Groups flagged FEWER THAN 30 rows are marked in the 'Small group flag' column.\n")

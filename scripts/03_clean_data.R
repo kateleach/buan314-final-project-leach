@@ -173,11 +173,28 @@ check("21", "rows remaining", nrow(x), 43533)
 log_step("21", "Dropped 4 listings with maximum_nights above 1,125 (one at 3,000 and three at 2,147,483,647); the maximum allowed is now 1,125",
          "1,125 is a common upper setting in the data (8,842 listings); values above it look like placeholders (decision 21B)", before, nrow(x))
 
+# ---- Step 22: yes/no target costs_more_than_predicted (Kate's decision, 18 Dec 2026)
+# 1 = the listing's price is above what the all-features regression (EDA Q8,
+# all prices) predicts for it (positive residual); 0 = at or below it.
+# Missing where the regression cannot predict (a feature value is missing).
+before <- nrow(x)
+full_f <- price ~ bedrooms + beds + bathrooms + bathroom_shared + accommodates +
+  amenity_count + review_scores_rating + neighbourhood_cleansed
+m22 <- lm(full_f, data = x, na.action = na.exclude)
+res <- residuals(m22)
+x$costs_more_than_predicted <- ifelse(is.na(res), NA_integer_, as.integer(res > 0))
+check("22", "listings used by the regression", nobs(m22), 34831)
+check("22", "listings coded 1 (price above prediction)", sum(x$costs_more_than_predicted == 1, na.rm = TRUE), 13568)
+check("22", "listings coded 0 (price at or below prediction)", sum(x$costs_more_than_predicted == 0, na.rm = TRUE), 21263)
+check("22", "listings with no value (a feature is missing)", sum(is.na(x$costs_more_than_predicted)), 8702)
+log_step("22", "Created costs_more_than_predicted: 1 if price is above the all-features regression's prediction (positive residual), 0 otherwise; 13,568 coded 1, 21,263 coded 0, 8,702 missing because a feature value is missing",
+         "Yes/no target for the classification problem (Kate's decision); no rows removed", before, nrow(x))
 # ---- Save ------------------------------------------------------------------
 x <- x |> select(id, price, room_type, property_type, accommodates, bedrooms, beds,
                  bathrooms_text, bathrooms, bathroom_shared, amenities, amenity_count,
                  neighbourhood_cleansed, review_scores_rating, number_of_reviews,
-                 minimum_nights, maximum_nights, latitude, longitude, last_scraped)
+                 minimum_nights, maximum_nights, latitude, longitude, last_scraped,
+                 costs_more_than_predicted)
 dir.create("data/processed", showWarnings = FALSE)
 saveRDS(x, out_rds)
 write_csv(x, out_csv, na = "")

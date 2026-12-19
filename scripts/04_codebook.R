@@ -66,9 +66,10 @@ spec <- tibble::tribble(
   "maximum_nights",        "Maximum nights per stay",                "nights",               "maximum_nights",        "Stored as a number (step 3); listings above 1,125 dropped (step 21)",                        "1,125 or less (Kate's limit, step 21; dictionary type: integer)",
   "latitude",              "Latitude of the listing (approximate)",  "degrees",              "latitude",              "Stored as a number (step 3); values unchanged",                                             "not stated (dictionary type: numeric)",
   "longitude",             "Longitude of the listing (approximate)", "degrees",              "longitude",             "Stored as a number (step 3); values unchanged",                                             "not stated (dictionary type: numeric)",
-  "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime; dates only accepted by Kate, 18 Dec 2026)"
+  "last_scraped",          "Date the listing was collected",         "date (UTC)",           "last_scraped",          "Stored as a date (step 3); values unchanged",                                               "not stated (dictionary type: datetime; dates only accepted by Kate, 18 Dec 2026)",
+  "costs_more_than_predicted", "Costs more than the regression predicts (1 = yes, 0 = no)", "", "price and the features in the EDA Q8 regression", "Created (step 22): 1 if price is above the prediction of the all-features regression (price on bedrooms, beds, bathrooms, bathroom_shared, accommodates, amenity_count, review_scores_rating, neighbourhood_cleansed; all prices), i.e. a positive residual; 0 otherwise; missing where a feature is missing", "0 or 1 (by construction)"
 )
-derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities")
+derived_def <- c(bathrooms = "bathrooms_text", bathroom_shared = "bathrooms_text", amenity_count = "amenities", costs_more_than_predicted = "price")
 # Definitions written for columns the dictionary leaves blank; approved by Kate on 18 Dec 2026.
 kate_def <- c(
   amenities = "The list of amenities the host says the listing offers, such as \"Wifi\", \"Kitchen\" and \"Washer\", stored as one text field in list form, like [\"Wifi\", \"Kitchen\"].",
@@ -133,6 +134,8 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   if (v %in% c("latitude", "longitude")) notes <- c(notes, "The publisher says listing locations are moved \"from 0-450 feet (150 metres) of the actual address\" (https://insideairbnb.com/data-assumptions/). Kept at Kate's request (18 Dec 2026); not used in models.")
   if (v == "maximum_nights") notes <- c(notes, sprintf("%s listings have minimum_nights greater than maximum_nights, kept as listed.", fmt(sum(x$minimum_nights > x$maximum_nights, na.rm = TRUE))))
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
+  if (v == "bathroom_shared") notes <- c(notes, "0/1 coding: TRUE = 1 (shared), FALSE = 0 (not shared), as used in the correlation matrix.")
+  if (v == "costs_more_than_predicted") notes <- c(notes, "0/1 coding: 1 = yes, price is above the regression's prediction; 0 = no, price is at or below it. Yes/no target chosen by Kate (18 Dec 2026).")
   if (v == "bathrooms") notes <- c(notes, sprintf("%s listings have more than 10 bathrooms, kept as listed (decision 8A).", fmt(sum(x$bathrooms > 10, na.rm = TRUE))))
   sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s | `%s` | %s | %s |",
           v, label, definition, class(x[[v]])[1], s$units, s$allowed, observed(v), missing_share(v),
