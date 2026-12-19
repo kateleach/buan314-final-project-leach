@@ -1,3 +1,0 @@
-Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
-price ~ bedrooms,Intercept,66.484,7.025,9.46,3.1200000000000004e-21,43522,11,0.0487
-price ~ bedrooms,Number of bedrooms (bedrooms),206.52,4.376,47.19,0,43522,11,0.0487
