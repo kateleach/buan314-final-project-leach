@@ -1,0 +1,3 @@
+Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ review_scores_rating,Intercept,124.571,51.922,2.4,0.0164,36101,7432,3e-4
+price ~ review_scores_rating,Overall guest rating (review_scores_rating),37.544,10.916,3.44,5.84e-4,36101,7432,3e-4

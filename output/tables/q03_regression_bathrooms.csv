@@ -1,0 +1,5 @@
+Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ bathrooms,Intercept,-63.24,9.39,-6.73,1.66e-11,43491,42,0.0489
+price ~ bathrooms,Number of bathrooms (bathrooms),329.311,6.965,47.28,0,43491,42,0.0489
+price ~ bathroom_shared,Intercept,344.436,4.236,81.31,0,43491,42,0.0019
+price ~ bathroom_shared,Bathroom is shared: yes (vs no),-199.883,22.141,-9.03,1.82e-19,43491,42,0.0019

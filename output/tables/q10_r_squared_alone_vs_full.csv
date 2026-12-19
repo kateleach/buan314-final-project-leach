@@ -1,0 +1,10 @@
+Model,Feature(s),R squared,Listings used (count)
+price ~ bedrooms,Number of bedrooms (bedrooms),0.0487,43522
+price ~ beds,Number of beds (beds),0.0361,41818
+price ~ bathrooms,Number of bathrooms (bathrooms),0.0489,43491
+price ~ bathroom_shared,Bathroom is shared (bathroom_shared),0.0019,43491
+price ~ accommodates,Maximum number of guests (accommodates),0.0513,43533
+price ~ amenity_count,Number of amenities listed (amenity_count),0.0017,43485
+price ~ review_scores_rating,Overall guest rating (review_scores_rating),3e-4,36101
+price ~ neighbourhood_cleansed,Neighbourhood (from the listing's map location) (neighbourhood_cleansed),0.0132,43533
+price ~ all features,All of the above,0.0607,34831

@@ -1,0 +1,8 @@
+Feature,Slope alone (euros),Listings used alone (count),Slope in full model (euros),Listings used in full model (count),Change (full minus alone)
+Number of bedrooms (bedrooms),206.52,43522,67.125,34831,-139.394
+Number of beds (beds),139.018,41818,-33.99,34831,-173.009
+Number of bathrooms (bathrooms),329.311,43491,104.646,34831,-224.665
+Bathroom is shared (bathroom_shared),-199.883,43491,-21.996,34831,177.887
+Maximum number of guests (accommodates),104.727,43533,62.104,34831,-42.623
+Number of amenities listed (amenity_count),2.611,43485,0.924,34831,-1.687
+Overall guest rating (review_scores_rating),37.544,36101,26.165,34831,-11.38

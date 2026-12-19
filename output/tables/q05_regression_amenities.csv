@@ -1,0 +1,3 @@
+Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ amenity_count,Intercept,259.546,9.968,26.04,2.559999999999999e-148,43485,48,0.0017
+price ~ amenity_count,Number of amenities listed (amenity_count),2.611,0.305,8.56,1.18e-17,43485,48,0.0017

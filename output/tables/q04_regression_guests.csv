@@ -1,0 +1,3 @@
+Model,Term,Estimate (euros),Standard error,t value,p value,Listings used (count),Listings left out for missing values (count),R squared
+price ~ accommodates,Intercept,-19.581,8.398,-2.33,0.0197,43533,0,0.0513
+price ~ accommodates,Maximum number of guests (accommodates),104.727,2.16,48.49,0,43533,0,0.0513

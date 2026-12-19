@@ -1,0 +1,12 @@
+Number of amenities listed (amenity_count) in groups of 10,Listings (count),"Share of all 43,533 listings (%)",Mean of Nightly price (price),Median of Nightly price (price),25th percentile of Nightly price (price),75th percentile of Nightly price (price),Small group flag
+1-10,4754,10.92,425.72,183,115,348,
+11-20,6565,15.08,265.45,175,113.67,272.73,
+21-30,10580,24.3,276.26,190.67,126.33,297,
+31-40,11991,27.54,319.53,229.4,155,354.5,
+41-50,7098,16.3,380.42,269.96,174.45,429.67,
+51-60,2073,4.76,536.71,405.17,250,637,
+61-70,375,0.86,763.22,535,306.29,918,
+71-80,43,0.1,807.12,498.67,280.5,947.02,
+81-90,5,0.01,697.65,557.73,367.6,897.5,FEWER THAN 30
+101-110,1,0,263.5,263.5,263.5,263.5,FEWER THAN 30
+(missing),48,0.11,409.83,173.56,103.6,356,
