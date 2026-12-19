@@ -10,5 +10,5 @@ Price model figures,R squared,0.2604,0.2604,model_price_fit.csv,TRUE
 Price model figures,RMSE (euros),391.45,391.45,model_price_fit.csv,TRUE
 Yes/no model figure,Listings used (sum of bin counts),35920,35920,model_yes_fit.csv,TRUE
 Yes/no model figure,Actual yes (sum of yes bins),17295,17295,model_yes_confusion.csv,TRUE
-Explorer,"Mean price, Élysée, all room types",519.89,519.89,q07_price_by_neighbourhood.csv,TRUE
-Explorer,"Median price, all neighbourhoods, all room types",218,218,q01_price_summary.csv,TRUE
+Explorer,"Mean price, Élysée, any price",519.89,519.89,q07_price_by_neighbourhood.csv,TRUE
+Explorer,"Median price, all neighbourhoods, any price",218,218,q01_price_summary.csv,TRUE

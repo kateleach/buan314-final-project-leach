@@ -147,26 +147,43 @@ views$yes_model <- list(bins = v10, bin_width = 0.02, cutoff = 0.5, listings_use
 add_log("H9", "HTML data, yes/no model figure: counted the 35,920 listings used by the model into bins of 0.02 of predicted probability, separately for actual yes and no (only bins with listings are kept)",
         "The page draws lines through bin counts, not 35,920 listings; same bins as the report figure")
 
-# ---- View 11: explorer (neighbourhood x room type) --------------------------------------------------
-br11 <- 10^seq(log10(min(x$price)), log10(max(x$price)), length.out = 26)
-combos <- expand.grid(neighbourhood = c("All neighbourhoods", nbhd_levels), room_type = c("All", room_levels),
-                      stringsAsFactors = FALSE)
-v11 <- lapply(seq_len(nrow(combos)), function(i) {
-  d <- x
-  if (combos$neighbourhood[i] != "All neighbourhoods") d <- d[d$neighbourhood_cleansed == combos$neighbourhood[i], ]
-  if (combos$room_type[i] != "All") d <- d[d$room_type == combos$room_type[i], ]
-  n <- nrow(d)
-  list(neighbourhood = combos$neighbourhood[i], room_type = combos$room_type[i], listings = n,
-       median = if (n) r2(median(d$price)) else NA, mean = if (n) r2(mean(d$price)) else NA,
-       q25 = if (n) r2(q(d$price, .25)) else NA, q75 = if (n) r2(q(d$price, .75)) else NA,
-       above_similar_count = sum(d$above_similar_median == 1),
+# ---- View 11: explorer (neighbourhood x nightly price range) ------------------------------------------
+# Kate's design (19 Dec 2026): a guest chooses a neighbourhood and a price range; the chart
+# shows how many listings each neighbourhood has in that range (the chosen one highlighted)
+# and the table summarises the listings that match both choices.
+ranges <- data.frame(id = c("any", "u100", "100-200", "200-300", "300-500", "500-1000", "1000+"),
+                     label = c("Any price", "Under \u20ac100", "\u20ac100 to under \u20ac200", "\u20ac200 to under \u20ac300",
+                               "\u20ac300 to under \u20ac500", "\u20ac500 to under \u20ac1,000", "\u20ac1,000 or more"),
+                     from = c(0, 0, 100, 200, 300, 500, 1000), to = c(Inf, 100, 200, 300, 500, 1000, Inf),
+                     stringsAsFactors = FALSE)
+in_range <- function(p, i) p >= ranges$from[i] & p < ranges$to[i]
+summ <- function(d) {
+  n <- nrow(d); rated <- d$review_scores_rating[!is.na(d$review_scores_rating)]
+  list(listings = n,
+       median_price = if (n) r2(median(d$price)) else NA,
+       mean_price = if (n) r2(mean(d$price)) else NA,
+       median_guests = if (n) median(d$accommodates) else NA,
+       median_amenities = if (n) median(d$amenity_count, na.rm = TRUE) else NA,
+       mean_rating = if (length(rated)) r2(mean(rated)) else NA, rated = length(rated),
+       entire_home_pct = if (n) round(100 * mean(d$room_type == "Entire home/apt"), 1) else NA,
+       entire_home_count = sum(d$room_type == "Entire home/apt"),
        above_similar_pct = if (n) round(100 * mean(d$above_similar_median == 1), 1) else NA,
-       counts = if (n) hist(d$price, breaks = br11, plot = FALSE, include.lowest = TRUE)$counts else rep(0L, 25))
-})
-views$explorer <- list(bin_edges = r2(br11), combinations = v11, start = list(neighbourhood = "All neighbourhoods", room_type = "Entire home/apt"),
-                       small_group = 30)
-add_log("H10", "HTML data, explorer: for each of the 105 combinations of neighbourhood (all or one of 20) and room type (all or one of 4), counted listings into 25 log-scale price bins and computed count, median, mean, quartiles and share costing more than similar listings; prices rounded to 2 decimals, shares to 1 decimal",
-        "Two controls change the chart and summary without sending individual listings to the page")
+       above_similar_count = sum(d$above_similar_median == 1))
+}
+v11 <- list()
+for (nb in c("All neighbourhoods", nbhd_levels)) for (i in seq_len(nrow(ranges))) {
+  d <- x[in_range(x$price, i), ]
+  if (nb != "All neighbourhoods") d <- d[d$neighbourhood_cleansed == nb, ]
+  v11[[length(v11) + 1]] <- c(list(neighbourhood = nb, range = ranges$id[i]), summ(d))
+}
+counts11 <- lapply(seq_len(nrow(ranges)), function(i)
+  as.list(setNames(as.integer(table(factor(x$neighbourhood_cleansed[in_range(x$price, i)], levels = nbhd_levels))), nbhd_levels)))
+names(counts11) <- ranges$id
+views$explorer <- list(ranges = ranges |> mutate(to = ifelse(is.infinite(to), NA, to)),
+                       neighbourhoods = nbhd_levels, combinations = v11, counts_by_neighbourhood = counts11,
+                       start = list(neighbourhood = "All neighbourhoods", range = "100-200"), small_group = 30)
+add_log("H10", "HTML data, explorer: for each of the 147 combinations of neighbourhood (all or one of 20) and nightly price range (any, or one of 6 ranges from under 100 to 1,000 or more euros), computed the number of listings, median and mean price, median guests, median amenities, mean rating (with its count), share of entire homes and share costing more than similar listings; plus listings per neighbourhood in each range for the chart; prices and ratings rounded to 2 decimals, shares to 1 decimal",
+        "Two controls change the chart and summary table without sending individual listings to the page")
 
 # ---- Numbers quoted in the text (same as the PDF report) ------------------------------------------
 nt <- readLines("report/static/generated/numbers.tex", encoding = "UTF-8", warn = FALSE)
@@ -222,7 +239,7 @@ q06r <- tb("q06_regression_rating.csv"); q09 <- tb("q09_slopes_alone_vs_full.csv
 cmt <- tb("correlation_matrix.csv"); pf <- tb("model_price_fit.csv"); yf <- tb("model_yes_fit.csv")
 yc <- tb("model_yes_confusion.csv"); q07 <- tb("q07_price_by_neighbourhood.csv")
 pf$Value <- suppressWarnings(as.numeric(pf$Value)); yf$Value <- suppressWarnings(as.numeric(yf$Value))
-ex <- function(n, r) Filter(function(z) z$neighbourhood == n && z$room_type == r, v11)[[1]]
+ex <- function(n, r) Filter(function(z) z$neighbourhood == n && z$range == r, v11)[[1]]
 checks <- tribble(
   ~View, ~Number, ~`In data file`, ~`In output/tables`, ~Table,
   "Q1 histogram", "Listings (sum of bin counts)", sum(h1$counts), q01[[2]][q01$Measure == "Listings with a price (count)"], "q01_price_summary.csv",
@@ -238,8 +255,8 @@ checks <- tribble(
   "Price model figures", "RMSE (euros)", views$price_model$rmse, pf$Value[pf$Measure == "Root mean squared error (euros)"], "model_price_fit.csv",
   "Yes/no model figure", "Listings used (sum of bin counts)", sum(v10$listings), yf$Value[yf$Measure == "Rows used (count)"], "model_yes_fit.csv",
   "Yes/no model figure", "Actual yes (sum of yes bins)", sum(v10$listings[v10$actual == "Yes"]), sum(yc[[3]]), "model_yes_confusion.csv",
-  "Explorer", "Mean price, Élysée, all room types", ex("Élysée", "All")$mean, q07[[4]][q07[[1]] == "Élysée"], "q07_price_by_neighbourhood.csv",
-  "Explorer", "Median price, all neighbourhoods, all room types", ex("All neighbourhoods", "All")$median, q01[[2]][q01$Measure == "Median"], "q01_price_summary.csv"
+  "Explorer", "Mean price, Élysée, any price", ex("Élysée", "any")$mean_price, q07[[4]][q07[[1]] == "Élysée"], "q07_price_by_neighbourhood.csv",
+  "Explorer", "Median price, all neighbourhoods, any price", ex("All neighbourhoods", "any")$median_price, q01[[2]][q01$Measure == "Median"], "q01_price_summary.csv"
 ) |> mutate(Match = abs(`In data file` - `In output/tables`) < 1e-6)
 write_csv(checks, "output/tables/html_data_checks.csv")
 print(as.data.frame(checks), right = FALSE)
