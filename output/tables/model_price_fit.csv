@@ -9,3 +9,6 @@ Left out because bedrooms is missing,11
 Left out because both are missing,0
 Comparison category: room type,Entire home/apt
 Comparison category: neighbourhood,Buttes-Montmartre
+Predictions below 0 euros (count),509
+Lowest prediction (euros),-221.25
+Highest prediction (euros),7431.2

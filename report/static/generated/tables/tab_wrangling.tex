@@ -1,0 +1,32 @@
+% Written by scripts/13_report_tables.R. Do not edit by hand.
+\footnotesize
+\begin{longtable}{@{}p{0.9cm}p{5.6cm}p{4.6cm}p{1.2cm}p{1.2cm}p{1.6cm}@{}}
+\caption{Wrangling log: every step that changed rows or columns, from documentation/wrangling\_log.md.}\label{tab:wrangling}\\
+\toprule
+Step & What changed & Why & Rows before & Rows after & Script \\
+\midrule
+\endfirsthead
+\toprule
+Step & What changed & Why & Rows before & Rows after & Script \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & Raw data downloaded into data/raw; nothing changed (no rows or columns dropped, filled or recoded) & Starting point for all later cleaning steps & 77,149 & 77,149 & 01\_download\_data.R \\
+1 & Kept 18 columns: id, price, room\_type, property\_type, accommodates, bedrooms, beds, bathrooms\_text, amenities, neighbourhood\_cleansed, review\_scores\_rating, number\_of\_reviews, minimum\_nights, maximum\_nights, latitude, longitude, availability\_30, last\_scraped. Dropped the other 72 (incl. 13 empty and the personal/host columns). & Keeps every variable in the problem statements plus a few for checking; keeps personal details out of the processed file (decision 1A; revised 18 Dec 2026 at Kate's request to add maximum\_nights, latitude and longitude, and availability\_30 so the yes/no target has a variable correlated at 0.2 or more) & 77,149 & 77,149 & 03\_clean\_data.R \\
+2 & No change: original column names kept & Kate's decision 2B & 77,149 & 77,149 & 03\_clean\_data.R \\
+3 & Converted price from text (e.g. "\$1,234.00") to a number in euros: 43,537 values converted, 33,612 missing. Numeric columns (accommodates, bedrooms, beds, review\_scores\_rating, number\_of\_reviews, minimum\_nights, maximum\_nights, latitude, longitude, availability\_30) set to numbers and last\_scraped to a date; no values changed. & Price must be a number to compare or model it; the \$ sign is an export artifact per the data dictionary (decision 3A) & 77,149 & 77,149 & 03\_clean\_data.R \\
+4 & Dropped 33,612 listings with no price & Price is the outcome in every problem statement, so rows without it cannot be used (decision 4B) & 77,149 & 43,537 & 03\_clean\_data.R \\
+5 & Dropped 31 listings priced above 10,000 euros per night (highest 100,666.10) & Outside the range of the question (what a traveller pays) and they changed the all-features regression a great deal (decision 5B, 18 Dec 2026; replaces 5A) & 43,537 & 43,506 & 03\_clean\_data.R \\
+6 & Created bathrooms (number) from bathrooms\_text: number in the text; any half-bath = 0.5; "No bathroom" = 0; blank = missing (42 missing) & The numeric bathrooms column in the raw file is empty; the problem statement uses number of bathrooms (decision 6A) & 43,506 & 43,506 & 03\_clean\_data.R \\
+7 & Created bathroom\_shared (TRUE/FALSE): TRUE when bathrooms\_text contains "shared" (1,594 TRUE, 41,870 FALSE, 42 missing) & Keeps whether the bathroom is shared, which matters to a traveller (decision 7A) & 43,506 & 43,506 & 03\_clean\_data.R \\
+8 & No change: 2 listings with more than 10 bathrooms kept, count as listed & Kate's decision 8A & 43,506 & 43,506 & 03\_clean\_data.R \\
+9 & No change: listings with more bedrooms than guests (59) or more than 10 bedrooms (5) kept, count as listed & Kate's decision 9A & 43,506 & 43,506 & 03\_clean\_data.R \\
+11-13 & Created amenity\_count = number of items in the amenities list, counted as listed (median 30, max 110); the 48 empty lists set to missing & Problem statement uses number of amenities; an empty list is more likely not filled in than a real 0 (decisions 11A, 12A, 13B) & 43,506 & 43,506 & 03\_clean\_data.R \\
+14 & No change: 7,415 listings with no rating kept, rating left missing (all have 0 reviews) & Kate's decision 14A & 43,506 & 43,506 & 03\_clean\_data.R \\
+16 & Stored room\_type (4 categories) and neighbourhood\_cleansed (20) as categories; comparison groups Entire home/apt and Buttes-Montmartre (most common after step 4: Entire home/apt; Buttes-Montmartre) & Lets averages and regressions compare categories against a fixed group (decision 16A) & 43,506 & 43,506 & 03\_clean\_data.R \\
+21 & Dropped 4 listings with maximum\_nights above 1,125 (one at 3,000 and three at 2,147,483,647); the maximum allowed is now 1,125 & 1,125 is a common upper setting in the data (8,842 listings); values above it look like placeholders (decision 21B) & 43,506 & 43,502 & 03\_clean\_data.R \\
+22 & Created above\_similar\_median: 1 if price is above the median price of listings with the same guest count, neighbourhood and room type (514 groups), 0 otherwise; 21,545 coded 1, 21,957 coded 0, none missing; the 2,606 listings in groups of fewer than 30 are kept & Yes/no target from Kate's approved predictive statement; replaces costs\_more\_than\_predicted (Kate's decision, 18 Dec 2026); no rows removed & 43,502 & 43,502 & 03\_clean\_data.R \\
+save & Saved data/processed/listings\_clean.rds and data/processed/listings\_clean.csv (43,502 rows x 22 columns) & Processed data for analysis & 43,502 & 43,502 & 03\_clean\_data.R \\
+\end{longtable}
+\normalsize

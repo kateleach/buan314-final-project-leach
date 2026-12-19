@@ -1,28 +1,28 @@
 Term,Model term,Estimate (euros),Standard error,t value,p value,Rows used (count)
-Intercept,(Intercept),-198.495,7.636,-25.99,7.839999999999998e-148,43449
-Maximum number of guests (accommodates),accommodates,45.778,1.558,29.39,5.1699999999999985e-188,43449
-Number of bathrooms (bathrooms),bathrooms,139.112,4.292,32.41,1.0599999999999995e-227,43449
-Number of bedrooms (bedrooms),bedrooms,49.754,3.259,15.27,1.69e-52,43449
-Neighbourhood: Batignolles-Monceau (vs Buttes-Montmartre),neighbourhood_cleansedBatignolles-Monceau,3.623,9.727,0.37,0.71,43449
-Neighbourhood: Bourse (vs Buttes-Montmartre),neighbourhood_cleansedBourse,82.803,10.838,7.64,2.22e-14,43449
-Neighbourhood: Buttes-Chaumont (vs Buttes-Montmartre),neighbourhood_cleansedButtes-Chaumont,-75.571,10.734,-7.04,1.95e-12,43449
+Intercept,(Intercept),-198.4949,7.636,-25.99,7.839999999999998e-148,43449
+Maximum number of guests (accommodates),accommodates,45.7778,1.558,29.39,5.1699999999999985e-188,43449
+Number of bathrooms (bathrooms),bathrooms,139.1116,4.292,32.41,1.0599999999999995e-227,43449
+Number of bedrooms (bedrooms),bedrooms,49.7545,3.259,15.27,1.69e-52,43449
+Neighbourhood: Batignolles-Monceau (vs Buttes-Montmartre),neighbourhood_cleansedBatignolles-Monceau,3.6231,9.727,0.37,0.71,43449
+Neighbourhood: Bourse (vs Buttes-Montmartre),neighbourhood_cleansedBourse,82.8027,10.838,7.64,2.22e-14,43449
+Neighbourhood: Buttes-Chaumont (vs Buttes-Montmartre),neighbourhood_cleansedButtes-Chaumont,-75.5713,10.734,-7.04,1.95e-12,43449
 Neighbourhood: Élysée (vs Buttes-Montmartre),neighbourhood_cleansedÉlysée,147.575,11.127,13.26,4.53e-40,43449
 Neighbourhood: Entrepôt (vs Buttes-Montmartre),neighbourhood_cleansedEntrepôt,-4.127,9.734,-0.42,0.672,43449
-Neighbourhood: Gobelins (vs Buttes-Montmartre),neighbourhood_cleansedGobelins,-47.214,12.564,-3.76,1.72e-4,43449
-Neighbourhood: Hôtel-de-Ville (vs Buttes-Montmartre),neighbourhood_cleansedHôtel-de-Ville,105.785,11.791,8.97,3.04e-19,43449
-Neighbourhood: Louvre (vs Buttes-Montmartre),neighbourhood_cleansedLouvre,134.897,12.481,10.81,3.4000000000000004e-27,43449
-Neighbourhood: Luxembourg (vs Buttes-Montmartre),neighbourhood_cleansedLuxembourg,123.413,11.724,10.53,6.98e-26,43449
-Neighbourhood: Ménilmontant (vs Buttes-Montmartre),neighbourhood_cleansedMénilmontant,-68.531,10.979,-6.24,4.36e-10,43449
-Neighbourhood: Observatoire (vs Buttes-Montmartre),neighbourhood_cleansedObservatoire,-35.531,12.031,-2.95,0.00315,43449
-Neighbourhood: Opéra (vs Buttes-Montmartre),neighbourhood_cleansedOpéra,106.212,10.432,10.18,2.5599999999999997e-24,43449
-Neighbourhood: Palais-Bourbon (vs Buttes-Montmartre),neighbourhood_cleansedPalais-Bourbon,139.734,12.191,11.46,2.25e-30,43449
-Neighbourhood: Panthéon (vs Buttes-Montmartre),neighbourhood_cleansedPanthéon,76.584,11.915,6.43,1.3100000000000001e-10,43449
-Neighbourhood: Passy (vs Buttes-Montmartre),neighbourhood_cleansedPassy,115.078,9.593,12,4.2e-33,43449
-Neighbourhood: Popincourt (vs Buttes-Montmartre),neighbourhood_cleansedPopincourt,-3.062,9.123,-0.34,0.737,43449
-Neighbourhood: Reuilly (vs Buttes-Montmartre),neighbourhood_cleansedReuilly,-44.553,11.459,-3.89,1.01e-4,43449
-Neighbourhood: Temple (vs Buttes-Montmartre),neighbourhood_cleansedTemple,80.107,10.303,7.78,7.71e-15,43449
-Neighbourhood: Vaugirard (vs Buttes-Montmartre),neighbourhood_cleansedVaugirard,9.765,9.181,1.06,0.287,43449
-Room type: Hotel room (vs Entire home/apt),room_typeHotel room,129.476,24.534,5.28,1.32e-7,43449
-Room type: Private room (vs Entire home/apt),room_typePrivate room,57.502,6.118,9.4,5.77e-21,43449
-Room type: Shared room (vs Entire home/apt),room_typeShared room,-131.128,36.395,-3.6,3.15e-4,43449
-Days available in the next 30 days (availability_30),availability_30,10.53,0.2,52.62,0,43449
+Neighbourhood: Gobelins (vs Buttes-Montmartre),neighbourhood_cleansedGobelins,-47.2136,12.564,-3.76,1.72e-4,43449
+Neighbourhood: Hôtel-de-Ville (vs Buttes-Montmartre),neighbourhood_cleansedHôtel-de-Ville,105.7845,11.791,8.97,3.04e-19,43449
+Neighbourhood: Louvre (vs Buttes-Montmartre),neighbourhood_cleansedLouvre,134.8966,12.481,10.81,3.4000000000000004e-27,43449
+Neighbourhood: Luxembourg (vs Buttes-Montmartre),neighbourhood_cleansedLuxembourg,123.4133,11.724,10.53,6.98e-26,43449
+Neighbourhood: Ménilmontant (vs Buttes-Montmartre),neighbourhood_cleansedMénilmontant,-68.5309,10.979,-6.24,4.36e-10,43449
+Neighbourhood: Observatoire (vs Buttes-Montmartre),neighbourhood_cleansedObservatoire,-35.5306,12.031,-2.95,0.00315,43449
+Neighbourhood: Opéra (vs Buttes-Montmartre),neighbourhood_cleansedOpéra,106.2121,10.432,10.18,2.5599999999999997e-24,43449
+Neighbourhood: Palais-Bourbon (vs Buttes-Montmartre),neighbourhood_cleansedPalais-Bourbon,139.7338,12.191,11.46,2.25e-30,43449
+Neighbourhood: Panthéon (vs Buttes-Montmartre),neighbourhood_cleansedPanthéon,76.5841,11.915,6.43,1.3100000000000001e-10,43449
+Neighbourhood: Passy (vs Buttes-Montmartre),neighbourhood_cleansedPassy,115.0784,9.593,12,4.2e-33,43449
+Neighbourhood: Popincourt (vs Buttes-Montmartre),neighbourhood_cleansedPopincourt,-3.0624,9.123,-0.34,0.737,43449
+Neighbourhood: Reuilly (vs Buttes-Montmartre),neighbourhood_cleansedReuilly,-44.5525,11.459,-3.89,1.01e-4,43449
+Neighbourhood: Temple (vs Buttes-Montmartre),neighbourhood_cleansedTemple,80.1072,10.303,7.78,7.71e-15,43449
+Neighbourhood: Vaugirard (vs Buttes-Montmartre),neighbourhood_cleansedVaugirard,9.7655,9.181,1.06,0.287,43449
+Room type: Hotel room (vs Entire home/apt),room_typeHotel room,129.4762,24.534,5.28,1.32e-7,43449
+Room type: Private room (vs Entire home/apt),room_typePrivate room,57.5019,6.118,9.4,5.77e-21,43449
+Room type: Shared room (vs Entire home/apt),room_typeShared room,-131.1277,36.395,-3.6,3.15e-4,43449
+Days available in the next 30 days (availability_30),availability_30,10.5296,0.2,52.62,0,43449

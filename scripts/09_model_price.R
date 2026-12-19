@@ -54,7 +54,7 @@ term_label <- function(t) {
 }
 co <- as.data.frame(s$coefficients)
 est <- tibble(Term = term_label(rownames(co)), `Model term` = rownames(co),
-              `Estimate (euros)` = round(co[, 1], 3), `Standard error` = round(co[, 2], 3),
+              `Estimate (euros)` = round(co[, 1], 4), `Standard error` = round(co[, 2], 3),
               `t value` = round(co[, 3], 2), `p value` = signif(co[, 4], 3),
               `Rows used (count)` = nobs(m))
 write_csv(est, "output/tables/model_price_estimates.csv")
@@ -64,10 +64,12 @@ fit <- tibble(Measure = c("R squared", "Adjusted R squared", "Root mean squared 
                           "Rows used (count)", "Rows left out for missing values (count)",
                           "Left out because bathrooms is missing", "Left out because bedrooms is missing",
                           "Left out because both are missing",
-                          "Comparison category: room type", "Comparison category: neighbourhood"),
+                          "Comparison category: room type", "Comparison category: neighbourhood",
+                          "Predictions below 0 euros (count)", "Lowest prediction (euros)", "Highest prediction (euros)"),
               Value = c(round(s$r.squared, 4), round(s$adj.r.squared, 4), round(rmse, 2), nobs(m), sum(!used),
                         sum(is.na(x$bathrooms) & !is.na(x$bedrooms)), sum(!is.na(x$bathrooms) & is.na(x$bedrooms)),
-                        sum(is.na(x$bathrooms) & is.na(x$bedrooms)), ref_room, ref_nbhd))
+                        sum(is.na(x$bathrooms) & is.na(x$bedrooms)), ref_room, ref_nbhd,
+                        sum(fitted(m) < 0), round(min(fitted(m)), 2), round(max(fitted(m)), 2)))
 write_csv(fit, "output/tables/model_price_fit.csv")
 cat(sprintf("R squared %.4f | RMSE %.2f euros | rows used %d\n", s$r.squared, rmse, nobs(m)))
 

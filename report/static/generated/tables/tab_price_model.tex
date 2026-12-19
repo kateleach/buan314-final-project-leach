@@ -1,0 +1,44 @@
+% Written by scripts/13_report_tables.R. Do not edit by hand.
+\small
+\begin{longtable}{@{}p{8.6cm}rrr@{}}
+\caption{Price model: ordinary linear regression of nightly price (euros) on six predictors (43,449 listings). Neighbourhood estimates are compared with Buttes-Montmartre; room types with Entire home/apt.}\label{tab:pricemodel}\\
+\toprule
+Term & Estimate (\euro{}) & Std.\ error & $p$ value \\
+\midrule
+\endfirsthead
+\toprule
+Term & Estimate (\euro{}) & Std.\ error & $p$ value \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Intercept & \textminus{}198.49 & 7.64 & $<$0.001 \\
+Maximum number of guests (accommodates) & 45.78 & 1.56 & $<$0.001 \\
+Number of bathrooms (bathrooms) & 139.11 & 4.29 & $<$0.001 \\
+Number of bedrooms (bedrooms) & 49.75 & 3.26 & $<$0.001 \\
+Neighbourhood (compared with Buttes-Montmartre): &  &  &  \\
+\quad Batignolles-Monceau & 3.62 & 9.73 & 0.710 \\
+\quad Bourse & 82.80 & 10.84 & $<$0.001 \\
+\quad Buttes-Chaumont & \textminus{}75.57 & 10.73 & $<$0.001 \\
+\quad Élysée & 147.57 & 11.13 & $<$0.001 \\
+\quad Entrepôt & \textminus{}4.13 & 9.73 & 0.672 \\
+\quad Gobelins & \textminus{}47.21 & 12.56 & $<$0.001 \\
+\quad Hôtel-de-Ville & 105.78 & 11.79 & $<$0.001 \\
+\quad Louvre & 134.90 & 12.48 & $<$0.001 \\
+\quad Luxembourg & 123.41 & 11.72 & $<$0.001 \\
+\quad Ménilmontant & \textminus{}68.53 & 10.98 & $<$0.001 \\
+\quad Observatoire & \textminus{}35.53 & 12.03 & 0.003 \\
+\quad Opéra & 106.21 & 10.43 & $<$0.001 \\
+\quad Palais-Bourbon & 139.73 & 12.19 & $<$0.001 \\
+\quad Panthéon & 76.58 & 11.91 & $<$0.001 \\
+\quad Passy & 115.08 & 9.59 & $<$0.001 \\
+\quad Popincourt & \textminus{}3.06 & 9.12 & 0.737 \\
+\quad Reuilly & \textminus{}44.55 & 11.46 & $<$0.001 \\
+\quad Temple & 80.11 & 10.30 & $<$0.001 \\
+\quad Vaugirard & 9.77 & 9.18 & 0.287 \\
+Room type: Hotel room & 129.48 & 24.53 & $<$0.001 \\
+Room type: Private room & 57.50 & 6.12 & $<$0.001 \\
+Room type: Shared room & \textminus{}131.13 & 36.40 & $<$0.001 \\
+Days available in the next 30 days (availability\_30) & 10.53 & 0.20 & $<$0.001 \\
+\end{longtable}
+\normalsize

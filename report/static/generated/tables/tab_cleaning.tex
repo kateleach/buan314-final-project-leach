@@ -1,0 +1,17 @@
+% Written by scripts/13_report_tables.R. Do not edit by hand.
+\begin{tabular}{@{}lp{5.3cm}p{5.1cm}rr@{}}
+\toprule
+Step & What changed & Why & Rows before & Rows after \\
+\midrule
+1 & Kept 18 of the 90 columns; dropped host and personal columns & Keeps every variable the problem statements need; keeps personal data out & 77,149 & 77,149 \\
+3 & Converted price from text (e.g. "\$1,234.00") to a number in euros & Price must be a number to compare or model it & 77,149 & 77,149 \\
+4 & Dropped listings with no price & Price is the outcome in every problem statement & 77,149 & 43,537 \\
+5 & Dropped listings priced above 10,000 euros per night & Outside the range a traveller pays; distorted the full regression & 43,537 & 43,506 \\
+6 & Created a numeric bathroom count from the bathroom text & The raw numeric bathroom column is empty & 43,506 & 43,506 \\
+7 & Created a yes/no flag for a shared bathroom & Whether the bathroom is shared matters to a traveller & 43,506 & 43,506 \\
+11-13 & Created amenity count; 48 empty lists set to missing & The statements use the number of amenities & 43,506 & 43,506 \\
+14 & Kept listings with no rating (rating left missing) & Dropping them would lose 17\% of listings & 43,506 & 43,506 \\
+21 & Dropped listings with maximum nights above 1,125 & Values above 1,125 look like placeholders & 43,506 & 43,502 \\
+22 & Created the yes/no target: price above the median of similar listings & Target for the classification problem & 43,502 & 43,502 \\
+\bottomrule
+\end{tabular}
