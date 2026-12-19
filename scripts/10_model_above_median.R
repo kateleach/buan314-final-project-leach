@@ -122,3 +122,30 @@ pp <- ggplot(d, aes(p, colour = actual)) +
 pp$labels$title <- str_wrap(pp$labels$title, 60)
 save_figure(pp, "model_yes_predicted_probability", width = 6.5, height = 4.8)
 cat("\nSaved tables (model_yes_*) and figure (model_yes_predicted_probability)\n")
+
+# ---- Three worked examples (rows chosen at random with a fixed seed) -------------------
+# Each prediction is worked out by hand from the fitted equation and compared with
+# R's own prediction for the same row.
+set.seed(314)
+rows_used <- which(used)
+pick <- sample(rows_used, 3)
+ex <- bind_rows(lapply(pick, function(i) {
+  r <- x[i, ]
+  parts <- c(Intercept = b[["(Intercept)"]],
+             availability_30 = b[["availability_30"]] * r$availability_30,
+             minimum_nights = b[["minimum_nights"]] * r$minimum_nights,
+             bathroom_shared = b[["bathroom_sharedTRUE"]] * as.numeric(r$bathroom_shared),
+             review_scores_rating = b[["review_scores_rating"]] * r$review_scores_rating,
+             amenity_count = b[["amenity_count"]] * r$amenity_count,
+             bathrooms = b[["bathrooms"]] * r$bathrooms)
+  tibble(id = r$id, availability_30 = r$availability_30, minimum_nights = r$minimum_nights,
+         bathroom_shared = r$bathroom_shared, review_scores_rating = r$review_scores_rating,
+         amenity_count = r$amenity_count, bathrooms = r$bathrooms,
+         steps = paste(sprintf("%s %.5f", names(parts), parts), collapse = "; "),
+         predicted_probability = round(sum(parts), 5),
+         predicted_by_R = round(unname(predict(m, r)), 5),
+         predicted_yes_at_0.5 = as.integer(sum(parts) >= 0.5),
+         actual = r$target)
+}))
+write_csv(ex, "output/tables/model_yes_worked_examples.csv")
+cat("\nWorked examples:\n"); print(as.data.frame(ex), row.names = FALSE)

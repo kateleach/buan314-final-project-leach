@@ -1,0 +1,4 @@
+id,availability_30,minimum_nights,bathroom_shared,review_scores_rating,amenity_count,bathrooms,steps,predicted_probability,predicted_by_R,predicted_yes_at_0.5,actual
+1046365361276329171,0,3,FALSE,5,24,3,Intercept -0.52443; availability_30 0.00000; minimum_nights -0.01001; bathroom_shared -0.00000; review_scores_rating 0.76317; amenity_count 0.13166; bathrooms 0.13196,0.49233,0.49233,0,1
+899832083844476843,3,6,FALSE,5,12,1,Intercept -0.52443; availability_30 0.03898; minimum_nights -0.02002; bathroom_shared -0.00000; review_scores_rating 0.76317; amenity_count 0.06583; bathrooms 0.04399,0.3675,0.3675,0,1
+1121633385426213705,9,2,FALSE,4.77,40,1.5,Intercept -0.52443; availability_30 0.11695; minimum_nights -0.00667; bathroom_shared -0.00000; review_scores_rating 0.72806; amenity_count 0.21943; bathrooms 0.06598,0.59931,0.59931,1,1
