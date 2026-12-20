@@ -19,3 +19,33 @@ Ratings are Kate's. Evidence comes from `documentation/prompt_log.md` (entry num
 | The replication package | Strong partner | #89 (2026-12-19): I asked for proof that the repository reproduces itself. Claude downloaded a fresh copy from GitHub, restored the packages, ran the master script (160 seconds) and compared all 58 outputs; they matched, apart from creation dates inside the PDFs and the download time. | I asked for the proof (#89). The classmate test still needs a real classmate; it has no later record (#91). |
 | The static report in LaTeX | Strong partner | #96 (2026-12-19): Overleaf's free plan ran out of compile time. Claude switched the bibliography to apacite and BibTeX and removed microtype, and the next upload compiled (#97). | I compiled in Overleaf and reported the error (#96), and chose descriptive and predictive, APA style and the replication data (#94). |
 | Preparing the presentation | N/A | N/A: the presentation is no longer a requirement. | N/A |
+
+## Reflection questions
+
+### 1. Where was the assistant the strongest partner, and what about that task made it so?
+
+The assistant was extremely helpful throughout the entire report, which is why I rated it a strong partner almost the entire time. Two tasks where it was especially helpful were creating the HTML report and creating the Overleaf report. In about 10 minutes, the assistant was able to create the HTML and the Overleaf project. The task was very technical, and it produced code that created both parts of the project very well. I did not have to fix many problems there, and once I directed it to, it was able to create a lighter version of the Overleaf project that could compile on the free plan.
+
+### 2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?
+
+I rated the assistant useful with supervision when searching for data. It took time to search for data that fit exactly what I wanted, and I had to give it very clear directions about viability to make sure the data passed. I also struggled with Part 8. I still gave the assistant a strong partner rating there because it gave detailed responses; this part mostly took a long time. There was also user error on my part and a learning curve. I had to work out exactly what I was looking for and make sure the assistant's work was exactly what I wanted. It was a detailed part of the project and very time consuming.
+
+### 3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.
+
+One mistake I caught was during the creation of the HTML page. The page should have been complete with visualizations, but when I tested it, all of the sections that needed visualizations were blank and filled with placeholders. I caught this by doing a quick check on the HTML and seeing that it was not complete, even though I was ready to move on.
+
+One mistake I nearly missed was more general. A few times during the project, the assistant left a section marked "For Kate to complete" or "Draft for Kate to complete later" and did not make it clear that I still needed to update that part or tell it to remove the draft note. I caught this by going back through my GitHub after each part and double-checking the assistant's work.
+
+### 4. Show one prompt from early in the project and one from late, for similar tasks. What changed in how you ask?
+
+I told the assistant whenever we were finishing one part of the project and moving to the next. Early on, my prompt was: "Great, now we will move on to part 4, where we will collect the data and record its provenance." Here I did not ask it to do any additional checks or confirm that the work was complete.
+
+Later, at the end of Part 10, I still told the assistant when we were finishing one part and moving to the next, but I changed my ask: "[six Part 10 checkpoints] are all these check points met? [...] we still needed to update the Overleaf to have the html link at the bottom [...] giving me the updated zip file i can upload to overleaf and then we can upload that final version into my github and replace the draft." I copied the checkpoints from the end of the section into my prompt and told it to confirm that every part was complete. I also listed tasks I knew were not finished yet, to make sure they would be updated. By this point I had a better grasp of the work I was doing, how to make sure it was complete, and what still needed to be done.
+
+### 5. Which part of this project could you now do without an assistant? Which part could you not?
+
+I think I could find data without an assistant. Honestly, though, the assistant helps with every part of the project, so I do not see why I would do it without one. I could not create the HTML or Overleaf report without the assistant.
+
+### 6. In three sentences, what would you tell a student starting this project next term?
+
+I would say to choose a topic you are passionate about and interested in, because you can use this project when talking about your experience in interviews, on your resume and elsewhere. It offers a great opportunity to show your work from start to finish, and you can tailor it to any topic that applies to the field you are focused on. I would also say not to be afraid to ask for help, and to be patient. This is one of the hardest projects I have done in college, especially because the format and tools were all new to me, but it is relevant work, so be patient and stick with it.
