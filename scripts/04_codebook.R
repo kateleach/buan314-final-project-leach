@@ -121,8 +121,9 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   v <- s$variable
   def <- dict_def(if (v %in% names(derived_def)) derived_def[[v]] else v)
   if (v %in% names(derived_def)) {
-    src_def <- if (derived_def[[v]] %in% names(kate_def)) paste0("(Kate's definition; the dictionary gives none) ", kate_def[[derived_def[[v]]]]) else def$text
-    definition <- sprintf("Created in this project from `%s`, which is defined as: %s", derived_def[[v]], src_def)
+    definition <- if (derived_def[[v]] %in% names(kate_def)) {
+      sprintf("Created in this project from `%s`, which Kate defines as (the dictionary gives none): %s", derived_def[[v]], kate_def[[derived_def[[v]]]])
+    } else sprintf("Created in this project from `%s`, which the dictionary defines as: %s", derived_def[[v]], def$text)
   } else if (v %in% names(kate_def)) {
     definition <- paste0("Kate's definition, based on observed values (the dictionary gives none): ", kate_def[[v]])
   } else definition <- def$text
