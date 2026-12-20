@@ -24,7 +24,7 @@ Ratings are Kate's. Evidence comes from `documentation/prompt_log.md` (entry num
 
 ### 1. Where was the assistant the strongest partner, and what about that task made it so?
 
-The assistant was extremely helpful throughout the entire report, which is why I rated it a strong partner almost the entire time. Two tasks where it was especially helpful were creating the HTML report and creating the Overleaf report. In about 10 minutes, the assistant was able to create the HTML and the Overleaf project. The task was very technical, and it produced code that created both parts of the project very well. I did not have to fix many problems there, and once I directed it to, it was able to create a lighter version of the Overleaf project that could compile on the free plan.
+The assistant was extremely helpful throughout the entire report, which is why I rated it a strong partner almost the entire time. Two tasks where it was especially helpful were creating the HTML report and creating the Overleaf report. In about 10 minutes, the assistant was able to create the HTML and the Overleaf project. The task was very technical, and it produced code that created both parts of the project very well. I did not have to fix many problems there, and once I directed it to, it was able to change the Overleaf project so that it compiled fast enough for the free plan, without changing any of the content.
 
 ### 2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?
 
@@ -32,7 +32,7 @@ I rated the assistant useful with supervision when searching for data. It took t
 
 ### 3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.
 
-One mistake I caught was during the creation of the HTML page. The page should have been complete with visualizations, but when I tested it, all of the sections that needed visualizations were blank and filled with placeholders. I caught this by doing a quick check on the HTML and seeing that it was not complete, even though I was ready to move on.
+One mistake I caught was during the creation of the HTML page. The page should have been complete with visualizations, but when I tested the page, all of the sections that needed visualizations were blank and filled with placeholders. I caught this by doing a quick check on the HTML and seeing that it was not complete, even though I was ready to move on.
 
 One mistake I nearly missed was more general. A few times during the project, the assistant left a section marked "For Kate to complete" or "Draft for Kate to complete later" and did not make it clear that I still needed to update that part or tell it to remove the draft note. I caught this by going back through my GitHub after each part and double-checking the assistant's work.
 
