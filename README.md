@@ -111,9 +111,11 @@ Built from each script's header and the files it reads and writes. `run_all.R` r
 
 ## AI-use statement
 
-_Draft for Kate to review and edit._
+I used Claude, an AI assistant made by Anthropic, through the Claude Code desktop app throughout this project. Claude wrote and ran the R scripts, built the tables and figures, and drafted documentation and parts of the reports, including the executive summary, the recommendations and this statement, at my request. It worked under the standing rules in [CLAUDE.md](CLAUDE.md): R only, no change to the raw data, no cleaning step without my approval, and ordinary linear regression as the only model.
 
-I used Claude (Anthropic), through the Claude Code desktop app, as an analysis partner throughout this project. Claude wrote and ran the R scripts, built the tables and figures, and drafted documentation, following the standing rules in [CLAUDE.md](CLAUDE.md). I made the analytical decisions: the problem statements, which cleaning steps to apply, the sub-questions, the predictors for each model and the interpretations. Claude proposed options and I approved or changed them before anything was applied to the data. Every prompt I gave, with a one-line summary of what Claude did and the files it changed, is recorded in [documentation/prompt_log.md](documentation/prompt_log.md), and a reflection on what worked and what did not is in [documentation/postmortem.md](documentation/postmortem.md).
+I made the analytical decisions. I wrote the problem statements, chose which cleaning steps to apply, set the sub-questions, chose the predictors for each model, and wrote my own interpretation of the results, which Claude checked against the estimates and edited for accuracy. Where Claude proposed options, I approved or changed them before anything was applied to the data, and I reviewed the figures and the sections of the reports.
+
+Every reference was checked against its DOI or a public page before it was cited, and one reference whose DOI did not match was dropped ([documentation/reference_checks.md](documentation/reference_checks.md)). Every number in the reports is written by a script, so it can be traced to the code that produced it. Every prompt I gave, with a one-line summary of what Claude did and the files it changed, is recorded in [documentation/prompt_log.md](documentation/prompt_log.md), and a reflection on what worked and what did not is in [documentation/postmortem.md](documentation/postmortem.md).
 
 ## Other documentation
 
