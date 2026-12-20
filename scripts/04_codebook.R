@@ -121,7 +121,8 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   v <- s$variable
   def <- dict_def(if (v %in% names(derived_def)) derived_def[[v]] else v)
   if (v %in% names(derived_def)) {
-    definition <- sprintf("Created in this project from `%s`, which the dictionary defines as: %s", derived_def[[v]], def$text)
+    src_def <- if (derived_def[[v]] %in% names(kate_def)) paste0("(Kate's definition; the dictionary gives none) ", kate_def[[derived_def[[v]]]]) else def$text
+    definition <- sprintf("Created in this project from `%s`, which is defined as: %s", derived_def[[v]], src_def)
   } else if (v %in% names(kate_def)) {
     definition <- paste0("Kate's definition, based on observed values (the dictionary gives none): ", kate_def[[v]])
   } else definition <- def$text
@@ -131,7 +132,7 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
   if (v == "price") notes <- c(notes, "Units: the dictionary says \"local currency\"; the publisher's Paris page shows prices in euros (https://insideairbnb.com/paris/).",
                                "Listings priced above 10,000 were dropped (step 5, decision 5B).")
   if (v == "room_type") notes <- c(notes, "The dictionary says \"three room types\" but lists four. The dictionary's \"Hotel\" is treated as the data's \"Hotel room\" (Kate's decision, 18 Dec 2026).")
-  if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is UNDOCUMENTED.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
+  if (v == "bedrooms") notes <- c(notes, sprintf("%s listings have 0 bedrooms; what 0 means is not documented by the publisher.", fmt(sum(x$bedrooms == 0, na.rm = TRUE))))
   if (v %in% c("latitude", "longitude")) notes <- c(notes, "The publisher says listing locations are moved \"from 0-450 feet (150 metres) of the actual address\" (https://insideairbnb.com/data-assumptions/). Kept at Kate's request (18 Dec 2026); not used in models.")
   if (v == "maximum_nights") notes <- c(notes, sprintf("%s listings have minimum_nights greater than maximum_nights, kept as listed.", fmt(sum(x$minimum_nights > x$maximum_nights, na.rm = TRUE))))
   if (v == "review_scores_rating") notes <- c(notes, "Every missing rating belongs to a listing with 0 reviews.")
@@ -146,7 +147,7 @@ rows <- vapply(seq_len(nrow(spec)), function(i) {
 
 cb <- c("# Codebook",
         "",
-        sprintf("_Written by `scripts/04_codebook.R` from `%s` (%s rows × %d columns). Definitions are quoted from the publisher's data dictionary (`data/raw/InsideAirbnbDataDictionary.xlsx`, sheet \"%s\"), with the row they come from. Where the dictionary gives no description, the definition says UNDOCUMENTED and the label is left for Kate. \"Observed values\" and \"%% missing\" are computed from the processed file. Re-run the script to rebuild this file._",
+        sprintf("_Written by `scripts/04_codebook.R` from `%s` (%s rows × %d columns). Definitions are quoted from the publisher's data dictionary (`data/raw/InsideAirbnbDataDictionary.xlsx`, sheet \"%s\"), with the row they come from. Where the dictionary gives no description, the definition is Kate's, written from the observed values, and says so. \"Observed values\" and \"%% missing\" are computed from the processed file. Re-run the script to rebuild this file._",
                 processed, fmt(n), ncol(x), dict_sheet),
         "",
         "| Variable | Label (plain English) | Definition (publisher's words) | Type | Units | Allowed values (stated) | Observed values | % missing | Raw column | How it was transformed | Notes |",
