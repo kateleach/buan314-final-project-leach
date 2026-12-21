@@ -1,15 +1,15 @@
 # Postmortem evidence
 
-Counts taken only from the record: `documentation/prompt_log.md` (entries #1 to #112, and entries P1 to P51 for Parts 1 and 2, added on 2026-12-20), `documentation/wrangling_log.md` and the Git commit history (107 commits before this file). Each count lists the prompt-log entries behind it as `#entry (date)`. P1 to P13 have no date because the chats they come from do not show one.
+Counts taken only from the record: `documentation/prompt_log.md` (entries #1 to #112, and entries P1 to P51 for Parts 1 and 2, added on 2026-12-20), `documentation/wrangling_log.md` and the Git commit history (107 commits before this file). Each count lists the prompt-log entries behind it as `#entry (date)`. The dates of P1 to P13 were given by Kate, because the chats they come from do not show one.
 
 ## Summary table
 
 | Task | Prompts given | Times asked again or corrected | Checkpoints failed on first try | Errors caught by Kate | Times sent back to an earlier part |
 |---|---|---|---|---|---|
-| Brainstorming research questions | 19: P1 to P12 (dates not shown); P15 (2026-11-16); P18 to P23 (2026-11-27) | 4: P3, P10, P11 (dates not shown); P20 (2026-11-27) | 0 | 0 | 0 |
+| Brainstorming research questions | 19: P1 to P6 (2026-09-28); P7 to P12, P15 (2026-11-16); P18 to P23 (2026-11-27) | 4: P3 (2026-09-28); P10, P11 (2026-11-16); P20 (2026-11-27) | 0 | 0 | 0 |
 | Refining the problem statements | 13: P24 to P31 (2026-11-27); P43 (2026-11-30); P49 (2026-12-02); #18, #19, #20 (2026-12-18) | 5: P26, P27, P28, P30 (2026-11-27); #18 (2026-12-18) | 2: P31 (2026-11-27); #18 (2026-12-18) | 1: #18 (2026-12-18) | 1: #18 (2026-12-18) |
 | Searching for data | 1: P32 (2026-11-30) | 0 | 0 | 0 | 0 |
-| Checking data viability | 16: P13 (date not shown); P34, P36 to P42, P44, P45, P46 (2026-11-30); P47, P48 (2026-12-02); P50, P51 (2026-12-07) | 4: P36, P44 (2026-11-30); P47, P48 (2026-12-02) | 2: P40 (2026-11-30); P47 (2026-12-02) | 0 | 1: P40 (2026-11-30) |
+| Checking data viability | 16: P13 (2026-11-16); P34, P36 to P42, P44, P45, P46 (2026-11-30); P47, P48 (2026-12-02); P50, P51 (2026-12-07) | 4: P36, P44 (2026-11-30); P47, P48 (2026-12-02) | 2: P40 (2026-11-30); P47 (2026-12-02) | 0 | 1: P40 (2026-11-30) |
 | Collecting data and recording provenance | 5: #21, #22, #23, #24, #25 (all 2026-12-18) | 1: #23 (2026-12-18) | 1: #26 (2026-12-18) | 0 | 0 |
 | Cleaning and preprocessing | 11: #27 (2026-12-19), #28, #29, #30, #31, #35, #36, #37, #38, #61, #62 (all 2026-12-18) | 1: #31 (2026-12-18) | 0 | 0 | 2: #36 (2026-12-18); #37 and #38 (2026-12-18) |
 | Building the codebook | 3: #32, #33, #34 (all 2026-12-18) | 0 | 0 | 0 | 0 |
@@ -41,9 +41,9 @@ Total entries counted: 163 (P1 to P51 and #1 to #112). Every entry is counted on
 
 | Entry | Date | Task | From the log |
 |---|---|---|---|
-| P3 | date not shown | Brainstorming research questions | "more ideas, [...] but still stuck don't know how to make it a business quesiton" |
-| P10 | date not shown | Brainstorming research questions | "adding in fashion week would make it so much omre confusing i think" |
-| P11 | date not shown | Brainstorming research questions | "i dont like that i want to stick with Airbnb prices" |
+| P3 | 2026-09-28 | Brainstorming research questions | "more ideas, [...] but still stuck don't know how to make it a business quesiton" |
+| P10 | 2026-11-16 | Brainstorming research questions | "adding in fashion week would make it so much omre confusing i think" |
+| P11 | 2026-11-16 | Brainstorming research questions | "i dont like that i want to stick with Airbnb prices" |
 | P20 | 2026-11-27 | Brainstorming research questions | "honestly, i dont love any of these. i want my problem to be very simple." |
 | P26 | 2026-11-27 | Refining the problem statements | second draft: "im really having trouble with the descriptive one so can you help me" |
 | P27 | 2026-11-27 | Refining the problem statements | descriptive statement sent again: "how is this?" |
@@ -101,7 +101,7 @@ Total entries counted: 163 (P1 to P51 and #1 to #112). Every entry is counted on
 
 ## Notes on the record
 
-- The numbered log starts on 2026-12-07 with the folder setup. Parts 1 and 2 were done in other chats and were added on 2026-12-20 as P1 to P51. P1 to P13 are in conversation order, without dates.
+- The numbered log starts on 2026-12-07 with the folder setup. Parts 1 and 2 were done in other chats and were added on 2026-12-20 as P1 to P51. The dates of P1 to P13 came from Kate.
 - Going back to download the detailed file (P34 to P36) stayed inside Part 2, so it is not counted as a return to an earlier part. It is loop L1 in the prompt log.
 - Entry #27 is dated 2026-12-19 but sits between entries dated 2026-12-18.
 - The wrangling log is rewritten by `scripts/03_clean_data.R` on every run, so it shows only the final steps, not earlier versions. On revisions it has no record; the counts above for cleaning come from the prompt log.
