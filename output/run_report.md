@@ -1,28 +1,34 @@
 # Run report
 
-_Written by `run_all.R` on 2026-12-19 13:49 with R version 4.6.1 (2026-06-24 ucrt)._
+_Written by `run_all.R` on 2026-12-20 18:04 with R version 4.6.1 (2026-06-24 ucrt)._
 
-Total run time: **81.8 seconds (1.4 minutes)**.
+Total run time: **118.8 seconds (2.0 minutes)**.
 
 | Script | Seconds | Status |
 |---|---|---|
-| `00_figure_style.R` | 1.1 | done |
-| `01_download_data.R` | 7.6 | done |
-| `02_audit_data.R` | 32.1 | done |
-| `03_clean_data.R` | 9.1 | done |
-| `04_codebook.R` | 1.5 | done |
-| `05_validate_data.R` | 0.8 | done |
-| `06_explore.R` | 11.9 | done |
-| `07_check_figure_style.R` | 3.3 | done |
-| `08_figures.R` | 4.1 | done |
-| `09_model_price.R` | 6.2 | done |
-| `10_model_above_median.R` | 2.6 | done |
-| `11_model_cases.R` | 1.3 | done |
+| `00_figure_style.R` | 1.8 | done |
+| `01_download_data.R` | 8.8 | done |
+| `02_audit_data.R` | 38.5 | done |
+| `03_clean_data.R` | 10.8 | done |
+| `04_codebook.R` | 2.2 | done |
+| `05_validate_data.R` | 1.2 | done |
+| `06_explore.R` | 13.8 | done |
+| `07_check_figure_style.R` | 5.4 | done |
+| `08_figures.R` | 6.5 | done |
+| `09_model_price.R` | 9.1 | done |
+| `10_model_above_median.R` | 3.9 | done |
+| `11_model_cases.R` | 2.0 | done |
+| `12_report_figures.R` | 5.9 | done |
+| `13_report_tables.R` | 2.4 | done |
+| `14_build_overleaf_zip.R` | 1.2 | done |
+| `15_html_report_data.R` | 5.3 | done |
 
-## Files written or changed (57)
+## Files written or changed (80)
 
 - `data/processed/listings_clean.csv`
 - `data/processed/listings_clean.rds`
+- `docs/index.html`
+- `docs/report_data.json`
 - `documentation/codebook.md`
 - `documentation/data_audit.md`
 - `documentation/data_provenance.md`
@@ -38,15 +44,25 @@ Total run time: **81.8 seconds (1.4 minutes)**.
 - `output/figures/model_price_predicted_vs_actual.png`
 - `output/figures/model_yes_predicted_probability.pdf`
 - `output/figures/model_yes_predicted_probability.png`
+- `output/figures/q01_price_histogram.pdf`
+- `output/figures/q01_price_histogram.png`
+- `output/figures/q04_price_by_guests_room_type.pdf`
+- `output/figures/q04_price_by_guests_room_type.png`
 - `output/figures/q06_price_by_rating_line.pdf`
 - `output/figures/q06_price_by_rating_line.png`
 - `output/figures/q06_price_by_rating_scatter.pdf`
 - `output/figures/q06_price_by_rating_scatter.png`
+- `output/figures/q09_slopes_alone_vs_full.pdf`
+- `output/figures/q09_slopes_alone_vs_full.png`
+- `output/figures/q11_neighbourhood_alone_vs_full.pdf`
+- `output/figures/q11_neighbourhood_alone_vs_full.png`
+- `output/overleaf_report.zip`
 - `output/tables/correlation_changes_after_cleaning.csv`
 - `output/tables/correlation_matrix.csv`
 - `output/tables/correlation_matrix_rows_used.csv`
 - `output/tables/correlation_pairs_0.2_or_more.csv`
 - `output/tables/figure_style_colour_vision_check.csv`
+- `output/tables/html_data_checks.csv`
 - `output/tables/model_case_predictions.csv`
 - `output/tables/model_price_equation.txt`
 - `output/tables/model_price_estimates.csv`
@@ -63,6 +79,7 @@ Total run time: **81.8 seconds (1.4 minutes)**.
 - `output/tables/q03_price_by_bathroom_shared.csv`
 - `output/tables/q03_price_by_bathrooms.csv`
 - `output/tables/q03_regression_bathrooms.csv`
+- `output/tables/q04_figure_data.csv`
 - `output/tables/q04_price_by_guests.csv`
 - `output/tables/q04_regression_guests.csv`
 - `output/tables/q05_price_by_amenities.csv`
@@ -78,3 +95,13 @@ Total run time: **81.8 seconds (1.4 minutes)**.
 - `output/tables/q11_neighbourhood_alone_vs_full.csv`
 - `report/static/figure_colors.css`
 - `report/static/figure_colors.json`
+- `report/static/generated/numbers.tex`
+- `report/static/generated/tables/tab_cases.tex`
+- `report/static/generated/tables/tab_cleaning.tex`
+- `report/static/generated/tables/tab_codebook.tex`
+- `report/static/generated/tables/tab_confusion.tex`
+- `report/static/generated/tables/tab_key_variables.tex`
+- `report/static/generated/tables/tab_model_fit.tex`
+- `report/static/generated/tables/tab_price_model.tex`
+- `report/static/generated/tables/tab_wrangling.tex`
+- `report/static/generated/tables/tab_yes_model.tex`
