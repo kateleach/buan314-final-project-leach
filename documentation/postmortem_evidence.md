@@ -83,7 +83,7 @@ Total entries counted: 163 (P1 to P51 and #1 to #112). Every entry is counted on
 | #18 | 2026-12-18 | Refining the problem statements | Parts 1 and 2 checkpoint: "i see that I am missing some things" |
 | #26 | 2026-12-18 | Collecting data and recording provenance | End-of-session check: "added a step-0 wrangling-log row (raw data downloaded, unchanged), a codebook note that no variables exist yet" |
 | #81 | 2026-12-19 | Regression models | Part 8 checkpoints: "added three worked examples to the yes/no model script [...] created documentation/model_expectations.md for Kate to fill in expected slope directions; reported what is still missing" (worked examples, expected directions, interpretation: 3) |
-| #91 | 2026-12-19 | The replication package | Part 9 checkpoints: "flagged [...] that the classmate test needs a real classmate". The record has no later entry showing the classmate test done |
+| #91 | 2026-12-19 | The replication package | Part 9 checkpoints: "flagged [...] that the classmate test needs a real classmate". The classmate test was not done; on 2026-12-20 Kate said it is not needed (#131) |
 | #96 | 2026-12-19 | The static report in LaTeX | "Overleaf failed to compile my report" |
 | #103 | 2026-12-19 | The interactive HTML report | Five-check report: "2 of 10 report figures drawn so far" |
 

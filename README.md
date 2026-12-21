@@ -78,12 +78,12 @@ buan314-final-project-leach/
 │                          exploration plan, interpretations, model expectations, postmortem
 ├── output/
 │   ├── tables/            summary tables and model results (CSV and TXT)
-│   ├── figures/           figures as PDF (LaTeX report) and PNG (slides)
+│   ├── figures/           figures as PDF (LaTeX report) and PNG (images)
 │   ├── run_report.md      written by run_all.R: run time and files written
 │   └── overleaf_report.zip  the LaTeX report as one ZIP to upload to Overleaf (not on GitHub)
 ├── report/static/         LaTeX report: main.tex, sections/, appendices/, references.bib,
 │                          generated/ (numbers and tables written by script 13), figure colours
-├── presentation/          slides
+├── presentation/          empty; the presentation is no longer required
 └── docs/                  the interactive HTML report and its data file (report_data.json)
 ```
 
