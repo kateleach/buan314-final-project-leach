@@ -1,8 +1,5 @@
 # Paris AirBnB Analysis
 
-| `15_html_report_data.R` | Builds exactly the data each view of the interactive report needs (summaries, or a 5,000-listing sample where a view shows listings), with codebook labels and no listing IDs or coordinates, and checks one number per view against `output/tables/` | processed data, codebook, `output/tables/`, figure colours, `report/static/generated/numbers.tex` | `docs/report_data.json`, the data block inside `docs/index.html`, `output/tables/html_data_checks.csv`, steps H1 to H11 in `documentation/wrangling_log.md` |
-# Paris AirBnB Analysis
-
 **Author:** Kate Leach
 **Course:** BUAN 314-370
 
@@ -27,7 +24,7 @@ The full proposal and viability scorecard are in [documentation/proposal.md](doc
 
 ## Data: source, license and how to get it
 
-- **Source:** Inside Airbnb, Paris, Île-de-France, France, scraped 16 September 2026. Landing page: https://insideairbnb.com/get-the-data/. File: `listings.csv.gz` (detailed listings, 77,149 rows). Data dictionary: Inside Airbnb's "Data Dictionary" Google Sheet.
+- **Source:** Inside Airbnb, Paris, Île-de-France, France, release of 16 September 2026 (listings scraped 17 to 24 September 2026). Landing page: https://insideairbnb.com/get-the-data/. File: `listings.csv.gz` (detailed listings, 77,149 rows). Data dictionary: Inside Airbnb's "Data Dictionary" Google Sheet.
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 - **Citation:** Inside Airbnb. (2026). *Paris Airbnb listings data, September 2026* [Data set]. https://insideairbnb.com/get-the-data/
 - **How to obtain it:** you don't need to download anything by hand. `scripts/01_download_data.R` (run by `run_all.R`) downloads the listings file and the data dictionary into `data/raw/` the first time, and on every run checks the file's SHA-256 fingerprint against the one recorded in [documentation/data_provenance.md](documentation/data_provenance.md).
@@ -81,7 +78,8 @@ buan314-final-project-leach/
 │   ├── figures/           figures as PDF (LaTeX report) and PNG (images)
 │   ├── run_report.md      written by run_all.R: run time and files written
 │   └── overleaf_report.zip  the LaTeX report as one ZIP to upload to Overleaf (not on GitHub)
-├── report/static/         LaTeX report: main.tex, sections/, appendices/, references.bib,
+├── report/report.pdf      the static report, compiled in Overleaf
+├── report/static/         LaTeX source of the report: main.tex, sections/, appendices/, references.bib,
 │                          generated/ (numbers and tables written by script 13), figure colours
 ├── presentation/          empty; the presentation is no longer required
 └── docs/                  the interactive HTML report and its data file (report_data.json)
@@ -104,10 +102,11 @@ Built from each script's header and the files it reads and writes. `run_all.R` r
 | `08_figures.R` | Finished report figures (Q6 line and scatter) | processed data | `output/figures/q06_*`, `output/tables/q06_figure_data.csv` |
 | `09_model_price.R` | Part 8 price model: ordinary linear regression of price on six predictors, using all rows | processed data | `output/tables/model_price_*`, `output/figures/model_price_*` |
 | `10_model_above_median.R` | Part 8 yes/no model: linear probability model of "costs more than similar listings" on six predictors, using all rows | processed data | `output/tables/model_yes_*`, `output/figures/model_yes_*` |
-| `11_model_cases.R` | Predictions from both models for three scenario listings, flagging any value outside the data | processed data | `output/tables/model_case_predictions.csv` |
+| `11_model_cases.R` | Predictions from both models for six scenario cases, flagging any value outside the data | processed data | `output/tables/model_case_predictions.csv` |
 | `12_report_figures.R` | The four remaining report figures: price histogram (Q1), price by guests and room type (Q4), slopes alone vs full model (Q9), neighbourhood gaps alone vs full model (Q11) | processed data, `output/tables/` | `output/figures/q01_*`, `q04_price_by_guests_room_type*`, `q09_*`, `q11_*`, `output/tables/q04_figure_data.csv` |
 | `13_report_tables.R` | Writes every number the report quotes as a LaTeX command, and the report's tables | `output/tables/`, `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/generated/numbers.tex`, `report/static/generated/tables/*.tex` |
 | `14_build_overleaf_zip.R` | Assembles the self-contained Overleaf project (LaTeX, figures, replication package), checks every figure, input, citation and number exists, and zips it | `report/static/`, `output/figures/`, scripts, processed data | `output/overleaf_report.zip` |
+| `15_html_report_data.R` | Builds exactly the data each view of the interactive report needs (summaries, or a 5,000-listing sample where a view shows listings), with codebook labels and no listing IDs or coordinates, and checks one number per view against `output/tables/` | processed data, codebook, `output/tables/`, figure colours, `report/static/generated/numbers.tex` | `docs/report_data.json`, the data block inside `docs/index.html`, `output/tables/html_data_checks.csv`, steps H1 to H11 in `documentation/wrangling_log.md` |
 
 ## AI-use statement
 
