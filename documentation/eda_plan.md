@@ -4,7 +4,7 @@ _Proposed 18 Dec 2026, slimmed to 12 sub-questions, reworded so no question assu
 
 **Descriptive problem statement:** For an international traveler wanting to find an Airbnb to stay in Paris, how does nightly price (in euros) differ across number of amenities, bedrooms, bathrooms, guest capacity, neighborhood and rating for Paris Airbnb listings from September 2026 (where each row is one listing), so that travelers know which features really come with higher prices and what is worth paying more for?
 
-**Data:** `data/processed/listings_clean.rds`, 43,533 listings (one row per listing). Variable names are as in `documentation/codebook.md`.
+**Data:** `data/processed/listings_clean.rds`, 43,502 listings (one row per listing). Variable names are as in `documentation/codebook.md`.
 
 _"What I expect" was written by Kate on 18 Dec 2026, before she read the exploration tables. "What I found" was drafted by Claude at Kate's request from `documentation/interpretations.md` and the q01 to q11 tables in `output/tables`. It describes associations, not causes._
 
@@ -44,6 +44,6 @@ Every model is an ordinary linear regression (as the project rules require), wit
 
 ## Decisions made by Kate (18 Dec 2026)
 
-- **Missing values.** Each model uses the listings that have every value it needs, and reports how many were used. For Q6 and Q8 that means only listings with a rating: 7,432 listings with no rating are left out of those models.
+- **Missing values.** Each model uses the listings that have every value it needs, and reports how many were used. For Q6 and Q8 that means only listings with a rating: 7,414 listings with no rating are left out of those models.
 - **Very high prices.** First decided: run every regression twice, with all prices and with prices under €10,000. Revised 18 Dec 2026: the 31 listings priced over €10,000 were dropped in cleaning (step 5, decision 5B), so every regression is run once, on 43,502 listings.
 - **Beds and bedrooms together.** Both stay in the full model (Q8). Kate's reason: a listing can have, for example, 4 beds in 1 bedroom (two sets of bunk beds), and those cases should not be ignored.- **Correlation matrix (18 Dec 2026):** each pair uses every listing where both values are present (pairwise), and the number of rows behind each pair is saved in output/tables/correlation_matrix_rows_used.csv.
